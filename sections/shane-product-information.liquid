@@ -1,0 +1,882 @@
+{%- liquid
+	# Locales
+	assign overview_t = 'products.product_information.overview_tab' | t 
+	assign benefits_t = 'products.product_information.benefits_tab' | t 
+	assign technical_data_t = 'products.product_information.technical_data_tab' | t 
+	assign setup_use_t = 'products.product_information.setup_use_tab' | t 
+	assign complementary_products_t = 'products.product_information.complementary_products_tab' | t 
+	assign reviews_t = 'products.product_information.reviews_tab' | t
+	assign downloads_t = 'products.product_information.downloads_tab' | t 
+	assign faqs_t = 'products.product_information.faqs_tab' | t 
+	assign compare_similar_t = 'products.product_information.compare_similar_tab' | t 
+	assign overview_heading = 'products.product_information.overview_heading' | t 
+	assign benefits_heading = 'products.product_information.benefits_heading' | t 
+	assign technical_data_heading = 'products.product_information.technical_data_heading' | t 
+	assign setup_use_heading = 'products.product_information.setup_use_heading' | t 
+	assign complementary_products_heading = 'products.product_information.complementary_products_heading' | t 
+	assign reviews_heading = 'products.product_information.reviews_heading' | t
+	assign downloads_heading = 'products.product_information.downloads_heading' | t 
+	assign faqs_heading = 'products.product_information.faqs_heading' | t 
+    assign pro_detile_t = 'products.product_information.pro_detile' | t 
+	
+	comment
+		assign compare_similar_heading = 'products.product_information.compare_similar_heading' | t 
+		assign compare_product_name = 'products.product_information.compare_product_name' | t
+		assign compare_product_price = 'products.product_information.compare_product_price' | t
+		assign compare_this_product = 'products.product_information.compare_this_product' | t
+		assign compare_view_product = 'products.product_information.compare_view_product' | t
+		assign compare_view_more = 'products.product_information.compare_view_more' | t
+		assign compare_view_less = 'products.product_information.compare_view_less' | t
+		assign compare_only_extra = 'products.product_information.compare_only_extra' | t
+	endcomment
+	
+	# Metafields
+	assign overview_content = product.metafields.custom.overview_long_description
+	assign downloads = product.metafields.global.manual.value.url
+    assign file_url = product.metafields.global.manual.value.url
+    assign filename_with_params = file_url | split: '/' | last
+    assign filename = filename_with_params | split: '?' | first
+	assign benefits_text = product.metafields.custom.overview_benefits
+	assign benefits_media = product.metafields.product_data.benefits_media
+	assign setup_use_text = product.metafields.product_data.setup_and_use_text
+	assign setup_and_use_media = product.metafields.product_data.setup_and_use_media
+	assign complementary_products = product.metafields.shopify--discovery--product_recommendation.complementary_products.value
+	assign faqs_meta = product.metafields.product_data.faqs.value
+	assign compare_products = product.metafields.product_data.compare_products
+	assign bundleProdTrue = product.metafields.product_data.virtual_product_bundle.value
+
+	# Load stylesheet
+	echo 'section-gt-product-information.min.css' | asset_url | stylesheet_tag
+-%}
+<style>
+  .gt-product-information .information-links-bar{
+    top: calc(100vh - 64px)!important;
+  }
+  .shane-pro-detile>h2{
+    font-family: proxima-nova;
+    font-size: 32px;
+    font-weight: 700;
+    margin-top: 60px;
+  }
+  .information-content .img-text-list{
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    gap: 40px;    
+  }
+  .information-content .img-text-list::after{
+    content: '';
+    position: absolute;
+    width: 100%;
+    left: 0;
+    height: 80px;
+    bottom: 15%;
+    border: 2px solid #C0DF94;
+    border-top: unset;
+  }
+  .information-content .img-text-list>div{
+    width: 50%;
+    position: relative;
+    z-index:2;
+  }
+  .information-content .img-text-list .img-text-image img{
+    width:100%;
+  }
+  .information-content .img-text-list .img-text-image>div{
+    width: 100%;
+    height: auto;
+    padding: 40px;
+    background: linear-gradient( #000000, #00000000);
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #fff;
+    font-size: 32px;
+  }
+  .information-content .img-text-list .img-text-content{
+    font-size:16px;
+    line-height:24px;
+    display: flex;
+    align-items: center;
+    padding: 0 40px 0 0;
+  }
+  .information-content .img-text-list .img-text-content::after{
+    content: '';
+    position: absolute;
+    width: 360px;
+    height: 120px;
+    top: 10%;
+    right: 0;
+    border-top: 2px solid #C0DF94;
+    border-right: 2px solid #C0DF94;
+    border-radius: 0 55px 0 0;
+  }
+  .information-content .img-text-list:nth-child(2n){
+    flex-direction: row-reverse;
+  }
+  .information-content .img-text-list:nth-child(odd)::after{
+    border-left: unset;
+  }
+  .information-content .img-text-list:nth-child(2n)::after{
+    border-right: unset;
+  }
+  .information-content .img-text-list:nth-child(2n) .img-text-content{
+    padding: 0 0 0 40px;
+  }
+  .information-content .img-text-list:nth-child(2n) .img-text-content::after{
+    right: auto;
+    left: 0;
+    border-right: 0;
+    border-left: 2px solid #C0DF94;
+    border-radius: 55px 0 0 0;
+  }
+  .pro-hotspot{
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		align-items: stretch;
+	}
+	.pro-hotspot>div{
+		position: relative;
+	}
+	.pro-hotspot>div img{
+		width: 100%;
+		display: block;
+	}
+	.pro-hotspot .hotspot-image{
+		width: 60%;
+	}
+	.pro-hotspot .hotspot-image .point{
+		width:30px;
+		height: 30px;
+		border:1px solid #fff;
+		border-radius: 50%;
+		position: absolute;
+		cursor: pointer;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+	.pro-hotspot .hotspot-image .point::after{
+		content: "";
+		width: 16px;
+		height: 16px;
+		border-radius: 50%;
+		background-color: #fff;
+		animation: sizeChange 0.6s linear infinite alternate-reverse;
+	}
+	@keyframes sizeChange {
+    	0% { transform: scale(1);}
+        100% { transform: scale(1.4);}
+    }
+	.pro-hotspot .hotspot-image .point>div{
+		position: absolute; left: 150%; top: 0; font-size: 18px; color: #fff; line-height: 30px; width:0; height: 30px; overflow: hidden; transition: width 0.2s;
+	}
+	.pro-hotspot .hotspot-image .point:hover>div{
+		width: 200px;
+	}
+	.pro-hotspot .hotspot-content{
+		width:40%;
+		color:#fff;
+		padding: 40px;
+		background-color: rgb(31,106,54);
+        font-family: proxima-nova;
+        font-size: 16px;
+	}
+    .pro-hotspot .hotspot-content h2{
+      font-family: proxima-nova;
+      font-size: 24px;
+    }
+    .pro-hotspot .hotspot-content>div{
+      font-size:16px;
+    }
+  .swiper-button-next.shane-sbut{
+    right:0;
+  }
+  .swiper-button-prev.shane-sbut{
+    left:0;
+  }
+  .swiper-button-next.shane-sbut:after, .swiper-button-prev.shane-sbut:after{
+    color: #66b32e;
+  }
+  .shane-pro-video-swiper .swiper-slide>img{
+    width: 100%;
+    display:block;
+  }
+  .shane-pro-video-swiper .shane-video-play{
+	width: 50px;
+	height:50px;
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	margin-top: -25px;
+	margin-left: -25px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	cursor: pointer;
+  }
+  .shane-pro-video-swiper .shane-video-play>svg{
+	width: 100%;
+	fill: #fff;
+  }
+  .shane-show-video{
+	width: 100%;
+	height: 100vh;
+	background-color: #00000099;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+	position: fixed;
+	top:0;
+	left:0;
+	z-index: 99999;
+	display:none;
+    justify-content: center;
+	align-items: center;
+  }
+  .shane-show-video>iframe{
+    width: 80vw;
+    height: 46vw;
+  }
+  .close-pro-video{
+    position: absolute;
+    top: 30px;
+    right:30px;
+    width: 30px;
+    height: 30px;
+    background-color: #ffffff;
+    cursor: pointer;
+    border-radius: 60%;
+    display:flex;
+    justify-content: center;
+	align-items: center;
+  }
+  .close-pro-video svg{
+    width: 50%;
+    fill: #000;
+    transition: 0.2s;
+    transform: rotate(45deg);
+  }
+  .close-pro-video:hover svg{        
+    transform: rotate(135deg);
+  }
+</style>
+<div class="information-links-bar">
+	<div class="inner">
+		<div class="swiper info-tabs">
+			<div class="swiper-wrapper">                                
+				{% for block in section.blocks %}
+					{% case block.type %}
+                        {% when 'shane_img_text' %}
+								<div class="swiper-slide">
+									<a href="#pro_detail" data-title="pro_detail" class="information-tab">
+										{{ pro_detile_t }}
+									</a>
+								</div>
+						{% when 'overview' %}
+							{%- if overview_content != blank %}
+								<div class="swiper-slide">
+									<a href="#overview" data-title="overview" class="information-tab">
+										{{ overview_t }}
+									</a>
+								</div>
+							{%- endif -%}
+						{% when 'benefits' %}
+							{%- if benefits_text != blank and benefits_media != blank %}
+								<div class="swiper-slide">
+									<a href="#benefits" data-title="benefits" class="information-tab">
+										{{ benefits_t }}
+									</a>
+								</div>
+							{%- endif -%}
+						{% when 'technical_data' %}
+								<div class="swiper-slide">
+									<a href="#technical_data" data-title="technical_data" class="information-tab">
+										{{ technical_data_t }}
+									</a>
+								</div>
+						{% when 'setup_use' %}
+							{%- if setup_use_text != blank and setup_and_use_media != blank %}
+								<div class="swiper-slide">
+									<a href="#setup_use" data-title="setup_use" class="information-tab">
+										{{ setup_use_t }}
+									</a>
+								</div>
+							{%- endif -%}
+						{% when 'complementary_products' %}
+							{%- if complementary_products != blank %}
+								<div class="swiper-slide">
+									<a href="#complementary_products" data-title="complementary_products" class="information-tab">
+										{{ complementary_products_t }}
+									</a>
+								</div>
+							{%- endif -%}
+						{% when 'reviews' %}
+							<div class="swiper-slide">
+								<a href="#reviews" data-title="reviews" class="information-tab">
+									{{ reviews_t }}
+								</a>
+							</div>
+						{% when 'downloads' %}
+							{%- if downloads != blank %}
+								<div class="swiper-slide">
+									<a href="#downloads" data-title="downloads" class="information-tab">
+										{{ downloads_t }}
+									</a>
+								</div>
+							{%- endif -%}
+						{% when 'faqs' %}
+							{%- if faqs_meta != blank or block.settings.faq_group != blank -%}
+								<div class="swiper-slide">
+									<a href="#faqs" data-title="faqs" class="information-tab">
+										{{ faqs_t }}
+									</a>
+								</div>
+							{%- endif -%}
+						{% when 'compare_similar' -%}
+							{%- if compare_products != blank %}
+								<div class="swiper-slide">
+									<a href="#compare_similar" data-title="compare_similar" class="information-tab">
+										{{ compare_similar_t }}
+									</a>
+								</div>
+							{%- endif -%}
+					{% endcase %}
+				{% endfor %}
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="information-content-wrapper">
+	{% for block in section.blocks %}
+		{% case block.type %}
+			{% when 'overview' %}
+				{%- if overview_content != blank %}
+					{% assign overview_content = overview_content | append: "" %}
+					{% if overview_content contains "|||" %}
+						{% assign column_class = 'row' %}
+						{% assign overview_content_array = overview_content | split: "|||" %}
+					{% else %}
+						{% assign column_class = 'columns' %}
+					{% endif %}
+					<div class="information-content page-width vertical-margin" id="overview">
+						<h2 class="heading-md body-font">{{ overview_heading }}</h2>
+						<div class="overview-wrapper">
+							<div class="overview-content {{ column_class }}">
+								{% if overview_content_array.first %}
+									{% for column in overview_content_array %}
+										<div class="col">
+											{{ column }}
+										</div>
+									{% endfor %}
+								{% else %}
+									{{ overview_content }}
+								{% endif %}
+							</div>
+						</div>
+					</div>
+				{%- endif -%}
+			{% when 'benefits' %}
+				{%- if benefits_text != blank and benefits_media != blank %}
+				<div class="information-content" id="benefits">
+					<div class="text-video-container benefits full-width">
+						<div class="page-width-left">
+						  <div class="text-video-wrapper right bottom full-width" style="{% if settings.banner_height != blank and block.settings.banner_height_benefits == true %}min-height:{{ settings.banner_height }}px;{% endif %}">
+							<div class="image-wrapper">
+							  <div class="swiper-container text-video-slider-benefits">
+							  
+								<div class="swiper-wrapper">
+								  {% for media in benefits_media.value %}
+									  {% if media.media_type != 'video' %}
+										<div class="swiper-slide">
+											{{ media | image_url: width: 900, format: 'jpg' | image_tag: loading: 'lazy', decoding: "async" }}
+										</div>
+									  {% else %}
+										<div class="swiper-slide autoplay-in-view video-wrapper">
+											<video preload="none" muted="true" loop>
+												<source src="{{ media.sources[1].url }}" type="{{ media.sources[1].mime_type }}">
+											</video>
+											<div class="video-control pause-video">
+												<svg xmlns="http://www.w3.org/2000/svg" class="pause" viewBox="0 0 24 24">
+												  <path d="M15,16H13V8H15M11,16H9V8H11M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+												</svg>
+											  </div>
+											<div class="video-overlay">
+												{{ media.preview_image | image_url: width: 600 | image_tag: loading: 'lazy', decoding: "async" }}
+											  <div class="video-control play-video play-video-trigger">
+												<svg xmlns="http://www.w3.org/2000/svg" class="play" viewBox="0 0 24 24">
+												  <path d="M10,16.5V7.5L16,12M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+												</svg>
+											  </div>
+											  
+											</div>
+										</div>
+										{%- endif -%}
+								  {% endfor %}
+								</div>
+								<!-- Pagination -->
+								<div class="swiper-pagination"></div>
+								<!-- Navigation -->
+								<div class="benefits-navigation">
+									<div class="swiper-button-prev benefits-button-prev"></div>
+									<div class="swiper-button-next benefits-button-next"></div>
+								</div>
+							  </div>
+							</div>
+					  
+							<!-- start of the content -->
+							<div class="content-wrapper">
+								<h2 class="title cursive">
+									{{ benefits_heading }}
+								</h2>
+								<div class="body">
+									{{ benefits_text }}
+								</div>
+							</div>
+						  </div>
+						</div>
+					</div> 
+				</div>
+			{%- endif -%}
+			{% when 'technical_data' %}
+				{%- if bundleProdTrue == true -%}
+					{%- assign products = product.metafields.product_data.product_bundle.value.bundle_contains.value -%}
+						{%- for prod in products -%}
+							<div class="information-content vertical-margin page-width" id="technical_data">
+								<h2 class="heading-md body-font">{{ technical_data_heading }} -- {{ prod.title }}</h2>
+								<div class="technical-data-container">
+									<ul>
+										{% render 'gt-tech-specs-list', type: "list", product: prod %}
+		
+									</ul>
+								</div>
+							</div>
+						{%- endfor -%}
+				{%- else -%}
+					<div class="information-content vertical-margin page-width" id="technical_data">
+						<h2 class="heading-md body-font">{{ technical_data_heading }}</h2>
+						<div class="technical-data-container">
+							<ul>
+								{% render 'gt-tech-specs-list', type: "list" %}
+
+							</ul>
+						</div>
+					</div>
+				{%- endif -%}
+			{% when 'setup_use' %}
+				{%- if setup_use_text != blank and setup_and_use_media != blank %}
+				<div class="information-content" id="setup_use">
+					<div class="text-video-container setup-use full-width">
+						<div class="page-width-left">
+						  <div class="text-video-wrapper setup-use right bottom full-width" style="{% if settings.banner_height != blank and block.settings.banner_height_setup == true %}min-height:{{ settings.banner_height }}px;{% endif %}">
+							<div class="image-wrapper">
+							  <div class="swiper-container text-video-slider-setup-use">
+							  
+								<div class="swiper-wrapper">
+								  {% for media in setup_and_use_media.value %}
+									  {% if media.media_type != 'video' %}
+										<div class="swiper-slide">
+											{{ media | image_url: width: 900, format: 'jpg' | image_tag: loading: 'lazy', decoding: "async" }}
+										</div>
+									  {% else %}
+										<div class="swiper-slide autoplay-in-view video-wrapper">
+											<video preload="none" muted="true" loop>
+											  <source src="{{ media.sources[1].url }}" type="{{ media.sources[1].mime_type }}">
+											</video>
+											<div class="video-control pause-video">
+												<svg xmlns="http://www.w3.org/2000/svg" class="pause" viewBox="0 0 24 24">
+												  <path d="M15,16H13V8H15M11,16H9V8H11M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+												</svg>
+											  </div>
+											<div class="video-overlay">
+												{{ media.preview_image | image_url: width: 600 | image_tag: loading: 'lazy', decoding: "async" }}
+											  <div class="video-control play-video play-video-trigger">
+												<svg xmlns="http://www.w3.org/2000/svg" class="play" viewBox="0 0 24 24">
+												  <path d="M10,16.5V7.5L16,12M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+												</svg>
+											  </div>
+											  
+											</div>
+										</div>
+										{%- endif -%}
+								  {% endfor %}
+								</div>
+								<!-- Pagination -->
+								<div class="swiper-pagination"></div>
+								<!-- Navigation -->
+								<div class="setup-navigation">
+									<div class="swiper-button-prev setup-button-prev"></div>
+									<div class="swiper-button-next setup-button-next"></div>
+								</div>
+								
+							  </div>
+							</div>
+					  
+							<!-- start of the content -->
+							<div class="content-wrapper">
+								<h2 class="title cursive">
+									{{ setup_use_heading }}
+								</h2>
+								<div class="body">
+									{{ setup_use_text }}
+								</div>
+							</div>
+						  </div>
+						</div>
+					</div> 
+				</div>
+			{%- endif -%}
+			{% when 'complementary_products' %}
+				{%- if complementary_products != blank %}
+					<div class="information-content vertical-margin page-width" id="complementary_products">
+
+						<div class="complementary-products-heading-wrapper">
+					
+							<div class="complementary-products-heading">
+					
+								<h2 class="heading-md body-font">{{ complementary_products_heading }}</h2>
+					
+							</div>
+					
+						</div>
+					
+						<div class="complementary-products-slider-container">
+							<div class="swiper complementary-products-slider">
+						
+								<div class="swiper-wrapper">
+						
+									{% for complementary_product in complementary_products %}
+					
+										<div class="swiper-slide">
+										
+											{% render 'gt-product-card', product: complementary_product, swiper: true %}
+										
+										</div>
+					
+									{% endfor %}
+									
+								</div>
+								
+							</div>
+							<div class="swiper-button-prev"></div>
+							<div class="swiper-button-next"></div>
+						</div>
+					</div>
+				{%- endif -%}
+			{% when 'reviews' %}
+				<div class="information-content vertical-margin page-width" id="reviews">
+					<h2 class="heading-lg">{{ reviews_heading }}</h2>
+				</div>
+			{% when 'downloads' %}
+				{%- if downloads != blank %}
+				<div class="information-content page-width vertical-margin" id="downloads">
+					<h2 class="heading-md body-font">{{ downloads_heading }}</h2>
+					<div class="downloads-content">
+                      
+						{%- for download in downloads -%}
+							<a href="{{ download }}" target="_blank">
+								<span>
+								  {%- render 'gt-icons', icon: 'pdf' -%}
+								</span>
+								<span>
+                                  {% if request.host == 'greenworkstools.eu' and forloop.last %}
+								    Download manual for {{ filename }}
+                                    {% elsif request.host == 'greenworkstools.fr' and forloop.last %}
+                                    Télécharger le manuel {{ filename }}
+                                    {% elsif request.host == 'greenworkstools.it' and forloop.last %}
+                                    Scarica il manuale {{ filename }}
+                                    {% elsif request.host == 'greenworkstools.se' and forloop.last %}
+                                    Ladda ner manual {{ filename }}
+                                    {% elsif request.host == 'greenworkstools.de' and forloop.last %}
+                                    Download Handbuch {{ filename }}
+                                  {% endif %}
+								</span>
+							</a>
+						{%- endfor -%}
+					</div>
+				</div>
+			{%- endif -%}
+			{% when 'faqs' %}
+				{%- if faqs_meta != blank or block.settings.faq_group != blank -%}
+				<div class="information-content vertical-padding" id="faqs">
+					<div class="faqs-tags-based-wrapper page-width">
+						<div class="faqs-tags-based-container">
+
+							<div class="faq-header-container">
+							
+								<h2 class="heading-md body-font">{{ faqs_heading }}</h2>
+								{%- if block.settings.view_all_url != blank -%}
+									<a href="{{ block.settings.view_all_url }}" class="button-2" aria-label="{{ faq_ }}">{{ 'general.faqs.view_all' | t }}</a>
+								{%- endif -%}
+					
+							</div>
+					
+							<div class="faq-container">
+							{% if faqs_meta != blank %}
+								{% assign faqsGroup = faqs_meta %}
+							{% else %}
+								{% assign ref = block.settings.faq_group | handleize %}
+								{% assign faqsGroup = shop.metaobjects['faq_group'][ref] %}
+							{% endif %}
+							
+							{% assign title = faqsGroup.name %}
+							{% assign faqs = faqsGroup.faqs.value %}
+					
+							<div class="accordion-category">
+					
+								{%- liquid
+					
+									for faq in faqs
+										if forloop.index == 1
+											assign active = true
+										else
+											assign active = false
+										endif
+										assign question = faq.question
+										assign content = faq.answer | metafield_tag
+										render 'v3-accordion', active: active, title: question, content: content
+									endfor
+								-%}
+					
+							</div>
+					
+							</div>
+					
+						</div>
+					</div>
+				</div>
+			{%- endif -%}
+			{% when 'compare_similar' %}
+				{%- if compare_products != blank %}
+					{%- liquid
+						for show_first in compare_products.value.show_first.value
+							assign show_firsts = show_firsts | append: show_first | append: '#'
+						endfor
+						assign show_firsts = show_firsts | split: '#'
+					-%}
+					{% comment %}
+						<div class="information-content vertical-padding page-width" id="compare_similar">
+							<h2 class="heading-md body-font">{{ compare_similar_heading }}</h2>
+							<div class="compare-products-wrapper">
+								<div class="compare-side-bar">
+									<div class="spacer"></div>
+									<div class="spec">{{ compare_product_name }}</div>
+									{% render 'gt-tech-specs-list', type: "specs", show_firsts: show_firsts %}
+									<div class="spec price">{{ compare_product_price }}</div>
+									<div class="spec view-more" view-more>{{ compare_view_more }}</div>
+								</div>
+								<div class="compare-products-container" data-money-format="{{ shop.money_format }}" data-more-than="{{ compare_only_extra }}" data-less="{{ comapre_view_less }}" data-more="{{ comapre_view_lmore }}">
+									<div class="swiper compare-products">
+										<div class="swiper-button-next"></div>
+										<div class="swiper-button-prev"></div>
+										<div class="swiper-wrapper">
+											
+											{%- for prod in compare_products.value.products.value %}
+												{%- if prod.handle == product.handle %}
+													<div class="swiper-slide">
+														<div>
+															<div class="image">
+																{{ prod | image_url: width: 400, format: 'jpg' | image_tag: loading: 'lazy', decoding: "async"  }}
+																<div class="product-badge this-product" this-product data-price="{{ prod.price }}">
+																	{{ compare_this_product }}
+																</div>
+															</div>
+															<div class="spec title">{{ prod.title }}</div>
+															{% render 'gt-tech-specs-list', type: "spec_value", product: prod, show_firsts: show_firsts %}
+															<div class="spec price">{{ prod.price | money }}</div>
+															<div class="spec empty">
+																<span class="view-more-mobile" view-more>{{ compare_view_more }}</span>
+															</div>
+														</div>
+													</div>
+												{%- endif -%}
+											{%- endfor -%}
+											{%- for prod in compare_products.value.products.value %}
+												{%- unless prod.handle == product.handle %}
+													<div class="swiper-slide">
+														<div>
+															<div class="image">
+																{{ prod | image_url: width: 400, format: 'jpg' | image_tag: loading: 'lazy', decoding: "async"  }}
+																<div class="product-badge" other-product data-price="{{ prod.price }}">
+																	
+																</div>
+															</div>
+															<div class="spec title">{{ prod.title }}</div>
+															{% render 'gt-tech-specs-list', type: "spec_value", product: prod, show_firsts: show_firsts %}
+															<div class="spec price">{{ prod.price | money }}</div>
+															<div class="spec empty"><a href="{{ prod.url }}">{{ compare_view_product }}</a></div>
+														</div>
+													</div>
+												{%- endunless -%}
+											{%- endfor -%}
+										</div>
+										<div class="swiper-scrollbar"></div>
+									</div>
+								</div>
+							</div>
+						</div>
+					{% endcomment %}
+					{% render 'gt-compare-products', compare_products_meta: compare_products, current_product: product %}
+				{%- endif -%}
+          {% when 'shane_img_text' %}
+                <div class="information-content page-width vertical-margin" id="pro_detail">
+                    <h2 class="heading-md body-font">{{ pro_detile_t }}</h2>
+                    {% render 'shane-img-text' %}
+				</div>
+          {% when 'shane_video_list' %}
+                <div class="information-content page-width vertical-margin" id="shane_video_list">
+                    <h2 class="heading-md body-font">Product Video</h2>
+					{% render 'shane-video-list' %}
+				</div>
+          {% when 'shane_hotspot' %}
+                <div class="information-content page-width vertical-margin" id="shane_hotspot">
+                    <div class="pro-hotspot">
+                        <div class="hotspot-image" id="hotspot-image">
+                    		<img src="{{ product.metafields.hotspot.hotspot_image.value | image_url }}">
+                    	</div>
+                    	<div class="hotspot-content">
+                    		<h2>{{ product.metafields.hotspot.hotspot_title }}</h2>
+                            <div>{{ product.metafields.hotspot.hotspot_text }}</div>
+                    	</div>
+                    	
+                    </div>
+				</div>
+				<script>
+                  const jsonData = {{ product.metafields.hotspot.hotspot_point }};
+           
+                  const hotspot = document.getElementById('hotspot-image');
+           
+                  jsonData.showpoint.forEach(point => {
+                      const div = document.createElement('div');
+                      div.className = 'point';
+                      div.style.top = `${point.top}%`;
+                      div.style.left = `${point.left}%`;
+           
+                      const textDiv = document.createElement('div');
+                      textDiv.textContent = point.text;
+           
+                      div.appendChild(textDiv);
+                      hotspot.appendChild(div);
+                  });
+              </script>
+		{% endcase %}
+	{% endfor %}
+</div>
+
+
+
+
+<script src="{{ 'product-information.min.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Shane Product Information",
+  "tag": "section",
+  "class": "gt-product-information",
+  "settings": [
+  ],
+  "blocks": [
+    {
+      "name": "Overview",
+      "type": "overview",
+      "settings": [
+      ]
+    },
+    {
+      "name": "Benefits",
+      "type": "benefits",
+      "settings": [
+		{
+		"type": "checkbox",
+		"id": "banner_height_benefits",
+		"label": "Use global banner height",
+		"default": false
+		}
+      ]
+    },
+    {
+      "name": "Technical Data",
+      "type": "technical_data",
+      "settings": [
+      ]
+    },
+    {
+      "name": "Setup & Use",
+      "type": "setup_use",
+      "settings": [
+		{
+		"type": "checkbox",
+		"id": "banner_height_setup",
+		"label": "Use global banner height",
+		"default": false
+		}
+      ]
+    },
+    {
+      "name": "Complementary Products",
+      "type": "complementary_products",
+      "settings": [
+      ]
+    },
+    {
+      "name": "Reviews",
+      "type": "reviews",
+      "settings": [
+      ]
+    },
+    {
+      "name": "Downloads",
+      "type": "downloads",
+      "settings": [
+      ]
+    },
+    {
+      "name": "FAQs",
+      "type": "faqs",
+      "settings": [
+		{
+			"type": "text",
+			"id": "faq_group",
+			"label": "Product FAQ Group reference"
+		},
+		{
+			"type": "url",
+			"id": "view_all_url",
+			"label": "View All URL"
+		}
+      ]
+    },
+    {
+      "name": "Compare Similar",
+      "type": "compare_similar",
+      "settings": [
+      ]
+    },
+    {
+      "name": "Product Detail",
+      "type": "shane_img_text",
+      "settings": [
+      ]
+    },
+    {
+      "name": "Video List",
+      "type": "shane_video_list",
+      "settings": [
+      ]
+    },
+    {
+      "name": "Hotspot",
+      "type": "shane_hotspot",
+      "settings": [
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shane Product Information"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "gt-page",
+      "settings": {
+        "hide_breadcrumbs": false,
+        "hide_title": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

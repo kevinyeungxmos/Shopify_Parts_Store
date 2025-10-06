@@ -1,0 +1,59 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "main": {
+      "type": "gt-page",
+      "settings": {
+        "hide_breadcrumbs": false,
+        "hide_title": false
+      }
+    },
+    "srklr_battery_form_aTkVzG": {
+      "type": "srklr-battery-form",
+      "settings": {
+        "srklr-form-url": "\/tools\/support\/battery\/form\/?page={{ page.title }}",
+        "srklr-form-id": "battery-form"
+      }
+    },
+    "gt_text_B8FVEp": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "small",
+        "heading": "",
+        "heading_style": false,
+        "text": "",
+        "text_alignment": "left",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "srklr_battery_form_BNpEqV": {
+      "type": "srklr-battery-form",
+      "settings": {
+        "srklr-form-url": "https:\/\/srklr.greenworkstools.com\/lang\/buildtable.php",
+        "srklr-form-id": "table-1"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "srklr_battery_form_aTkVzG",
+    "gt_text_B8FVEp",
+    "srklr_battery_form_BNpEqV"
+  ]
+}

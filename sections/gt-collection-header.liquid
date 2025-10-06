@@ -1,0 +1,84 @@
+{%- liquid 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#    
+#   OVERVIEW: 
+#       *   This section was built to display a Hotspot Image, each hotspot 
+#           also renders an Accordion and they can be used to open/close each other.
+#       
+#       *   This section uses the 'gt-hotspot-image.liquid' snippet.
+#        
+#
+#   SECTION AUTHOR: jo@quickfiredigital.com
+#    
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#   Section Settings
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+#   Metaobject Handle 
+        assign hotspot_metaobject = collection.metafields.collection_data.hotspot_image.value
+        
+
+#   Description Length ( Show/Hide 'Read more' )
+        assign description_length = collection.description | strip_html
+        assign description_length = description_length.size
+        comment
+        assign show_read_more = false
+        if description_length > 280
+            assign show_read_more = true
+        endif
+        endcomment
+
+
+#   Hotspot Image Variables 
+        assign aspect_ratio = 'padding-top: calc( ( 553.97 / 827.87 ) * 100%);'
+
+#   Stylesheet
+        echo 'section-gt-collection-header.min.css' | asset_url | stylesheet_tag
+-%}
+<div class="collection-header page-width">
+    
+    <div class="collection-content {% comment %}{%- if show_read_more == false %} active {%- endif -%}{% endcomment %}">
+        
+        {%- render 'v2-breadcrumbs' -%}
+        <h1 class="title heading-lg body-font">{{- collection.title -}}</h1>
+        
+        {%- if collection.description != blank -%}
+            <div class="read-more-block">
+                <div class="description">{{- collection.description  | truncate: 260 -}}</div>
+                {%- if description_length > 260 -%}
+                    <a href="#read-more-desc" class="read-more-btn">{{ 'sections.collections.read_more' | t }}</a>
+                {%- endif -%}
+            </div>
+        {%- endif -%}
+        
+    </div>
+    
+    <div class="hotspot-image-container {%- if hotspot_metaobject == blank %} no-hotspots{%- endif -%}">
+        {%- if hotspot_metaobject != blank -%}
+            {%- render 'gt-hotspot-image', hotspot_metaobject: hotspot_metaobject, section: section, lazy: false -%}
+        {%- elsif collection.featured_image != blank -%}
+            <div class="image-container" style="{{- aspect_ratio -}}">{{- collection.featured_image | image_url: width: 800 | image_tag: class: "hotspot-image", loading: 'eager', fetchpriority: 'high' -}}</div>
+        {%- endif -%}
+    </div>
+    
+</div>
+
+
+{% schema %}
+    {
+        "name": "Collection Header",
+        "tag": "section",
+        "class": "collection-header-section hotspots-section",
+        "settings": [
+        ],
+        "blocks": [],
+        "presets": [
+            {
+                "name": "Collection Header"
+            }
+        ], 
+        "templates": [
+            "collection"
+        ]
+    }
+{% endschema %}

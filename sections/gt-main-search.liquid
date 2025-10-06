@@ -1,0 +1,115 @@
+{% comment %}
+
+    === FUNCTIONALITY ===
+
+    Section notes:
+
+    -
+
+    Section Author: Dan Hall
+
+{% endcomment %}
+
+{%- liquid
+    paginate search.results by 1000
+        assign search_count = search.results.size
+        assign search_minus = 0
+        for product in search.results
+            if product.object_type == 'product'
+                if product.metafields.product_data.hide_from_search
+                    assign search_minus = search_minus | plus: 1
+                endif
+            endif
+        endfor
+    endpaginate
+    assign search_count = search_count | minus: search_minus
+-%}
+{{ 'section-gt-main-search.min.css' | asset_url | stylesheet_tag }}
+
+    <div class="page-width">
+
+		<div class="result_amount vertical-margin">
+			<h1 class="heading-lg">{{ search_count }} {{ 'general.search.search_results' | t }}"{{ search.terms }}"</h1>
+		</div>
+
+		<div class="search-wrapper">
+
+			{% paginate search.results by 16 %}
+
+                {% if search.performed %}
+
+                    <div class="search-products">
+
+                        <div class="search-products__heading">
+                            <h2 class="heading-lg">{{ 'general.search.products' | t }}</h2>
+                        </div>
+
+                        <div class="search-grid" data-search-results-size="{{ search.results.size }}" data-next-url="{{ paginate.next.url }}">
+
+                            {%- for product in search.results -%}
+
+                                {%- if product.object_type == 'product' -%}
+
+                                    {%- unless product.metafields.product_data.hide_from_search -%}
+
+                                        {% render 'gt-product-card', product: product -%}
+
+                                    {%- endunless -%}
+
+                                {%- endif -%}
+
+                            {%- endfor -%}
+
+                            {% comment %} {% if search.results_count == 0 %}
+
+                                <div>{{ 'general.search.no_products' | t }}</div>
+
+                            {% endif %} {% endcomment %}
+
+                        </div>
+
+                    </div>
+
+                {% elsif search.results_count == 0 %}
+
+                    <div class="results">
+
+                        <div class="wrapper">
+
+                            <p>{{ 'general.search.no_results' | t }}</p>
+
+                        </div>
+
+                    </div>
+
+            {% endif %}
+
+            {% if paginate.pages > 1 %}
+                {% render "gt-search-pagination", paginate: paginate %}
+            {% endif %}
+
+            {% endpaginate %}
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+{% schema %}
+{
+  "name": "GT Main search",
+  "tag": "section",
+  "class": "main-search vertical-margin",
+  "settings": [
+  ],
+  "presets": [
+    {
+      "name": "GT Main search"
+    }
+  ]
+}
+{% endschema %}

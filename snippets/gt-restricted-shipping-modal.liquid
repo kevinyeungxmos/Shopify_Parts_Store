@@ -1,0 +1,53 @@
+{%- liquid
+    assign heading = "restricted_shipping.modal.heading" | t | default: "Delivery Checker"
+    assign body = "restricted_shipping.modal.body" | t  
+    assign zip_code_label = "restricted_shipping.modal.zip_code_label" | t | default: "Your Zip Code"
+    assign zip_code_placeholder = "restricted_shipping.modal.zip_code_placeholder" | t | default: "Zip code"
+    assign zip_code_button = "restricted_shipping.modal.zip_code_button" | t | default: "Check"
+    assign zip_code_error = "restricted_shipping.modal.zip_code_error" | t | default: "Please enter a zip code"
+    assign restricted_heading = "restricted_shipping.modal.restricted_heading" | t | default: "Unfortunately, we cannot deliver this item to you, try another Zip Code or view alternatives."
+    assign restricted_alternatives = "restricted_shipping.modal.restricted_alternatives" | t | default: "View Alternatives"
+    assign not_restricted_heading = "restricted_shipping.modal.not_restricted_heading" | t | default: "Great news, looks like we can delivery to you!"
+    assign not_restricted_continue = "restricted_shipping.modal.not_restricted_continue" | t | default: "Continue Shopping"
+    assign close_label = "restricted_shipping.modal.close_label" | t | default: "Close restricted shipping modal"
+-%}
+{% if request.host != 'greenworkstools.eu' %}
+<div class="gt-restricted-shipping-modal" restricted-shipping-modal>
+    <div class="restricted-modal-overlay" restricted-shipping-close></div>
+    <div class="gt-modal-container">
+        <div class="content">
+            <div class="heading-md body-font">
+                {{ heading }}
+            </div>
+            <p>{{ body }}</p>
+            <div class="input-wrapper">
+                <div class="zip-heading">{{ zip_code_label }}</div>
+                <div class="input-container">
+                    <label>
+                        <input restricted-shipping-input type="text" placeholder="{{ zip_code_placeholder }}" name="zip-code" id="zip-code">
+                        <button restricted-shipping-submit aria-label="Submit entered zip code" class="">{{ zip_code_button }}</button>
+                    </label>
+                    <div restricted-shipping-input-error data-message="{{ zip_code_error }}" class="error-message"></div>
+                </div>
+                <div class="results" restricted-shipping-results>
+                    <div class="results-container" restricted>
+                        <div class="heading-sm body-font">
+                            {{ restricted_heading }}
+                        </div>
+                        {% comment %} <a view-alternatives class="button-1" href="#">{{ restricted_alternatives }}</a> {% endcomment %}
+                    </div>
+                    <div class="results-container" not-restricted>
+                        <div class="heading-sm body-font">
+                            {{ not_restricted_heading }}
+                        </div>
+                        <button restricted-shipping-close class="button-1">{{ not_restricted_continue }}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div restricted-shipping-close class="close" aria-label="{{ close_label }}">
+            <img src="{{ 'close.svg' | asset_url }}" width="1" height="1" alt="Modal close icon" loading="lazy" decoding="async">
+        </div>
+    </div>
+</div>
+{% endif %}

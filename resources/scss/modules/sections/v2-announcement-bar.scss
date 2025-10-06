@@ -1,0 +1,15 @@
+.announcement-bar {
+    z-index: 110;
+    height: 26px;
+    .announcement-bar-slider {
+        background-color: var(--primary-color);
+        color: #fff;
+        .swiper-slide {
+            text-align: center;
+            padding: 3px 0;
+            a {
+                color: var(--text-alternate-color);
+            }
+        }
+    }
+}

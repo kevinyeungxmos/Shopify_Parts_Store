@@ -1,0 +1,28 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "main": {
+      "type": "gt-main-search",
+      "settings": {
+      }
+    },
+    "gt_recently_viewed_XCJPFF": {
+      "type": "gt-recently-viewed",
+      "settings": {
+        "collection": "bestsellers"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "gt_recently_viewed_XCJPFF"
+  ]
+}

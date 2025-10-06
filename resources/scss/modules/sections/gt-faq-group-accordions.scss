@@ -1,0 +1,107 @@
+@import '../../../scss/breakpoints.scss';
+
+.faq-group-accordions {
+    .page-width {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+
+        .faq-block {
+            display: flex;
+            flex-direction: row;
+            background-color: var(--accent-1-color);
+            overflow: hidden;
+            border-radius: 5px;
+
+            .faq-container {
+                width: 65%;
+                padding: 45px;
+                flex: 1;
+                position: relative;
+
+                .heading-md {
+                    font-size: 26px;
+                    line-height: 31px;
+                    margin-bottom: 22px;
+                }
+
+                .accordion-wrapper {
+                    padding-bottom: 15px;
+
+                    .accordion-title {
+                        font-size: 20px;
+                        border-bottom: 2px solid white;
+                    }
+                    .accordion-content {
+                        padding: 0 5px;
+                    }
+                }
+                @include to-sm() {
+                    width: 100%;
+                    padding: 25px;
+                }
+            }
+            
+            .image-container {
+                width: 35%;
+                display: flex;
+                overflow: hidden;
+                position: relative;
+                min-height: 444px;
+                align-items: flex-start;
+                @include to-sm() {
+                    display: none;
+                }
+
+                img {
+                    width: 100%;  
+                    object-fit: cover; 
+                    align-self: stretch;
+                    height: auto;
+                }
+            }
+
+            &.left {
+                flex-direction: row-reverse;
+                
+                .faq-container {
+                    &::before {
+                        content: "";
+                        width: 0; 
+                        height: 0;
+                        border-right: solid 70px var(--accent-1-color); 
+                        border-bottom: solid 1000px transparent;
+                        z-index: 2;
+                        position: absolute; 
+                        bottom: 0;
+                        right: 100%;
+
+                        @include to-sm() {
+                            display: none;
+                        }
+                    }
+                }
+            }
+
+            &.right {
+                .faq-container {
+                    &::before {
+                        content: "";
+                        width: 0;
+                        height: 0;
+                        border-left: solid 70px var(--accent-1-color);
+                        border-bottom: solid 1000px transparent;
+                        z-index: 2;
+                        position: absolute;
+                        bottom: 0;
+                        left: 100%;
+
+                        @include to-sm() {
+                            display: none;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

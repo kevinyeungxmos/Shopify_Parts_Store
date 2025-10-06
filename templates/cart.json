@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "cart-items": {
+      "type": "gt-cart",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "cart-items"
+  ]
+}

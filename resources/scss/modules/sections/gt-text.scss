@@ -1,0 +1,118 @@
+.text-section-container {
+    position: relative;
+    .text-section-background, .text-section-overlay {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+    .page-width {
+        position: relative;
+        h1, h2, h3 {
+            //max-width: 700px;
+            margin: 0 auto;
+            margin-bottom: 25px;
+        }
+        .text {
+            max-width: 700px;
+            &.full-width {
+                max-width: 100%;
+            }
+            &*:not(strong) {
+                color: inherit;
+            }
+        }
+        p {
+            margin: 0 auto;
+            margin-bottom: 15px;
+            &:last-of-type {
+                margin-bottom: 0;
+            }
+        }
+        a {
+            text-decoration: underline;
+        }
+        strong {
+            color: var(--primary-color);
+        }
+        .heading-sm, .heading-md, .heading-lg, .heading-xl {
+            font-weight: 400;
+            strong {
+                font-weight: 400;
+            }
+        }
+        .body-font {
+            font-size: 700;
+        }
+        ul {
+            list-style: none;
+            li {
+                margin: 3px 0;
+                &:before {
+                    content: '•';
+                    color: var(--primary-color);
+                    display: inline-block;
+                    width: 5px;
+                    position: relative;
+                    left: -5px;
+                }
+                strong {
+                    font-weight: 700;
+                }
+            }
+        }
+    }
+
+    &.alignment-left {
+        text-align: left;
+        margin-left: 0;
+        margin-right: auto;
+        .image, .text {
+            margin-left: 0;
+            margin-right: auto;
+        }
+    }
+    &.alignment-center {
+        text-align: center;
+        .image, .text {
+            margin: 0 auto;
+        }
+    }
+    &.alignment-right {
+        text-align: right;
+        margin-left: auto;
+        margin-right: 0;
+        .image, .text {
+            margin-left: auto;
+            margin-right: 0;
+        }
+    }
+
+    &.multi-text {
+        .page-width {
+            margin-top: 30px;
+            &:first-of-type {
+                margin-top: 0;
+            }
+        }
+        .image {
+            max-width: 700px;
+            &.full-width {
+                max-width: 100%;
+            }
+        }
+        img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+    }
+
+}

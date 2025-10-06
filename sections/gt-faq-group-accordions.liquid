@@ -1,0 +1,96 @@
+{{ 'section-gt-faq-group-accordions.min.css' | asset_url | stylesheet_tag }}
+
+
+<div class="page-width">
+    {% for block in section.blocks %}
+        {% assign mod = forloop.index | modulo: 2 %}
+        <div class="faq-block {% if mod == 0 %}left{% else %}right{% endif %}" {% if block.settings.anchor == true %}data-anchor id="{{ block.settings.anchor_id }}"{% endif %}>
+            <div class="faq-container">
+                {% assign ref = block.settings.ref | handleize %}
+                {% assign faqsGroup = shop.metaobjects['faq_group'][ref] %}
+                {% assign title = faqsGroup.name %}
+                {% assign faqs = faqsGroup.faqs.value %}
+              
+                <div class="accordion-category">
+                    <div class="heading-md body-font">{{ block.settings.heading }}</div>
+                    {%- liquid
+
+                        for faq in faqs
+                           
+                            assign active = false
+                            
+                            assign question = faq.question
+                            assign content = faq.answer | metafield_tag
+                            render 'v3-accordion', active: active, title: question, content: content
+                        endfor
+                    -%}
+                </div>
+            </div>
+            <div class="image-container">
+                {%- if block.settings.image != blank -%}
+                    {% if block.settings.above_fold == true %}
+                        {{ block.settings.image | image_url: width: 900, format: 'jpg' | image_tag: fetchpriority: 'high', loading: 'eager' }}
+                    {% else %}
+                        {{ block.settings.image | image_url: width: 900, format: 'jpg' | image_tag: loading: 'lazy', decoding: "async" }}
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+</div> 
+
+{% schema %}
+{
+  "name": "GT FAQ Group Accordions",
+  "tag": "section",
+  "class": "faq-group-accordions vertical-margin",
+  "settings": [
+  
+  ],
+  "blocks": [
+    {
+      "name": "FAQ Selector",
+      "type": "faq_selector",
+      "settings": [
+        {
+            "type": "text",
+            "id": "ref",
+            "label": "FAQ reference"
+        },
+        {
+            "type": "text",
+            "id": "heading",
+            "label": "FAQ block heading"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop image"
+        },
+        {
+          "type": "checkbox",
+          "id": "above_fold",
+          "label": "Select if above the fold",
+          "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "anchor",
+            "label": "Use anchor links",
+            "default": false
+        },
+        {
+            "type": "text",
+            "id": "anchor_id",
+            "label": "Anchor ID"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GT FAQ Group Accordions"
+    }
+  ]
+}
+{% endschema %}

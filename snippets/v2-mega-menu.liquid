@@ -1,0 +1,162 @@
+<div class="top-level-links-wrapper">
+    <div class="page-width">
+        <div class="top-level-links">
+            {% for block in section.blocks %}
+                {% case block.type %}
+                    {% when 'mega_menu' %}
+                
+                    <div class="link-group">
+
+                        {% comment %} {{ block.settings.menu.links.size }} {% endcomment %}
+                        {% if block.settings.menu.links.size > 1 %}
+
+                            {% capture menu_item_width %}
+                                {% if block.settings.link_title != blank %}
+                                    {% assign menu_item = block.settings.link_title %}
+                                {% else %}
+                                    {% assign menu_item = block.settings.menu.title %}
+                                {% endif %}
+
+                                {% assign font_size = 12.5 %}
+                                {% assign item_size = menu_item | size %}
+                                {% assign item_width = font_size | times: item_size | append: "px" %}
+
+                                style="width: {{ item_width }}";
+                            {% endcapture %}
+
+                            <div class="top-level-link" {{ menu_item_width }}>
+                                {% if block.settings.link_title != blank %}
+                                    {{ block.settings.link_title }}
+                                {% else %}
+                                    {{ block.settings.menu.title }}
+                                {% endif %}
+                                {% render 'v2-icon', icon: 'chevron' %}
+                            </div>
+
+                            <div class="mega-menu-dropdown_outer-wrapper">
+                                <div class="mega-menu-dropdown page-width">
+                                    
+                                    <nav class="sublinks-container">
+                                        <a class="dropdown-title" href="{{ block.settings.menu.url }}" aria-label="Link to {{ block.settings.menu.title }}">{{ block.settings.menu.title }}</a>
+
+                                        {% for sublink in block.settings.menu.links %}
+                                            <a class="sublink" href="{{ sublink.url }}" aria-label="Link to {{ sublink.title }}">{{ sublink.title }}</a>
+                                        {% endfor %}
+                                    </nav>
+
+                                    <div class="block-links-wrapper">
+
+                                        {% if block.settings.block_link_1 != blank %}
+                                            <a class="block-link" href="{{ block.settings.block_link_1.url }}" aria-label="Link to {{ block.settings.block_link_1_title }}">
+
+                                                {% if block.settings.block_link_1_img != blank %}
+                                                    {{ block.settings.block_link_1_img | image_url: width: 500 | image_tag: loading: 'lazy', decoding: "async" }}
+
+                                                {% endif %}
+
+                                                <span class="block-link-title">
+                                                    {% if block.settings.block_link_1_title != blank %}
+                                                        {{ block.settings.block_link_1_title }}
+                                                    {% elsif block.settings.block_link_1.title != blank %}
+                                                        {{ block.settings.block_link_1.title }}
+                                                    {% endif %}
+                                                    <i>{% render 'v2-icon', icon: 'chevron' %}</i>
+                                            </span>
+
+                                            </a>
+                                        {% endif %}
+
+                                        {% if block.settings.block_link_2 != blank %}
+                                            <a class="block-link" href="{{ block.settings.block_link_2.url }}"  aria-label="Link to {{ block.settings.block_link_2_title }}">
+
+                                                {% if block.settings.block_link_2_img != blank %}
+                                                    {{ block.settings.block_link_2_img | image_url: width: 500 | image_tag: loading: 'lazy', decoding: "async" }}
+                                                {% endif %}
+
+                                                <span class="block-link-title">
+                                                    {% if block.settings.block_link_2_title != blank %}
+                                                        {{ block.settings.block_link_2_title }}
+                                                    {% elsif block.settings.block_link_2.title != blank %}
+                                                        {{ block.settings.block_link_2.title }}
+                                                    {% endif %}
+                                                    <i>{% render 'v2-icon', icon: 'chevron' %}</i>
+                                                </span>
+                                            </a>
+                                        {% endif %}
+
+                                        {% if block.settings.block_link_3 != blank %}
+                                            <a class="block-link" href="{{ block.settings.block_link_3.url }}"  aria-label="Link to {{ block.settings.block_link_3_title }}">
+
+                                                {% if block.settings.block_link_3_img != blank %}
+                                                    {{ block.settings.block_link_3_img | image_url: width: 500 | image_tag: loading: 'lazy', decoding: "async" }}
+                                                {% endif %}
+
+                                                <span class="block-link-title">
+                                                {% if block.settings.block_link_3_title != blank %}
+                                                    {{ block.settings.block_link_3_title }}
+                                                {% elsif block.settings.block_link_3.title != blank %} 
+                                                    {{ block.settings.block_link_3.title }}
+                                                {% endif %}
+                                                <i>{% render 'v2-icon', icon: 'chevron' %}</i>
+                                                </span>
+                                            </a>
+                                        {% endif %}
+
+                                    </div>
+                                    
+                                </div>
+                            </div>
+
+                        {% else %}
+
+                        {% capture menu_item_width %}
+                            {% if block.settings.link_title != blank %}
+                                {% assign menu_item = block.settings.link_title %}
+                            {% else %}
+                                {% assign menu_item = block.settings.menu.title %}
+                            {% endif %}
+
+                            {% assign font_size = 12.5 %}
+                            {% assign item_size = menu_item | size %}
+                            {% assign item_width = font_size | times: item_size | append: "px" %}
+
+                            style="width: {{ item_width }}";
+                        {% endcapture %}
+                        
+                        {% comment %} NO SUBLINKS, DO NOT CREATE DROPDOWN {% endcomment %}
+                        <a class="top-level-link" href="{{ block.settings.menu.url }}" aria-label="Link to {{ block.settings.link_title }}" {{ menu_item_width }}>
+                            {% if block.settings.link_title != blank %}
+                                {{ block.settings.link_title }}
+                            {% else %}
+                                {{ block.settings.menu.title }}
+                            {% endif %}
+                            {% comment %} {% render 'v2-icon', icon: 'chevron' %} {% endcomment %}
+                        </a>
+
+
+                        {% endif %}
+                    </div>
+
+                {% when 'menu_link' %}
+                    {% capture menu_item_width %}
+                        {% if block.settings.link_title != blank %}
+                            {% assign menu_item = block.settings.link_title %}
+                        {% endif %}
+
+                        {% assign font_size = 12.5 %}
+                        {% assign item_size = menu_item | size %}
+                        {% assign item_width = font_size | times: item_size | append: "px" %}
+
+                        style="width: {{ item_width }}";
+                    {% endcapture %}
+                    <div class="link-group">
+                        <div class="top-level-link" {{ menu_item_width }}>
+                            <a href="{{ block.settings.link_url }}" aria-label="Link to {{ block.settings.link_title }}">{{ block.settings.link_title }}</a>
+                        </div>
+                    </div>
+                {% endcase %}
+                
+            {% endfor %}
+        </div>
+    </div>
+</div>

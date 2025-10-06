@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "gt-article-grid",
+      "settings": {
+        "text": "",
+        "cursive_font": true,
+        "load_amount": 12,
+        "order_by": "title"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

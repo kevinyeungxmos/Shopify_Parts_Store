@@ -1,0 +1,82 @@
+@import '../../../scss/breakpoints.scss';
+
+.collection-slider {
+    .page-width {
+        overflow: hidden;
+        &.coll {
+            display: none;
+        }
+    }
+    .swiper-container {
+        position: relative;
+        margin-bottom: 37px;
+        
+        .swiper {
+            @include to-sm() {
+                margin-right: -1.5rem;
+                margin-left: -1.5rem;
+                padding-right: 1.5rem;
+                padding-left: 1.5rem;
+            }
+            @include to-md() {
+                margin-right: -5rem;
+                margin-left: -5rem;
+                padding-right: 5rem;
+                padding-left: 5rem;
+            }
+            .swiper-slide {
+                .img-wrap {
+                    border-radius: 50%;
+                    background-color: var(--accent-1-color);
+                    max-width: 137px;
+                    max-height: 137px;
+                    margin: 0 auto;
+                }
+                
+                p {
+                    margin-bottom: 0;
+                }
+            }
+            .swiper-wrapper {
+                &.coll {
+                    .swiper-slide {
+                        .img-wrap {
+                            max-width: 80px;
+                            max-height: 80px;
+                            @include to-md() {
+                                max-width: 137px;
+                                max-height: 137px;
+                            }   
+                        }
+                    }
+                }
+            }
+        }
+        .swiper-button-next, .swiper-button-prev {
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            width: 32px;
+            height: 32px;
+            top: var(--swiper-navigation-top-offset, 55%);
+            &.coll {
+                top: var(--swiper-navigation-top-offset, 40%);
+            }
+            &::after {
+                color: white;
+                font-size: 10px !important;
+            }
+            @include to-md() {
+                display: none;
+            }
+        }
+        .swiper-button-next {
+            right: -16px;
+        }
+        .swiper-button-prev {
+            left: -16px;
+        }
+    } 
+    .collection-slider-button {
+        margin: 0 auto;
+    }
+}

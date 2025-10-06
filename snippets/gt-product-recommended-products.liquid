@@ -1,0 +1,36 @@
+{{ 'section-gt-recommended-products.min.css' | asset_url | stylesheet_tag }}
+
+<div id='{{ section.id }}'>
+
+    <div
+        class="product-recommendations"
+        data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=10"
+    >
+
+        {%- if recommendations.performed and recommendations.products_count > 0 -%} 
+    
+            <div class="swiper recommendations-slider">
+
+                <div class="swiper-wrapper">
+                
+                    {%- for product in recommendations.products -%} 
+
+                        <div class="product swiper-slide">
+
+                            {% render 'gt-product-card' product: product, swiper: true %}
+
+                        </div>
+
+                    {%- endfor -%}
+                
+                </div>
+
+            </div>
+
+        {%- endif -%}
+
+    </div>
+
+</div>
+
+<script src="{{ 'recommended-products.min.js' | asset_url }}" defer></script>

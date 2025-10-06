@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "v2-page",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

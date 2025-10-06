@@ -1,0 +1,191 @@
+{% comment %}
+  
+  === FUNCTIONALITY ===
+
+  Section notes:
+
+  - Static at top of page when scrolling up but not down
+  - Marquee (one at a time on mobile)
+  - Speed Customisable
+  - Stops on hover
+  - Each optionally linkable to another page
+  - GA event when one is clicked
+  - Ability to change background/text colour and edit content/links
+  - Slides per view
+
+
+  Section Author: Dan Hall + jo@quickfiredigital.com
+
+  2023-10-12: Fred Cohen - Added Market awareness.
+
+{% endcomment %}
+
+{% liquid 
+  assign id = section.id
+  assign blocks = section.blocks
+  
+  assign background_color = section.settings.background_color | prepend: "background-color: " | append: ";"
+  assign text_color = section.settings.text_color | prepend: "color: " | append: ";"
+  
+  assign autoplay = section.settings.autoplay
+  assign slides_per_view = section.settings.slides_per_view
+  
+  # Check Enough Slides to Loop
+  assign min_blocks = slides_per_view | times: 2
+%}
+
+{{ 'section-gt-announcement-bar.min.css' | asset_url | stylesheet_tag }}
+
+{%- capture announcement_slides -%}
+  {%- for block in blocks -%}
+    {%- if block.settings.market == blank or block.settings.market == localization.market.handle -%}
+      {%- liquid 
+        assign link = block.settings.link
+        assign text = block.settings.text
+        assign icon = block.settings.icon | image_url: width: 50 | image_tag: loading: 'eager', fetchpriority: 'high', class: 'icon'
+      -%}
+      <div class="swiper-slide">
+          {%- if link != blank -%}
+            <a href="{{ link }}" style="{{ text_color }}" aria-label="Link to {{ text }}">
+          {%- endif -%}
+
+          {%- if icon != blank -%}
+            {{- icon -}}
+          {%- endif -%}
+          
+          {%- if text != blank -%}
+            {{- text -}}
+          {%- endif -%}
+
+          {%- if link != blank -%}</a>{%- endif -%}
+      </div>
+      
+    {% endif -%}
+  {%- endfor -%}
+{% endcapture -%}
+
+<div
+    class="swiper announcement-bar-slider" style="{{- background_color -}}{{- text_color -}}">
+  <div class="swiper-wrapper">
+    {{ announcement_slides }}
+    
+    {% unless slides_per_view >= min_blocks %}
+      {{ announcement_slides }}
+    {% endunless %}
+  </div>
+</div>
+
+{%- if blocks.size > 1 -%}
+  <script>
+    document.addEventListener('DOMContentLoaded',  function() {
+
+      const swiper_announcement = new window.swiper('.announcement-bar-slider', {
+            slidesPerView: 1,
+            centeredSlides: true,
+            spaceBetween: 0,
+            loop: true,
+            breakpoints: {
+                900: {
+                    slidesPerView: {{ slides_per_view }},
+                }
+            },
+            disableOnInteraction: false,
+            
+            
+            {% if autoplay >= 0.5 %}
+                autoplay: {
+                    delay: {{ autoplay | times: 1000 }},
+                    pauseOnMouseEnter: true,
+                },
+            {% endif %}
+            
+            on: {
+              afterInit: function () {
+                const announcement_swiper = this.el.closest('.announcement-bar');
+                if ( announcement_swiper ) {
+                  announcement_swiper.classList.remove('loading');
+                }
+              }
+            }
+      });
+
+    });
+  </script>
+{%- endif -%}
+
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "tag": "section",
+  "class": "announcement-bar loading",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background colour", 
+      "default": "#26292B"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text colour"
+    },
+    {
+      "type": "range",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "unit": "s",
+      "id": "autoplay",
+      "label": "Autoplay speed",
+      "default": 1.5
+    },
+    {
+      "type": "range",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "id": "slides_per_view",
+      "label": "Slides in view (Not mobile)",
+      "default": 1
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Slide",
+      "type": "slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Text here"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "market",
+          "label": "Market",
+          "default": "gb",
+          "info": "Blank means the all markets, otherwise put in the market handle (eg gb or united-states)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar"
+    }
+  ]
+}
+{% endschema %}

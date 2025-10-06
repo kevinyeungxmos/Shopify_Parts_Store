@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "gt-product-card",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

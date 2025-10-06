@@ -1,0 +1,51 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "main": {
+      "type": "gt-page",
+      "settings": {
+        "hide_breadcrumbs": false,
+        "hide_title": false
+      }
+    },
+    "gt_text_B8FVEp": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "small",
+        "heading": "",
+        "heading_style": false,
+        "text": "<p><span style=\"text-decoration:underline\"><strong>Conditions de l’ Offre GREENWORKS Automne 2024 « Votre 2ème batterie offerte »</strong></span><span style=\"text-decoration:underline\"><br/><br/><br/></span><strong>POUR BÉNÉFICIER DE L’OFFRE:</strong></p><p><strong>1.ACHETEZ</strong> <strong>chez M. BRICOLAGE ou les BRICONAUTES</strong> <strong>entre le 01/09/2024 et le 30/11/2024</strong> :</p><p>Le KIT souffleur 48V + batterie 2Ah + chargeur </p><p><br/>Référence : 2407307UA Modèle : GD48ABK2 EAN : 8935314102626</p><p>Le KIT tronçonneuse 48V + batterie 4Ah + chargeur + chargeur <br/><br/>Référence : 2006007UB Modèle : GD48CS36K4 </p><p>EAN : 6952909060828</p><p><strong>2.RENDEZ-VOUS SUR LE SITE</strong> <span style=\"text-decoration:underline\"><em>www.greenworkstools.fr/pages/batteriegratuite</em></span> au<br/>plus tard à la limite d’inscription minuit le 14/12/2024</p><p><strong> </strong></p><p><strong>3.REMPLISSEZ LE FORMULAIRE D’INSCRIPTION</strong> <span style=\"text-decoration:underline\"><strong>AU PLUS TARD 15 JOURS APRES VOTE ACHAT</strong></span><strong> EN INDIQUANT</strong></p><p> </p><p>ATTENTION :<br/>veillez à bien noter et conserver la référence/numéro du dossier de demande indiqué sur l’écran après soumission de votre demande (aucun email de confirmation de votre demande ne sera envoyé). </p><p> </p><p><span style=\"text-decoration:underline\">Le choix de votre outil au moment de votre inscription sera ferme et définitif, il ne pourra pas être modifié par la suite.</span> Veillez à indiquer le bon lieu d’achat et modèle/voltage de du kit produit éligible acheté afin de recevoir la batterie adaptée à cet outil. </p><p> </p><p>Merci de bien vouloir renseigner une <strong>adresse de livraison correcte et complète</strong> vous permettant de réceptionner le colis. Toute erreur dans la rédaction de vos coordonnées ayant pour conséquence une impossibilité de livraison par le transporteur ne pourra donner lieu à une correction de ces informations, le dossier sera considéré comme non conforme.</p><p> </p><p>Il ne sera<strong> accepté qu’un seul dossier par foyer ou société </strong>(même facture, raison<br/>sociale, SIRET, nom, prénom, email, adresse)<strong> sur toute la durée de l’opération. </strong>Par<br/>dossier s’entend<strong> une demande de 2ème batterie GREENWORKS en cadeau pour l’achat d’un kit outil éligible.</strong></p><p> </p><p> </p><p><strong>4.Suivi de votre participation</strong></p><p>Si votre participation respecte toutes les conditions de l’offre, vous recevrez un email de confirmation de<br/>dossier et vous recevrez votre batterie GREENWORKS <strong>dans un délai de 4 semaines</strong> à compter de la date de validation de votre dossier conforme. Un E-mail de GLOBETOOLS vous sera envoyé avec le numéro de suivi de l’envoi de votre batterie.<br/><br/></p><p>Tout dossier illisible, incomplet, frauduleux, ne respectant pas toutes les conditions de l’offre ou envoyé après la date limite d’inscription sera considéré comme non conforme.</p><p>Merci d’avoir choisi Greenworks!</p><p><br/><em>L'organisateur de la campagne promotionnelle est la société GLOBE TECHNOLOGIES SWEDEN AB Hjortronvägen 3 SE-55475 Jönköping Suède. <br/><br/>Ces offres promotionnelles s’appliquent uniquement aux achats effectués en France pendant les périodes promotionnelles indiquées par l’enseigne partenaire et uniquement chez les magasins participants. </em></p><p> </p>",
+        "text_alignment": "left",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "srklr_battery_form_aTkVzG": {
+      "type": "srklr-battery-form",
+      "settings": {
+        "srklr-form-url": "/tools/support/battery/form/?page={{ page.title }}",
+        "srklr-form-id": "battery-form"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "gt_text_B8FVEp",
+    "srklr_battery_form_aTkVzG"
+  ]
+}

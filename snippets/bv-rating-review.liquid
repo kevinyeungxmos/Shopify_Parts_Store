@@ -1,0 +1,21 @@
+{%- if localization.market.handle == 'germany' -%}
+  <script src="https://apps.bazaarvoice.com/deployments/greenworks-emea/main_site/production/de_DE/bv.js" async></script>
+{%-  elsif localization.market.handle == 'italy' -%}
+<script src="https://apps.bazaarvoice.com/deployments/greenworks-emea/main_site/production/it_IT/bv.js" async></script>
+{%-  elsif localization.market.handle == 'france' -%}
+  <script src="https://apps.bazaarvoice.com/deployments/greenworks-emea/main_site/production/fr_FR/bv.js" async></script>
+{%-  else localization.market.handle == 'sweden' -%}
+  <script src="https://apps.bazaarvoice.com/deployments/greenworks-emea/main_site/production/sv_SE/bv.js" async></script>
+{%- endif -%}
+
+{% comment %}
+<!-- Bazaarvoice Ratings & Reviews -->
+{% endcomment %}
+<div data-bv-show="reviews" data-bv-product-Id="{{product.id}}">
+  {% if product.metafields.bazaarvoice.reviews %}
+  {{ product.metafields.bazaarvoice.reviews }}
+  {% endif %}
+</div>
+{% comment %}
+<!-- End Bazaarvoice Ratings & Reviews -->
+{% endcomment %}

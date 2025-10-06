@@ -1,0 +1,7 @@
+#
+{%- liquid
+    for metaobject in shop.metaobjects.restricted_zip_codes.values
+        echo metaobject.zip_codes.value
+    endfor
+-%}
+#

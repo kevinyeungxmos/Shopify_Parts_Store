@@ -1,0 +1,86 @@
+{% comment %}
+  Shopify Wishlist
+  Usage:
+    - Create a new page in the Shopify admin
+      - Admin > Online store > Pages > Add page
+    - Set the new page's template to: 'page.wishlist'
+    - Do NOT remove the `grid-wishlist` attribute
+  
+  Notes:
+  - The grid will be populated with product cards using Javascript
+  - Any content inside of the `[grid-wishlist]` element will be completely replaced by the product cards
+  
+  Tip:
+  - Place a loading element inside the `[grid-wishlist]` element and it will automatically be removed once the product cards have loaded
+  - Add any liquid code before/after the grid element
+{% endcomment %}
+
+<link rel="stylesheet" href="{{ 'section-gt-wishlist.min.css' | asset_url }}" >
+
+
+<div class='wishlist-page page-width'> 
+
+  {% render 'v2-breadcrumbs' %}
+
+  {% comment %} <div style='display: flex; justify-content: space-between; margin-bottom: 25px; align-items: center;'>
+    
+    <h1 class="heading-md">My Wishlist</h1>
+    <button class='clear-wishlist'>Clear Wishlist</button>
+
+  </div>
+
+  <div class="wishlist__grid vertical-margin" grid-wishlist>
+    <p class="wishlist__loader full-width text-center">Loading...</p>
+  </div> {% endcomment %}
+  
+  <div class="wishlist-grid-container">
+    <h1 class="heading-md">{{ section.settings.title }}</h1>
+    <div class="wishlist__grid " grid-wishlist>
+    </div>
+    <div class="empty-wishlist">
+      <span class="heading-sm"> {{ section.settings.fallback_text }}</span> 
+      <a href="{{ section.settings.link_url }}" class="button-1">{{ section.settings.link_text }}</a>
+    </div>
+    <div class="loader"></div>
+  </div>
+</div>
+
+
+<script src="{{ 'wishlist.min.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+    "name": "GT Wishlist page",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "My Wishlist"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "fallback_text",
+        "label": "Empty wishlist text",
+        "default": "Your wishlist is empty."
+      },
+      {
+        "type": "text",
+        "id": "link_text",
+        "label": "Link text",
+        "default": "Continue shopping"
+      },
+      {
+        "type": "text",
+        "id": "link_url",
+        "label": "Link URL",
+        "default": "/collections/all"
+      }
+    ],
+    "presets": [
+      {
+        "name": "GT Wishlist page"
+      }
+    ]
+  }
+{% endschema %}

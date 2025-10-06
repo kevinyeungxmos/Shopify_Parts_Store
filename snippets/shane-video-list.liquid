@@ -1,0 +1,60 @@
+{%- liquid 
+   assign pro_video = product.metafields.custom.product_video.value
+   assign pro_video_array = pro_video | split: "|"
+-%}
+<div class="swiper shane-pro-video-swiper">
+    <div class="swiper-wrapper">
+      {% for video_list in pro_video_array %}
+      {% assign video_content = video_list | split: "," %}
+      <div class="swiper-slide">
+        <img src="{{ video_content[0] }}">
+        <div class="shane-video-play" date-url="{{ video_content[1] }}">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+              <path d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM188.3 147.1c7.6-4.2 16.8-4.1 24.3 .5l144 88c7.1 4.4 11.5 12.1 11.5 20.5s-4.4 16.1-11.5 20.5l-144 88c-7.4 4.5-16.7 4.7-24.3 .5s-12.3-12.2-12.3-20.9V168c0-8.7 4.7-16.7 12.3-20.9z"/>
+          </svg>
+        </div>                          
+      </div>
+      {% endfor %}
+    </div>
+    <div class="swiper-button-next shane-sbut"></div>
+    <div class="swiper-button-prev shane-sbut"></div>
+  </div>
+  <div class="shane-show-video">
+    <div class="close-pro-video">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/>
+        </svg>
+    </div>
+    <iframe frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+<script>
+$(document).ready(function(){  
+    $(".shane-pro-video-swiper .swiper-slide .shane-video-play").click(function(){
+        $("#shane_video_list .shane-show-video").css("display","flex");
+        var video_url = $(this).attr("date-url");
+        $("#shane_video_list .shane-show-video>iframe").attr("src", video_url);
+    });
+    $("#shane_video_list .shane-show-video .close-pro-video").click(function(){
+        $("#shane_video_list .shane-show-video").css("display","none");
+        $("#shane_video_list .shane-show-video>iframe").attr("src", "");
+    });
+    new window.swiper(".shane-pro-video-swiper",{
+      slidesPerView: 1.4,
+      spaceBetween: 10,
+      navigation: {
+        nextEl: ".swiper-button-next.shane-sbut",
+        prevEl: ".swiper-button-prev.shane-sbut"
+      },
+      breakpoints: {
+        1134: {
+          slidesPerView: 2,
+          spaceBetween: 20
+        },
+        1500: {
+          slidesPerView: 2.8,
+          spaceBetween: 20
+        }
+      }
+    });
+})
+</script>

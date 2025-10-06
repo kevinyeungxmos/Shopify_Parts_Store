@@ -1,0 +1,121 @@
+<div id="cart-drawer-container">
+
+    <div class="side-cart-recommended">
+        
+        <div class="swiper cart-recommendations-slider">
+            <div class="recommended-heading">
+    
+                <h2 class="heading-md">
+                
+                    {{ 'side_cart.side_cart_messages.recommendation_heading' | t }}
+
+                </h2>
+
+            </div>
+            <div class="swiper-wrapper">
+
+                {%- if settings.recommended_product_list != blank -%}
+            
+                    {%- for rec_product in settings.recommended_product_list limit: 10 -%} 
+
+                        <div class="product swiper-slide">
+
+                            {% render 'gt-product-card' product: rec_product, swiper: true %}
+
+                        </div>
+
+                    {%- endfor -%}
+
+                {%- elsif settings.recommended_collection.products != blank -%}
+
+                    {%- for rec_coll_product in settings.recommended_collection.products limit: 10 -%} 
+
+                        <div class="product swiper-slide">
+
+                            {% render 'gt-product-card' product: rec_coll_product, swiper: true %}
+
+                        </div>
+
+                    {%- endfor -%}
+
+                {%- endif -%}
+            
+            </div>
+
+        </div>
+        <div class="swiper-button-next cart-rec"></div>
+        <div class="swiper-button-prev cart-rec"></div>
+    
+        <div class="side-cart-recommended-container">
+        </div>
+    
+    </div>
+
+    <div id="cart-drawer">
+
+        <div class="top">
+            <div class="cart-tabs">
+                <button class="cart-tab active" data-tab="basket-cart">
+                    {% render 'v2-icon', icon: 'shopping-cart' %}
+                    <span data-title="Basket">{{ 'side_cart.side_cart_buttons_and_tabs.cart_items' | t }}</span>
+                </button>
+                <button class="cart-tab" data-tab="saved-cart">
+                    {% render 'v2-icon', icon: 'heart-full' %}
+                    <span data-title="Saved">{{ 'side_cart.side_cart_buttons_and_tabs.saved_items' | t }}</span>
+                </button>
+            </div>
+            <span class="closeSideCart">{% render 'v2-icon' icon: 'menu-close' %}</span>
+        </div>
+
+        
+        <form action="/cart" method="post" novalidate class="cart basket-cart cart-content" style="flex: 1; display: flex;">
+            
+            <div class="free-delivery-status" data-money-format="{{ localization.country.currency.symbol }}" data-free-delivery="{{ settings.free_delivery }}">
+                {% render 'v2-icon', icon: 'delivery-white' %}
+                <span class="free-delivery-text">{{ 'side_cart.side_cart_messages.free_delivery' | t }}</span>
+            </div>
+            {% comment %} Side cart section render is injected here {% endcomment %}
+            <div class="inner"></div>
+            {% comment %} <div class="side-cart-recommended-container-mobile">
+                {% render 'gt-side-cart-recommendations', mobile: true %}
+            </div> {% endcomment %}
+
+            {% comment %} <div class="cart-details">
+
+                <div class="total-wrapper">
+
+                    <div class="heading-sm body-font">{{ 'side_cart.side_cart_buttons_and_tabs.total' | t }}:</div> 
+                    
+                    <div class="sub-total heading-sm body-font" data-sub-total="{{ cart.items_subtotal_price }}">{{ cart.items_subtotal_price | money }}</div>
+                    
+                </div>
+
+            </div> {% endcomment %}
+            <div class="buttons">
+
+                {% if additional_checkout_buttons %}
+                    <div class="additional-checkout-buttons">
+                    {{ content_for_additional_checkout_buttons }}
+                    </div>
+                {% endif %}
+
+                <a href="/checkout" class="button-1 checkout" aria-label="Link to Checkout">{{ 'side_cart.side_cart_buttons_and_tabs.checkout' | t }}</a>
+
+            </div>
+
+        </form>
+
+        <div class="saved-cart cart-content">
+            {% comment %} <div class="content-heading">
+                {% render 'v2-icon', icon: 'heart-full' %}
+                <span class="heading-md">{{ 'side_cart.side_cart_buttons_and_tabs.saved_items_heading' | t }}</span>
+            </div> {% endcomment %}
+            <div class="grid-container">
+                <div class="side-cart-saved-grid" side-cart-grid-wishlist data-no-saved-items="{{ 'side_cart.side_cart_messages.no_saved_items' | t }}">
+                </div>
+                <div class="loader"></div>
+            </div>
+        </div>
+
+    </div>
+</div>

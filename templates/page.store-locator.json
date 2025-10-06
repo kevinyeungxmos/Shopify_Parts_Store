@@ -1,0 +1,28 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "gt_store_locator_ytEMKb": {
+      "type": "gt-store-locator",
+      "settings": {
+        "title": "Store Locator",
+        "description": "Enter your location below and find your nearest Greenworks store!",
+        "placeholder_text": "Enter location...",
+        "find_my_location_text": "Find my location",
+        "show_map_text": "Show Map",
+        "hide_map_text": "Hide Map",
+        "no_store_data_text": "<p>No store data found<\/p>"
+      }
+    }
+  },
+  "order": [
+    "gt_store_locator_ytEMKb"
+  ]
+}

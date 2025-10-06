@@ -1,0 +1,12 @@
+{
+    "sections": {
+      "main": {
+        "type": "gt-policy-page",
+        "settings": {
+        }
+      }
+    },
+    "order": [
+      "main"
+    ]
+}

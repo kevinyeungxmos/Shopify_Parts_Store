@@ -1,0 +1,8 @@
+{
+  "parent": "collection.category-template.json",
+  "context": {
+    "market": "eu"
+  },
+  "sections": {
+  }
+}

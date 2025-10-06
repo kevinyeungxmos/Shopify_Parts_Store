@@ -1,0 +1,246 @@
+<div class="page-width">{% render 'v2-breadcrumbs' %}</div>
+<div class="customer register">
+  
+  <div class="wrapper page-width">
+    <h1 class="heading-md">{{ 'customer.register.title' | t }}</h1>
+    {% if 'customer.register.body' | t != blank %}
+      <div class="body">{{ 'customer.register.body' | t }}</div>
+    {% endif %}
+    {% comment %} <span class="required">*{{ 'customer.login_page.required' | t }}</span> {% endcomment %}
+  {%- form 'create_customer', class: 'qf-form', return_to: routes.account -%}    
+      {%- if form.errors -%}
+        <div class='form-errors'>
+
+          <div class="error-messages">
+            <ul>
+              {%- for field in form.errors -%}
+                <li>
+                  {%- if field == 'form' -%}
+                    {{ form.errors.messages[field] }}
+                  {%- else -%}
+                    <a href="#RegisterForm-{{ field }}" aria-label="Link to fields">
+                      {{ form.errors.translated_fields[field] | capitalize }}
+                      {{ form.errors.messages[field] }}
+                    </a>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+
+        </div>
+      {%- endif -%}
+      
+      {% comment %} <div class="field qf-form">
+        <label for="RegisterForm-FullName">
+          {{ 'customer.register.full_name' | t }}*<span class="required-mobile">*{{ 'customer.login_page.required' | t }}</span>
+        </label>
+        <input
+          type="text"
+          name="customer[full_name]"
+          id="RegisterForm-FullName"
+          {% if form.full_name %}
+            value="{{ form.full_name }}"
+          {% endif %}
+          autocomplete="given-name"
+          placeholder="{{ 'customer.register.full_name' | t }}"
+          required
+        >
+        <span class="error-message" style="color: red;"></span>
+      </div> {% endcomment %}
+      <div class="field qf-form">
+        <label for="RegisterForm-FirstName">
+          {{ 'customer.register.first_name' | t }}* <span class="required-mobile">* {{ 'customer.login_page.required' | t }}</span>
+        </label>
+        <input
+          type="text"
+          name="customer[first_name]"
+          id="RegisterForm-FirstName"
+          {% if form.first_name %}
+            value="{{ form.first_name }}"
+          {% endif %}
+          autocomplete="given-name"
+          placeholder="{{ 'customer.register.first_name' | t }}"
+          required
+        >
+        <span class="error-message" style="color: red;"></span>
+      </div>
+
+      <div class="field qf-form">
+        <label for="RegisterForm-LastName">
+          {{ 'customer.register.last_name' | t }}* <span class="required-full">* Required fields</span>
+        </label>
+        <input
+          type="text"
+          name="customer[last_name]"
+          id="RegisterForm-LastName"
+          {% if form.last_name %}
+            value="{{ form.last_name }}"
+          {% endif %}
+          autocomplete="family-name"
+          placeholder="{{ 'customer.register.last_name' | t }}"
+          required
+        >
+        <span class="error-message" style="color: red;"></span>
+      </div>
+
+      <div class="field qf-form email">
+        <label for="RegisterForm-email">
+          {{ 'customer.register.email' | t }}*
+        </label>
+        <input
+          type="email"
+          name="customer[email]"
+          id="RegisterForm-email"
+          {% if form.email %}
+            value="{{ form.email }}"
+          {% endif %}
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="email"
+          aria-required="true"
+          {% if form.errors contains 'email' %}
+            aria-invalid="true"
+            aria-describedby="RegisterForm-email-error"
+          {% endif %}
+          placeholder="{{ 'customer.register.email' | t }}"
+          required
+        >
+
+        <span class="error-message" style="color: red;"></span>
+
+        {%- if form.errors contains 'email' -%}
+          <span id="RegisterForm-email-error" class="form__message">
+            {{ form.errors.translated_fields.email | capitalize }}
+            {{ form.errors.messages.email }}.
+          </span>
+        {%- endif -%}
+      </div>
+
+      <div class="field qf-form">
+        <label for="RegisterForm-password">
+          {{ 'customer.register.password' | t }}*
+        </label>
+        <input
+          type="password"
+          name="customer[password]"
+          id="RegisterForm-password"
+          aria-required="true"
+          {% if form.errors contains 'password' %}
+            aria-invalid="true"
+            aria-describedby="RegisterForm-password-error"
+          {% endif %}
+          placeholder="{{ 'customer.register.password' | t }}"
+          required
+        >
+
+        <span class="error-message" style="color: red;"></span>
+      </div>
+
+      <div class="field qf-form">
+        <label for="password_confirmation">
+          {{ 'customer.activate_account.password_confirm' | t }}*
+        </label>
+
+        <input
+          type="password"
+          name="customer[password_confirmation]"
+          id="password_confirmation"
+          autocomplete="new-password"
+          placeholder="{{ 'customer.activate_account.password_confirm' | t }}"
+          {% if form.errors contains 'password' %}
+            aria-invalid="true"
+            aria-describedby="password_confirmation-error"
+          {% endif %}
+          required
+        >
+
+        <div id="password-error" class="error-message"></div>
+
+        {%- if form.errors contains 'password' -%}
+            <span id="RegisterForm-password-error" class="form__message">
+              {{ form.errors.translated_fields.password | capitalize }}
+              {{ form.errors.messages.password }}.
+            </span>
+          {%- endif -%}
+        {%- if form.errors contains 'password_confirmation' -%}
+          <small id="password_confirmation-error" class="form__message">
+            {{ form.errors.translated_fields.password_confirmation | capitalize }}
+            {{ form.errors.messages.password_confirmation }}
+          </small>
+        {%- endif -%}
+      </div>
+
+      <div class="field qf-form custom-checkboxes">
+        <div class="custom-checkbox terms">
+          <p>{{ 'general.checkboxes.tc' | t }} <a href="/policies/privacy-policy">{{ 'general.checkboxes.pp' | t }}</a></p>
+        </div>
+        {% assign marketing = 'general.checkboxes.marketing' | t %}
+        <input type="hidden" name="customer[accepts_marketing]" value="false" />
+        {% render 'v2-custom-checkbox',
+          name: 'customer[accepts_marketing]',
+          label: marketing,
+          required: false
+        %}
+      </div>
+
+
+      <div class="field qf-form submit">
+        <a href="/account/login" class="button-2">{{ 'customer.register.have_account' | t }}</a>
+        <button class="button-1 submitForm">{{ 'customer.register.submit' | t }}</button>
+      </div>
+
+      {% comment %}
+        <!-- Validation -->
+        {% if form.posted_successfully? %}
+          Comment posted successfully!
+        {% else %}
+            {{ form.errors | default_errors }}
+        {% endif %}
+      {% endcomment %}
+    {%- endform -%}
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const form = document.querySelector('form#create_customer');
+    const password = document.querySelector('#RegisterForm-password');
+    const confirm_password = document.querySelector('#password_confirmation');
+    const submit = form.querySelector('.submitForm');
+    const error = `{{ 'customer.register.error_span' | t }}`;
+    const password_match = `{{ 'customer.register.password_match' | t }}`;
+
+    function validateForm() {
+      let inputs = form.querySelectorAll('input[required]:not([type="checkbox"])');
+      let isValid = true;
+
+      inputs.forEach(input => {
+        let errorSpan = input.closest('div').querySelector('.error-message');
+        errorSpan.innerHTML = '';
+
+        if (input.value.trim() === '') {
+          errorSpan.innerHTML = error;
+          isValid = false;
+        }
+      });
+
+      let password_error_text = document.getElementById('password-error');
+      password_error_text.innerHTML = '';
+
+      if (password.value !== confirm_password.value || password.value === '') {
+        // passwords don't match or password is empty
+        password_error_text.innerHTML = password_match;
+        isValid = false;
+      }
+
+      return isValid;
+    }
+
+    submit.addEventListener('click', (e) => {
+      if (!validateForm()) {
+        e.preventDefault(); // Prevent form submission if there are validation errors
+      }
+    });
+  });
+</script>

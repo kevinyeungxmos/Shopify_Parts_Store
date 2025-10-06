@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "gt-page",
+      "settings": {
+        "hide_breadcrumbs": false,
+        "hide_title": false
+      }
+    },
+    "f0e81b49-afa8-4050-9386-3a255e5db73d": {
+      "type": "gt-faqs",
+      "settings": {
+        "ref": "robotic-mower-support",
+        "link": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "f0e81b49-afa8-4050-9386-3a255e5db73d"
+  ]
+}

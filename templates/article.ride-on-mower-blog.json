@@ -1,0 +1,246 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "gt_text_XXRA4D": {
+      "type": "gt-text",
+      "disabled": true,
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "",
+        "heading_style": true,
+        "text": "",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(245, 245, 245, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "main": {
+      "type": "gt-main-article",
+      "disabled": true,
+      "settings": {}
+    },
+    "gt_page_header_qmANYf": {
+      "type": "gt-page-header",
+      "blocks": {
+        "anchor_links_tJRwFy": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "",
+            "anchor_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "anchor_links_tJRwFy"
+      ],
+      "settings": {
+        "heading_style": true,
+        "heading": "60V Mini- Rider",
+        "text": "",
+        "background_color": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(238, 238, 238, 1) 100%)",
+        "text_color": "#ffffff",
+        "image": "shopify://shop_images/188A3164-1200x800-5b2df79.jpg",
+        "overlay": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "overlay_opacity": 50,
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_LkMWN3": {
+      "type": "gt-text",
+      "blocks": {
+        "anchor_links_ztcUYX": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "",
+            "anchor_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "anchor_links_ztcUYX"
+      ],
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "<strong>Experience Greenworks' Intelligent Power and gas-free future of lawn care. Sharper, faster, stronger.</strong>  ",
+        "heading_style": false,
+        "text": "",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(245, 245, 245, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_image_slider_LE9Tyh": {
+      "type": "gt-text-image-slider",
+      "blocks": {
+        "image_picker_cyV37V": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/Greenworks_Jan_31-0067-1273x811-d631e3f_6d20851a-b9ba-4caf-b2bb-94bfb4cd19fc.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_cyV37V"
+      ],
+      "settings": {
+        "title": "<strong>Faster mow. Superior cut.</strong>",
+        "title_type": false,
+        "body": "<p>Unleash the power of the Greenworks 60V Mini-Rider, equipped with the most advanced cutting-edge technology in the industry. Where gas mowers fail, our mowers rise to the challenge, intuitively detecting extreme cutting conditions to unleash optimal power to the blade motors, ensuring a constant blade speed as it effortlessly conquers tall, thick, and wet grass.</p>",
+        "colour": "#000000",
+        "background": "#f5f5f5",
+        "banner_height": false,
+        "collection": "",
+        "product": "",
+        "btn_text": "View Collection",
+        "anchor_text": ""
+      }
+    },
+    "gt_text_image_slider_Bi4n9d": {
+      "type": "gt-text-image-slider",
+      "blocks": {
+        "image_picker_NkfiKM": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/188A3084-1200x800-5b2df79.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_NkfiKM"
+      ],
+      "settings": {
+        "title": "<strong>Cut all day with \"Mow, Swap, and Go\" technique </strong>",
+        "title_type": false,
+        "body": "<p>Mow up to 4,500m2 on a single charge with the included batteries. For continuous mowing, use three batteries while the remaining three charge. The \"mow, swap, and go\" process is seamless: place one battery in each dual-port charger, then hop on your mower and get to work. In just 45 minutes, the other three batteries will be ready. The removable battery is compatible with over 75 other Greenworks 60V tools, ensuring versatility and efficiency across your entire yard care arsenal.</p>",
+        "colour": "#000000",
+        "background": "#f5f5f5",
+        "banner_height": false,
+        "collection": "",
+        "product": "",
+        "btn_text": "View Collection",
+        "anchor_text": ""
+      }
+    },
+    "gt_text_Yhynjf": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "<strong>ENJOY A BETTER MOWING EXPERIENCE</strong>",
+        "heading_style": false,
+        "text": "",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_image_slider_EgMaV3": {
+      "type": "gt-text-image-slider",
+      "blocks": {
+        "image_picker_NkpnBT": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/7421902_IU_24-1200x675-128554e.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_NkpnBT"
+      ],
+      "settings": {
+        "title": "<strong>Effortless & Simple</strong>",
+        "title_type": false,
+        "body": "<ul><li><em>All-Electric Power</em><em><strong>:</strong></em><em> </em>Say goodbye to the hassle of constantly refueling, because this innovative 60V Mini-Rider runs on pure electric power. With its batteries, it’s ready to tackle even the most demanding tasks, mowing up to 4,500m2 on just one charge.  </li><li><strong>Low Maintenance: </strong>With 80% fewer moving parts, there’s no more time and money wasted on fuel, oil, belts, and pulleys. Instead, you can focus your time and energy on what really matters - mowing.</li><li><strong>Less Downtime: </strong>With an industry-best 75-minute charge time, you can quickly and efficiently get back to work instead of waiting for your equipment to charge.</li><li><strong>Connectivity: </strong>With 4G/GPS connectivity, you can get real-time battery and unit status feedback, as well as theft protection.</li></ul>",
+        "colour": "#000000",
+        "background": "#f5f5f5",
+        "banner_height": true,
+        "collection": "",
+        "product": "",
+        "btn_text": "View Collection",
+        "anchor_text": ""
+      }
+    },
+    "2b366ae7-b513-4cb3-b499-1380cac28094": {
+      "type": "gt-article-slider",
+      "disabled": true,
+      "settings": {
+        "dark": false,
+        "heading": "Related Articles",
+        "text": "<p>Also browse through our different gardening- and DYI-Blog articles. Discover general tipps that improve your gardening skills and learn helpful things about our tools and how to use them the most efficient way!</p>",
+        "blog": "",
+        "articles_to_show": 10,
+        "anchor_text": ""
+      }
+    },
+    "9e943f21-28f9-41ce-81c8-d5306a48f036": {
+      "type": "gt-featured-products",
+      "disabled": true,
+      "settings": {
+        "collection": "24v",
+        "product_list": [
+          "24v-brad-nailer-tool-only"
+        ],
+        "btn_text": "View Collection"
+      }
+    },
+    "gt_text_Ajy4jF": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "<strong>Do you want to stay updated about our 60V Mini-Rider? Simply sign up to our newsletter below and be the first to receive exclusive information!</strong>",
+        "heading_style": false,
+        "text": "",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#26292b",
+        "background_color": true,
+        "background": "linear-gradient(180deg, rgba(245, 245, 245, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    }
+  },
+  "order": [
+    "gt_text_XXRA4D",
+    "main",
+    "gt_page_header_qmANYf",
+    "gt_text_LkMWN3",
+    "gt_text_image_slider_LE9Tyh",
+    "gt_text_image_slider_Bi4n9d",
+    "gt_text_Yhynjf",
+    "gt_text_image_slider_EgMaV3",
+    "2b366ae7-b513-4cb3-b499-1380cac28094",
+    "9e943f21-28f9-41ce-81c8-d5306a48f036",
+    "gt_text_Ajy4jF"
+  ]
+}

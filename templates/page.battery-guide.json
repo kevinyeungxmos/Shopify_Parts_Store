@@ -1,0 +1,322 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "e7527a23-075a-404c-a535-5e0361694fa0": {
+      "type": "gt-page-header",
+      "blocks": {
+        "56e49d1f-1629-4701-bf6f-6b6af505aa49": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "24V Range",
+            "anchor_link": "24v"
+          }
+        },
+        "anchor_links_Ed8QnP": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "24V+24V Range",
+            "anchor_link": "2x24v"
+          }
+        },
+        "ec6d8839-0b50-48f9-8462-80c03497457b": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "24V/48V Range",
+            "anchor_link": "48v"
+          }
+        },
+        "20f5a8a4-fdad-4d48-abe5-1ca4abaec86e": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "40V Range",
+            "anchor_link": "40v"
+          }
+        },
+        "62825b2d-4d0d-4113-bc1d-ebba5d5b2cf2": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "60V Range",
+            "anchor_link": "60v"
+          }
+        }
+      },
+      "block_order": [
+        "56e49d1f-1629-4701-bf6f-6b6af505aa49",
+        "anchor_links_Ed8QnP",
+        "ec6d8839-0b50-48f9-8462-80c03497457b",
+        "20f5a8a4-fdad-4d48-abe5-1ca4abaec86e",
+        "62825b2d-4d0d-4113-bc1d-ebba5d5b2cf2"
+      ],
+      "settings": {
+        "heading_style": true,
+        "heading": "Battery Guide",
+        "text": "Welcome to Greenworks, your partner for powerful, eco-friendly, and battery-powered garden tools! Whether you're looking for a lawnmower, trimmer, chainsaw, or more, our comprehensive guide will help you choose the right voltage for your needs. We offer a variety of batteries in 24V, 24V+24V, 40V, 60V, 80V, and Dual Voltage 24V/48V (available in France). Let's break down which voltage is best for different types of users, garden sizes, and tasks.",
+        "background_color": "linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 1) 100%)",
+        "text_color": "#26292b",
+        "min_height": false,
+        "min_height_value": 300,
+        "overlay": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "overlay_opacity": 0,
+        "anchor_links_snippet": true
+      }
+    },
+    "8bbba198-5189-40b7-b04c-1a2b4f3608b4": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "24be9cde-635f-46cb-aac1-4a1479734ce8": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/G24B4-220830-0134-1501x1125-eaddffb.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "24be9cde-635f-46cb-aac1-4a1479734ce8"
+      ],
+      "settings": {
+        "colour": "#26292b",
+        "background": "#f5f5f5",
+        "title": "<strong>What voltage do I need?</strong>",
+        "title_type": false,
+        "subheading": "",
+        "body": "<p>Before selecting a battery, it's essential to understand the basics of voltage and amp-hour (Ah) ratings:</p><ul><li><strong>Voltage:<br/></strong>Measures the energy capacity of the battery and how much power it can deliver to your tools. A higher voltage means more power, making your<br/>tools more efficient and faster.</li><li><strong>Amp-hour (Ah):<br/></strong>Measures how long a battery can hold a charge. A higher Ah rating means longer run times and less frequent charging.</li></ul><p>For instance, a <strong>24V 2Ah</strong> battery will run for a certain time, and a <strong>24V 4Ah</strong> battery will last twice as long before<br/>needing a recharge. However, it will also take longer to charge fully.</p>",
+        "url_text": "Learn More",
+        "url": "",
+        "button_alignment": "left",
+        "button_style": "button-1",
+        "section_type": "full-width",
+        "reverse": false,
+        "layout": "right",
+        "mobile_layout": "bottom",
+        "banner_height": false
+      }
+    },
+    "a4f8375e-652a-44fc-a0c4-c1c2d94c0c9d": {
+      "type": "gt-text-image-slider",
+      "blocks": {
+        "800038e7-4216-4278-8cf4-5f6c10aabeae": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/G24B4_1-1500x1000-6b42342_6aec4e0f-1bca-447b-8dc8-7fd441e365c1.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "800038e7-4216-4278-8cf4-5f6c10aabeae"
+      ],
+      "settings": {
+        "title": "The Versatile 24V Range for Small Gardens and DIY",
+        "title_type": false,
+        "body": "<p>The <strong>24V range</strong> from Greenworks is perfect for home gardening and DIY tasks. It powers a variety of tools, including drills, saws, and lawn mowers, for small to medium-sized gardens.</p><ul><li><strong>Target Audience</strong>:<br/>Beginners and hobby gardeners</li><li><strong>Garden Requirements</strong>:<br/>Small gardens (up to 200 m²), light lawn care, and general upkeep</li><li><strong>Power Requirements</strong>:<br/>Low to moderate power, ideal for trimming grass and small shrubs</li><li><strong>Advantages</strong>:<br/>- Lightweight and easy to handle<br/>- Affordable<br/>- Perfect for entry-level gardeners<br/>- Quick charging times with sufficient power for light tasks<br/>- Ideal for light tasks like mowing the lawn and basic garden maintenance</li></ul>",
+        "colour": "#000000",
+        "background": "#f5f5f5",
+        "banner_height": false,
+        "collection": "24v",
+        "product": "",
+        "btn_text": "View Collection",
+        "anchor_text": "24v"
+      }
+    },
+    "gt_text_image_slider_Rkjif4": {
+      "type": "gt-text-image-slider",
+      "blocks": {
+        "image_picker_iN9Tm9": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/G24B4_2-1500x1000-6b42342_1.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_iN9Tm9"
+      ],
+      "settings": {
+        "title": "The 24V+24V Range for Medium Gardens and More Demanding Tasks",
+        "title_type": false,
+        "body": "<p>The <strong>24V+24V</strong> products combine two 24V batteries in one tool, providing double the power of a single 24V battery. This additional power is ideal for medium-sized gardens or tasks that require more muscle, such as cutting tall grass or small branches.</p><ul><li><strong>Target Audience</strong>:<br/>Hobby gardeners with medium-sized gardens who need more power</li><li><strong>Garden Requirements</strong>:<br/>Gardens from 200 m² to 500 m², occasional tougher tasks</li><li><strong>Power Requirements</strong>:<br/>Moderate to high power for more demanding tasks</li><li><strong>Advantages</strong>:<br/>- Double the battery power for more intensive tasks<br/>- Perfect for weekly or monthly garden maintenance<br/>- Great balance between performance and price</li></ul>",
+        "colour": "#000000",
+        "background": "#f5f5f5",
+        "banner_height": false,
+        "collection": "2x-24v",
+        "product": "",
+        "btn_text": "View Collection",
+        "anchor_text": "2x24v"
+      }
+    },
+    "gt_text_image_slider_q8rcPE": {
+      "type": "gt-text-image-slider",
+      "blocks": {
+        "image_picker_QVtEbD": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/4824V_G4824B4_2933507_Battery_Power_Tools_02-2501x1667-216dad9.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_QVtEbD"
+      ],
+      "settings": {
+        "title": "Dual Voltage 24V/48V System (Available in France)",
+        "title_type": false,
+        "body": "<p>The <strong>Dual Voltage 24V/48V</strong> system offers high flexibility for various garden tasks. This system allows users to switch between 24V for lighter tasks and 48V for more powerful tasks, depending on what the job requires.</p><ul><li><strong>Target Audience</strong>:<br/>Gardeners who need versatile tools</li><li><strong>Garden Requirements</strong>:<br/>Gardens from 500 m² to 1,500 m², requiring both light and heavy-duty work</li><li><strong>Power Requirements</strong>:<br/>Flexibility between light-duty and more intensive tasks</li><li><strong>Advantages</strong>:<br/>- Switch between 24V and 48V depending on task intensity<br/>- Energy-efficient: use 24V for light work and 48V for demanding tasks<br/>- Ideal for gardens that need both routine maintenance and tougher work</li></ul>",
+        "colour": "#000000",
+        "background": "#f5f5f5",
+        "banner_height": false,
+        "collection": "48v",
+        "product": "",
+        "btn_text": "View Collection",
+        "anchor_text": "48v"
+      }
+    },
+    "gt_text_zpnWj8": {
+      "type": "gt-text",
+      "name": "GT Text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "Understanding Greenworks Battery Systems",
+        "heading_style": false,
+        "text": "<p>Greenworks uses different voltage systems, and understanding<br/>the differences is key to choosing the right tool:</p><p><strong>24V</strong>: Compact, lightweight power for smaller tools and light tasks.<br/>Uses 1x 24V battery, works with 24V tools, and requires a 24V charger.</p><p><strong>2x24V</strong>: Uses two 24V batteries together to function as a 48V system. Ideal for tools that require more runtime and torque, like mowers or snow blowers.<br/>Uses 2x 24V batteries, delivers 48V power (combined), works with 2x24V tools only, and requires a 24V dual-port charger.</p><p><strong>48V DVT</strong>: A dedicated 48V system that uses a larger, single 48V battery, designed for longer runtimes and heavier workloads.<br/>Uses 1x 48V DVT battery, works with 48V DVT tools only, and requires a 48V DVT charger.</p>",
+        "text_alignment": "center",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "aea87bbd-6505-4296-80e7-60da205e2002": {
+      "type": "gt-text-image-slider",
+      "blocks": {
+        "1c6f1ef9-11c1-4044-989b-e903dd423823": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/G40B6-1-2501x1667-216dad9.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "1c6f1ef9-11c1-4044-989b-e903dd423823"
+      ],
+      "settings": {
+        "title": "The Convenient 40V Range for Medium-Sized Gardens",
+        "title_type": false,
+        "body": "<p>The <strong>40V range</strong> offers more power and is ideal for medium to large gardens or tasks requiring more muscle, such as mowing taller grass or trimming larger shrubs.</p><ul><li><strong>Target Audience</strong>:<br/>Gardeners with medium to large gardens</li><li><strong>Garden Requirements</strong>:<br/>Gardens from 500 m² to 800 m², taller grass, larger shrubs or hedges</li><li><strong>Power Requirements</strong>:<br/>High power for moderate to intensive tasks</li><li><strong>Advantages</strong>:<br/>- Strong performance for larger areas<br/>- Longer battery life and greater flexibility<br/>- Great value for experienced gardeners</li></ul>",
+        "colour": "#000000",
+        "background": "#f5f5f5",
+        "banner_height": false,
+        "collection": "40v",
+        "product": "",
+        "btn_text": "View Collection",
+        "anchor_text": "40v"
+      }
+    },
+    "5039ec54-a5ea-45f2-8ead-ac2486b86745": {
+      "type": "gt-text-image-slider",
+      "blocks": {
+        "10eb9536-a482-4e15-a8ed-65f977f13eda": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/G60B2-6-2501x1667-216dad9.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "10eb9536-a482-4e15-a8ed-65f977f13eda"
+      ],
+      "settings": {
+        "title": "The 60 V series: Powerful garden tools with enormous performance",
+        "title_type": false,
+        "body": "<p>The <strong>60V range</strong> is designed for larger gardens and more demanding tasks. It delivers performance comparable to petrol-powered tools but without the noise, fumes, or vibrations.</p><ul><li><strong>Target Audience</strong>:<br/>Experienced gardeners and homeowners with large gardens</li><li><strong>Garden Requirements</strong>:<br/>Gardens from 800 m² to 1,500 m²</li><li><strong>Power Requirements</strong>:<br/>Very high power for tough, intensive tasks</li><li><strong>Advantages</strong>:<br/>- Maximum power for large areas and dense grass<br/>- Professional-grade quality for demanding tasks<br/>- Longer runtimes and faster work completion</li></ul>",
+        "colour": "#000000",
+        "background": "#f5f5f5",
+        "banner_height": false,
+        "collection": "60v",
+        "product": "",
+        "btn_text": "View Collection",
+        "anchor_text": "60v"
+      }
+    },
+    "f9f98c7c-0387-421f-a3ba-43a6f78c7720": {
+      "type": "gt-faqs",
+      "disabled": true,
+      "settings": {
+        "ref": "coll-test",
+        "heading": "",
+        "link": "shopify://pages/support"
+      }
+    },
+    "gt_text_iM3iUk": {
+      "type": "gt-text",
+      "blocks": {
+        "anchor_links_hicezj": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "",
+            "anchor_link": "faq"
+          }
+        }
+      },
+      "block_order": [
+        "anchor_links_hicezj"
+      ],
+      "name": "GT Text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "Choose the Right Battery for Your Needs",
+        "heading_style": false,
+        "text": "<p>Choosing the right voltage depends on the size of your garden, the tasks you want to perform, and your budget. Greenworks has the perfect solution for every need:</p><p><strong>24V</strong> - Best for small gardens and light tasks</p><p><strong>24V+24V</strong> - Provides extra power for medium gardens and more demanding tasks.</p><p><strong>DVT 24V/48V (France)</strong> - Offers flexibility between light and heavy-duty tasks.</p><p><strong>40V</strong> - A balanced choice for medium to large gardens.</p><p><strong>60V</strong> - Designed for large gardens and tough tasks.</p><p>Pick the voltage that best suits your needs, and enjoy the eco-friendly, powerful performance of Greenworks garden tools!</p>",
+        "text_alignment": "center",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_faqs_Cp7P7g": {
+      "type": "gt-faqs",
+      "name": "GT FAQs",
+      "settings": {
+        "ref": "batteries-chargers-support",
+        "heading": "",
+        "link": ""
+      }
+    }
+  },
+  "order": [
+    "e7527a23-075a-404c-a535-5e0361694fa0",
+    "8bbba198-5189-40b7-b04c-1a2b4f3608b4",
+    "a4f8375e-652a-44fc-a0c4-c1c2d94c0c9d",
+    "gt_text_image_slider_Rkjif4",
+    "gt_text_image_slider_q8rcPE",
+    "gt_text_zpnWj8",
+    "aea87bbd-6505-4296-80e7-60da205e2002",
+    "5039ec54-a5ea-45f2-8ead-ac2486b86745",
+    "f9f98c7c-0387-421f-a3ba-43a6f78c7720",
+    "gt_text_iM3iUk",
+    "gt_faqs_Cp7P7g"
+  ]
+}

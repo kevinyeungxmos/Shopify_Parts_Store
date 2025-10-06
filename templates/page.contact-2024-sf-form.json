@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "gt_text_tBm3wG": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "Contact Us",
+        "heading_style": true,
+        "text": "<p>We want you to be completely satisfied with our products and your overall experience with Greenworks.<\/p><p>Want to get in touch with us? Simply send an e-mail to <a href=\"mailto:customerservice@globetech.com\" title=\"mailto:customerservice@globetech.com\"><span style=\"text-decoration:underline\"><strong>customerservice@globetech.com<\/strong><\/span><\/a><\/p>",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_MQcrEV": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "",
+        "heading_style": true,
+        "text": "<p>We would appreciate it if you could take a moment to rate us. Your feedback is important to us and helps us continually improve our service! <a href=\"https:\/\/greenworks-tools.kundenumfrage.co\/\" target=\"_blank\" title=\"https:\/\/greenworks-tools.kundenumfrage.co\/\"><strong>Click here<\/strong><\/a> for the survey.<\/p>",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    }
+  },
+  "order": [
+    "gt_text_tBm3wG",
+    "gt_text_MQcrEV"
+  ]
+}

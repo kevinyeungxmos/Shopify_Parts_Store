@@ -1,0 +1,606 @@
+{%- liquid 
+comment 
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  
+  Hero Slider Section Notes:
+  
+  - Automatic scroll (Speed customisable)
+  - Title, description, CTA button (Limited to one)
+  - Alignment (Left/Central/Right)
+  - Position on mobile if different
+  - Background image with overlay/gradient (Y/N)
+  - Text and button colours editable
+  - Different image for mobile and desktop (Y/N)
+  - Video (Y/N)
+  
+  
+  Section Author: jo@quickfiredigital.com
+  
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+endcomment 
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#   Hero Slider Section
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+# Hero Slider Stylesheet
+    echo 'section-gt-hero-slider.min.css' | asset_url | stylesheet_tag 
+    
+# Section Variables
+    assign id = section.id
+    assign section_id = id | prepend: "shopify-section-"
+    assign blocks = section.blocks
+
+    assign slides = blocks | where: "type", "slide"
+    assign usps = blocks | where: "type", "usp"
+    
+# Section Settings
+    assign autoplay = section.settings.autoplay | times: 1000
+    assign navigation = section.settings.navigation
+    assign loop = section.settings.loop | prepend: "loop: " | append: "," 
+    
+-%}
+
+{%- if slides.size > 0 -%}
+  <section class="hero-slider-section swiper loading">
+    
+    <div class="swiper-wrapper">
+      {%- for block in slides -%}
+        {%- liquid 
+          # Media Settings
+            assign image_desktop = block.settings.image_desktop
+            assign image_mobile = block.settings.image_mobile
+
+            if forloop.first
+              assign video = block.settings.video | video_tag: image_size: '1000x', autoplay: true, loop: true, muted: true, controls: false, preload: true
+            else
+              assign video = block.settings.video | video_tag: image_size: '1000x', autoplay: true, loop: true, muted: true, controls: false, preload: auto
+            endif
+          
+          # Text Content Settings
+            assign subtitle = block.settings.subtitle
+            assign title = block.settings.title
+            assign text = block.settings.text
+            assign text_color = block.settings.text_color | prepend: "--text-color: " | append: ";"
+            assign bg_color = block.settings.bg_color | prepend: "--bg-color: " | append: ";"
+            assign cursive = block.settings.cursive
+            
+            
+            assign show_buttons = false
+            
+          # Button 1 Settings
+            assign btn_1_text = block.settings.btn_1_text
+            assign btn_1_link = block.settings.btn_1_link
+            assign btn_1_style = block.settings.btn_1_style
+            if btn_1_text != blank and btn_1_link != blank 
+              assign show_buttons = true
+            endif
+          
+          # Button 2 Settings
+            assign btn_2_text = block.settings.btn_2_text
+            assign btn_2_link = block.settings.btn_2_link
+            assign btn_2_style = block.settings.btn_2_style
+            if btn_2_text != blank and btn_2_link != blank 
+              assign show_buttons = true
+            endif
+          
+          # Layout Settings
+            assign horizontal_alignment = block.settings.horizontal_alignment | prepend: "--horizontal-alignment: " | append: ";"
+            assign text_alignment = block.settings.text_alignment | prepend: "--text-alignment: " | append: ";"
+        -%}
+        <div class="swiper-slide" style="{{- text_color -}}{{- bg_color -}}{{- horizontal_alignment -}}{{- text_alignment -}}">
+            
+            <div class="media">
+              {%- if video != blank -%}
+                {{- video -}}
+              {%- else -%}
+                {%- render 'v2-picture', image: image_desktop, image_mobile: image_mobile, desktop_width: 1000, mobile_width: 600, preload: forloop.first, above_fold: forloop.first -%}
+              {%- endif -%}
+            </div>
+            
+            <div class="content-wrapper page-width">
+              <div class="content">
+                
+                {%- if subtitle != blank -%}
+                  <div class="heading-md body-font subtitle">{{- subtitle -}}</div>
+                {%- endif -%}
+                
+                {% if title != blank %}
+                  <div class="heading-lg {% if cursive != true %}body-font{% endif %} title">{{- title -}}</div>
+                {% endif %}
+                
+                {%- if text != blank -%}
+                  <div class="text">{{- text -}}</div>
+                {%- endif -%}
+                
+                {%- if show_buttons == true -%}
+                  <div class="buttons">
+                    {%- if btn_1_link != blank and btn_1_text != blank -%}
+                      <a class="{{- btn_1_style }} link" href="{{- btn_1_link -}}">{{- btn_1_text -}}</a>
+                    {%- endif -%}
+                    {%- if btn_2_link != blank and btn_2_text != blank -%}
+                      <a class="{{- btn_2_style }} link" href="{{- btn_2_link -}}">{{- btn_2_text -}}</a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+                
+              </div>
+            </div>
+            
+        </div>
+      {%- endfor -%}
+    </div>
+    
+    {%- if navigation == true and slides.size > 1 -%}
+      <div class="navigation">
+        <div class="hero-swiper-button-prev swiper-button-prev">{% render 'gt-icons', icon: 'arrow-right' %}</div>
+        <div class="hero-swiper-button-next swiper-button-next">{% render 'gt-icons', icon: 'arrow-right' %}</div>
+      </div>
+    {%- endif -%}
+    
+  </section>
+  {%- if slides.size > 1 -%}
+  <script>
+    document.addEventListener('DOMContentLoaded',  function() {
+      {%- assign hero_swiper_var = id | remove: 'template--' | replace: "-", "_" | prepend: "swiper" -%}
+      const {{ hero_swiper_var }} = new window.swiper('{{- section_id | prepend: "#" | append: " .hero-slider-section.swiper" -}}', {
+        slidesPerView: 1,
+        spaceBetween: 0,
+        {{- loop -}}
+        
+        {%- if autoplay >= 0.5 -%}
+            autoplay: {
+                delay: {{- autoplay -}},
+                pauseOnMouseEnter: true,
+            },
+        {%- endif -%}
+        
+        {%- if navigation == true -%}
+            navigation: {
+                nextEl: '{{- section_id | prepend: "#" | append: " .hero-swiper-button-next.swiper-button-next" -}}',
+                prevEl: '{{- section_id | prepend: "#" | append: " .hero-swiper-button-prev.swiper-button-prev" -}}',
+            },
+        {%- endif -%}
+        
+        on: {
+          afterInit: function () {
+            const swiperEl = this.el;
+            swiperEl.classList.remove('loading');
+          }
+        }
+        
+      });
+      
+    });
+  </script>
+  {%- endif -%}
+{%- endif -%}
+
+{%- liquid 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#   USP Banner Section
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+comment
+  
+  Overview:
+    This section displays USP Cards in a swiper with the option to be displayed as
+    stacked in a grid on mobile. 
+  
+  Section Settings: 
+    * Lazy Loading
+    * Mobile Layout
+  
+  Block Settings:
+    * Image 
+    * Title 
+    * Text
+    * Link Text
+    * Link URL
+    
+endcomment
+
+# USP Banner Stylesheet
+    echo 'section-gt-usp-banner.min.css' | asset_url | stylesheet_tag 
+
+
+#   Section Settings 
+      assign mobile_layout = section.settings.mobile_layout
+
+      assign mobile_swiper = true
+      if section.settings.mobile_layout == 'stack'
+          assign mobile_swiper = false
+      endif
+-%}
+
+<section class="usp-banner-section vertical-margin">
+  <div class="usp-banner page-width swiper">
+    <div class="swiper-wrapper {{ mobile_layout -}}">
+        {%- for block in usps -%}
+          {%- liquid 
+          #   Block Settings
+          assign image = block.settings.image | image_url: width: 200 | image_tag: loading: 'eager', fetchpriority: 'high', preload: true
+          assign title = block.settings.title
+          assign text = block.settings.text
+          assign link_text = block.settings.link_text
+          assign link_url = block.settings.link_url
+          
+          #   Image Fallback
+                if image == blank
+                    assign image = 'image' | placeholder_svg_tag
+                endif
+          -%}
+          <div class="usp-card swiper-slide">
+              <div class="image">{{ image }}</div>
+              <div class="title">{{- title -}}</div>
+              <div class="text">{{- text -}}</div>
+              <a class="link" href="{{- link_url -}}">{{- link_text -}}</a>
+          </div>
+      {%- endfor -%}
+    </div>
+</div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded',  function() {
+        {%- assign usp_swiper_var = id | remove: 'template--' | replace: "-", "_" | prepend: "swiper" -%}
+        const {{ usp_swiper_var }} = new window.swiper('{{- section_id | prepend: "#" | append: " .usp-banner.swiper" -}}', {
+            slidesPerView: 1.25,
+            spaceBetween: 25,
+            centeredSlides: true,
+            centeredSlidesBounds: true,
+            centerInsufficientSlides: true,
+      
+            enabled: {{ mobile_swiper }},
+            
+            {%- if autoplay >= 0.5 -%}
+                autoplay: {
+                    delay: {{- autoplay -}},
+                },
+            {%- endif -%}
+            
+            breakpoints: {
+              390: {
+                  spaceBetween: 25,
+                  slidesPerView: 1.5,
+                  enabled: {{ mobile_swiper }},
+              },
+              425: {
+                  spaceBetween: 25,
+                  slidesPerView: 1.75,
+                  enabled: {{ mobile_swiper }},
+              },
+              650: {
+                  spaceBetween: 30,
+                  slidesPerView: 2.25,
+                  enabled: {{ mobile_swiper }},
+              },
+              800: {
+                  spaceBetween: 30,
+                  slidesPerView: 2.5,
+                  enabled: {{ mobile_swiper }},
+              },
+              900: {
+                  spaceBetween: 30,
+                  slidesPerView: 3.15,
+                  enabled: true,
+              },
+              1100: {
+                  spaceBetween: 30,
+                  slidesPerView: 3.25,
+                  enabled: true,
+              },
+              1200: {
+                  spaceBetween: 30,
+                  slidesPerView: 4,
+                  enabled: true,
+              }
+            },
+            
+            on: {
+              afterInit: function () {
+                const swiperEl = this.el;
+                swiperEl.classList.remove('loading');
+              }
+            }
+            
+        });
+        
+    });
+</script>
+
+
+{%- schema -%}
+  {
+    "name": "Hero slider",
+    "class": "hero-slider-usp-banner-section",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Hero Slider Settings"
+      },
+      {
+        "type": "range",
+        "min": 0,
+        "max": 15,
+        "step": 0.5,
+        "unit": "s",
+        "id": "autoplay",
+        "label": "Autoplay speed",
+        "default": 0
+      },
+      {
+        "type": "checkbox",
+        "id": "navigation",
+        "label": "Show navigation", 
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "loop",
+        "label": "Loop Slides",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "USP Banner Settings"
+      },
+      {
+        "type": "select",
+        "id": "mobile_layout",
+        "label": "Mobile layout",
+        "options": [
+            {
+                "value": "stack",
+                "label": "Stacked"
+            },
+            {
+                "value": "slider",
+                "label": "Slider"
+            }
+        ],
+        "default": "stack"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "Slide",
+        "limit": 6,
+        "settings": [
+          {
+            "type": "header",
+            "content": "Images"
+          },
+          {
+            "type": "image_picker",
+            "id": "image_desktop",
+            "label": "Image (Desktop)"
+          },
+          {
+            "type": "image_picker",
+            "id": "image_mobile",
+            "label": "Image (Mobile)",
+            "info": "If no image is selected mobile will use desktop image"
+          },
+          {
+            "type": "header",
+            "content": "Video", 
+            "info": "This will show instead of any images."
+          },
+          {
+            "type": "video",
+            "id": "video",
+            "label": "Video"
+          },
+          {
+            "type": "header",
+            "content": "Text"
+          },
+          {
+            "type": "checkbox",
+            "id": "cursive",
+            "label": "Cursive Title", 
+            "default": true
+          },
+          {
+            "type": "text",
+            "id": "subtitle",
+            "default": "Subtitle goes here",
+            "label": "Subtitle"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "default": "Title goes here",
+            "label": "Title"
+          },
+          {
+            "type": "inline_richtext",
+            "id": "text",
+            "default": "Text <i>to go</i> <b>here</b>",
+            "label": "Text"
+          },
+          {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Colour",
+            "default": "#26292B"
+          },
+          {
+            "type": "color",
+            "id": "bg_color",
+            "label": "Background Colour",
+            "default": "#FCFCFC"
+          },
+          {
+            "type": "header",
+            "content": "Button 1"
+          },
+          {
+            "type": "text",
+            "id": "btn_1_text",
+            "label": "Button 1 Text"
+          },
+          {
+            "type": "url",
+            "id": "btn_1_link",
+            "label": "Button 1 Link"
+          },
+          {
+            "type": "select",
+            "id": "btn_1_style",
+            "label": "Button 1 Style",
+            "options": [
+              {
+                "value": "button-1",
+                "label": "Style 1"
+              },
+              {
+                "value": "button-2",
+                "label": "Style 2"
+              },
+              {
+                "value": "button-3",
+                "label": "Style 3"
+              },
+              {
+                "value": "button-4",
+                "label": "Style 4"
+              }
+            ],
+            "default": "button-1"
+          },
+          {
+            "type": "header",
+            "content": "Button 2"
+          },
+          {
+            "type": "text",
+            "id": "btn_2_text",
+            "label": "Button 2 Text"
+          },
+          {
+            "type": "url",
+            "id": "btn_2_link",
+            "label": "Button 2 Link"
+          },
+          {
+            "type": "select",
+            "id": "btn_2_style",
+            "label": "Button 2 Style",
+            "options": [
+              {
+                "value": "button-1",
+                "label": "Style 1"
+              },
+              {
+                "value": "button-2",
+                "label": "Style 2"
+              },
+              {
+                "value": "button-3",
+                "label": "Style 3"
+              },
+              {
+                "value": "button-4",
+                "label": "Style 4"
+              }
+            ],
+            "default": "button-2"
+          },
+          {
+            "type": "header",
+            "content": "Layout Settings"
+          },
+          {
+            "type": "select",
+            "id": "horizontal_alignment",
+            "label": "Horizontal alignment",
+            "options": [
+              {
+                "value": "flex-start",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Centre"
+              },
+              {
+                "value": "flex-end",
+                "label": "Right"
+              }
+            ],
+            "default": "flex-start"
+          },
+          {
+            "type": "select",
+            "id": "text_alignment",
+            "label": "Text alignment",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Centre"
+              },
+              {
+                "value": "right",
+                "label": "right"
+              }
+            ],
+            "default": "left"
+          }
+        ]
+      }, 
+      {
+        "type": "usp",
+        "name": "USP",
+        "limit": 4,
+        "settings": [
+          {
+              "type": "image_picker",
+              "id": "image",
+              "label": "Image"
+          },
+          {
+              "type": "header",
+              "content": "Content"
+          },
+          {
+              "type": "text",
+              "id": "title",
+              "default": "USP Title",
+              "label": "Title"
+          },
+          {
+              "type": "textarea",
+              "id": "text",
+              "default": "Text <i>to go</i> <b>here</b>",
+              "label": "Text"
+          },
+          {
+              "type": "header",
+              "content": "Link"
+          },
+          {
+              "type": "text",
+              "id": "link_text",
+              "label": "Link Text"
+          },
+          {
+              "type": "url",
+              "id": "link_url",
+              "label": "Link URL"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Hero slider"
+      }
+    ]
+  }
+{%- endschema -%}

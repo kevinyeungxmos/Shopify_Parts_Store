@@ -1,0 +1,90 @@
+{% comment %}
+
+    === FUNCTIONALITY ===
+
+    Section notes:
+
+    - Carousel of products or limited to ‘X’ number
+    - Scroll off screen on mobile
+    - Tabs showing recently viewed collection input
+
+    Section Author: Jeremy Lee
+
+{% endcomment %}
+
+{{ 'section-gt-recently-viewed.min.css' | asset_url | stylesheet_tag }}
+
+<div class="page-width" id='{{ section.id }}'>
+    <div class="tabs-container">
+        {%- if section.settings.collection != blank -%}
+            <input type="radio" name="tabs" id="tab1" data-tab="1" checked />
+            <label for="tab1"><div class="heading-lg">{{ section.settings.collection.title | capitalize }}</div></label>
+            {% comment %} <span class="heading-lg pipe">|</span> {% endcomment %}
+            <input type="radio" name="tabs" id="tab2" data-tab="2" />
+            <label for="tab2"><div class="heading-lg">{{ 'sections.recently_viewed.title' | t }}</div></label>
+        {%- else -%}
+            <input type="radio" name="tabs" id="tab1" checked />
+            <label for="tab1"><div class="heading-lg">{{ 'sections.recently_viewed.title' | t }}</div></label>
+        {%- endif -%}
+    </div>
+
+    {%- if section.settings.collection != blank -%}
+        <div class="tab content1">
+
+            <div class="swiper best-sellers-swiper">
+                <div class="swiper-wrapper">
+                    {%- for product in section.settings.collection.products limit: 10 -%}
+                        <div class="swiper-slide">
+                            {% render 'gt-product-card', product: product, swiper: true, lazy: true %}
+                        </div>
+                    {%- endfor -%}
+                </div>
+            </div>
+            <div class="swiper-button-next bestsellers-swiper-button-next"></div>
+            <div class="swiper-button-prev bestsellers-swiper-button-prev"></div>
+        
+        </div>
+        <div class="tab content2">
+            <div class="swiper recently-swiper">
+                <div class="swiper-wrapper recently-viewed-slider">
+                </div>
+            </div>
+            <div class="swiper-button-next recently-swiper-button-next"></div>
+            <div class="swiper-button-prev recently-swiper-button-prev"></div>
+        </div>
+    {%- else -%}
+        <div class="tab content1">
+            <div class="swiper recently-swiper">
+                <div class="swiper-wrapper recently-viewed-slider">
+                </div>
+            </div>
+            <div class="swiper-button-next recently-swiper-button-next"></div>
+            <div class="swiper-button-prev recently-swiper-button-prev"></div>
+        </div>
+    {%- endif -%}
+    {% if section.settings.collection != blank %}
+        <a href="{{ section.settings.collection.url }}" class="button-2 recently-viewed-button" aria-label="Link to {{ 'sections.recently_viewed.link_text' | t }}">{{ 'sections.recently_viewed.link_text' | t }}</a>
+    {% endif %}
+</div>
+
+<script src="{{ 'recently-viewed.min.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "GT Recently viewed",
+  "tag": "section",
+  "class": "recently-viewed vertical-margin",
+  "settings": [
+    {
+        "type": "collection",
+        "id": "collection",
+        "label": "Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "GT Recently viewed"
+    }
+  ]
+}
+{% endschema %}

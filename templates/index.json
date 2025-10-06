@@ -1,0 +1,692 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "home_hero_earth_pX7dcL": {
+      "type": "homeHeroEarth",
+      "blocks": {
+        "home_banner_gcVVVP": {
+          "type": "home_banner",
+          "settings": {
+            "collection_heading_1": "Life. Powered. by greenworks",
+            "heading_color": "#FFF",
+            "collection_description_1": "<p>Discover a selection of high-quality tools designed for efficient and effortless garden care. Greenworks offers powerful, battery-powered solutions that combine performance, ease of use and innovation.</p>",
+            "description_color": "#FFF",
+            "desk_description_size": "18px",
+            "mob_description_size": "18px",
+            "collection_image_1": "shopify://shop_images/banner_desktop.png",
+            "collection_image_1_mobile": "shopify://shop_images/mobile_desktop_test_6b5e10ca-4a2a-4d22-a7b5-b79f2719e344.png",
+            "button_link_1": "shopify://pages/about-us",
+            "button1-text": "About Us",
+            "button_1_color": "#26292b",
+            "button_hover_color": "#ffffff",
+            "button_1_background_color": "#66b32e",
+            "button_hover_bgcolor": "#26292b"
+          }
+        }
+      },
+      "block_order": [
+        "home_banner_gcVVVP"
+      ],
+      "name": "Home Hero Earth",
+      "settings": {
+        "display_option": "1",
+        "slide_speed": "5000",
+        "display_option_2": "1",
+        "collection_image_1": "shopify://shop_images/Optimow-2509307-2505507-23-1334x1000-0f48518_1.jpg",
+        "collection_mobile_image_1": "shopify://shop_images/Optimow-2509307-2505507-23-1334x1000-0f48518_1.jpg",
+        "block_title_1": "Let our Optimows do the work – smart, quiet, automatic.",
+        "block_title_1_color": "#ffffff",
+        "collection_link_1": "shopify://collections/robotics",
+        "button1-text": "View all Robotics",
+        "button_1_color": "#26292b",
+        "button_1_hover_color": "#ffffff",
+        "button_1_background_color": "#66b32e",
+        "button_1_hover_bgcolor": "#26292b",
+        "collection_image_2": "shopify://shop_images/setbannerneu_151bbce3-d08c-42d6-852b-fda4eec01391.png",
+        "collection_mobile_image_2": "shopify://shop_images/setbannerneu_151bbce3-d08c-42d6-852b-fda4eec01391.png",
+        "block_title_2": "Product Sets - built to handle gardens of any size",
+        "block_title_2_color": "#000000",
+        "collection_link_2": "shopify://collections/combo-kits",
+        "button2-text": "Discover Sets",
+        "button_2_color": "#26292b",
+        "button_2_hover_color": "#ffffff",
+        "button_2_background_color": "#66b32e",
+        "button_2_hover_bgcolor": "#26292b",
+        "collection_image_3": "shopify://shop_images/G24B4_2-1500x1000-6b42342_1.jpg",
+        "collection_mobile_image_3": "shopify://shop_images/G24B4_2-1500x1000-6b42342_1.jpg",
+        "block_title_3": "Double the Power with our 24V+24V Range",
+        "block_title_3_color": "#000000",
+        "collection_link_3": "shopify://collections/2x-24v",
+        "button3-text": "Explore Tools",
+        "button_3_color": "#26292b",
+        "button_3_hover_color": "#ffffff",
+        "button_3_background_color": "#66b32e",
+        "button_3_hover_bgcolor": "#26292b"
+      }
+    },
+    "gt_alternative_hero_one_xhcMgg": {
+      "type": "gt-alternative-hero-one",
+      "blocks": {
+        "hero_block_64AUgK": {
+          "type": "hero_block",
+          "disabled": true,
+          "settings": {
+            "color_background_panel": "#84c257",
+            "color_panel": "#1c1c1c",
+            "image_panel": "shopify://shop_images/setbannerneu_151bbce3-d08c-42d6-852b-fda4eec01391.png",
+            "image_overlay_block": false,
+            "overlay_opacity_block": 90,
+            "heading_panel": "Efficient combinations of multiple tools and batteries – built to handle gardens of any size.",
+            "heading_size": 25,
+            "link_text_panel": "Discover Sets",
+            "link_panel": "shopify://collections/combo-kits",
+            "button_style": "button-2"
+          }
+        },
+        "hero_block_V3XYhY": {
+          "type": "hero_block",
+          "disabled": true,
+          "settings": {
+            "color_background_panel": "#84c257",
+            "color_panel": "#1c1c1c",
+            "image_panel": "shopify://shop_images/24BID6-IU-02-3000x3000-2567b33.jpg",
+            "image_overlay_block": false,
+            "overlay_opacity_block": 60,
+            "heading_panel": "Versatile tools and lighting for DIY, repairs, and everyday tasks – cordless, compact, and ready when you are.",
+            "heading_size": 25,
+            "link_text_panel": "Explore Tools",
+            "link_panel": "shopify://products/40v-dethatcher",
+            "button_style": "button-2"
+          }
+        }
+      },
+      "block_order": [
+        "hero_block_64AUgK",
+        "hero_block_V3XYhY"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_background": "#26292b",
+        "text_color": "#f5f5f5",
+        "brand_color": "#84c257",
+        "min_height": 400,
+        "layout_type": "full_width_over",
+        "image": "shopify://shop_images/GD60LM51IISP_6_-2500x1667-216dad92.jpg",
+        "image_overlay": false,
+        "overlay_opacity": 90,
+        "heading": "<strong>Life. Powered.</strong>",
+        "heading_size": 60,
+        "subheading": "<strong>by</strong> greenworks",
+        "subheading_size": 80,
+        "text": "<strong>Discover a selection of high-quality tools designed for efficient and effortless garden care. </strong>From lawn mowers and trimmers to hedge cutters and more – Greenworks offers powerful, battery-powered solutions that combine performance, ease of use, and innovation. Whether maintaining a small garden or tackling larger outdoor areas, our tools are built to make every gardening task simpler and more enjoyable.",
+        "text_size": 20,
+        "link_text_one": "View All Gardening Tools",
+        "text_color_one": "#26292b",
+        "link_one": "shopify://collections/lawn-garden-1",
+        "button_style_one": "button-1",
+        "link_text_two": "View Lawn Mowers",
+        "text_color_two": "#26292b",
+        "link_two": "shopify://collections/lawn-mowers",
+        "button_style_two": "button-1"
+      }
+    },
+    "c6d1e62a-63c2-4581-8d47-52259f80b1b7": {
+      "type": "gt-collection-slider",
+      "settings": {
+        "collection_list": [
+          "lawn-mowers",
+          "robotics",
+          "chainsaws",
+          "string-trimmers",
+          "blowers",
+          "discover-more",
+          "hedge-trimmers"
+        ],
+        "link": "shopify://collections/lawn-garden-1",
+        "bg_color": "rgba(0,0,0,0)",
+        "text_color": "#26292b",
+        "roundel_color": "#f5f5f5",
+        "above_fold": false
+      }
+    },
+    "gt_usp_banner_iAdWDQ": {
+      "type": "gt-usp-banner",
+      "blocks": {
+        "usp_LPVQ9Q": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify://shop_images/Zero_Emissions-01.svg",
+            "title": "No emissions while in use",
+            "text": "When using battery-powered tools you avoid cable clutter and environmentally harmful emissions.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "usp_JCrPWW": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify://shop_images/Low_Noise_d4a83b3b-c7f7-47e4-a3dc-5b722f9a18a8.svg",
+            "title": "Quiet and low vibration operation",
+            "text": "Battery products have no smell, no mess, limited noise and a performance level equal or better to petrol products.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "usp_CtmqeC": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify://shop_images/Low_Cost_Maintenance.svg",
+            "title": "Lower maintenance costs",
+            "text": "Battery powered tools have lower running and maintenance costs than petrol equivalents as they don't need gas or oil.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "usp_wR3YkU": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify://shop_images/Interchaneable_Battery.svg",
+            "title": "Interchangeable battery system",
+            "text": "The battery can be used in a range of different tools, from grass trimmers, hedge trimmers, chainsaws and many more.",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "usp_LPVQ9Q",
+        "usp_JCrPWW",
+        "usp_CtmqeC",
+        "usp_wR3YkU"
+      ],
+      "settings": {
+        "merge": false,
+        "background_color": "",
+        "lazy": false,
+        "loop": false
+      }
+    },
+    "a145ae9c-8ad1-45b1-bca9-ac22f4bf509e": {
+      "type": "gt-hero-slider",
+      "blocks": {
+        "slide_Bjnk6d": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/Banner_Website.jpg",
+            "image_mobile": "shopify://shop_images/Banner_Website.jpg",
+            "cursive": true,
+            "subtitle": "Act Now!",
+            "title": "Free Trimmer",
+            "text": "With the purchase of one of our <strong>24V and 2x24V lawnmowers and robotic lawnmowers</strong>, you'll receive a <strong>free 24V grass trimmer</strong>. Don't miss out on this exclusive offer and start your gardening season successfully!",
+            "text_color": "#26292b",
+            "bg_color": "#84c257",
+            "btn_1_text": "View Special Offers",
+            "btn_1_link": "shopify://collections/freetrimmer",
+            "btn_1_style": "button-2",
+            "btn_2_text": "Help Me Choose",
+            "btn_2_link": "",
+            "btn_2_style": "button-3",
+            "horizontal_alignment": "center",
+            "text_alignment": "center"
+          }
+        },
+        "slide_gDEMLw": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "image_desktop": "shopify://shop_images/Dethatcher.jpg",
+            "image_mobile": "shopify://shop_images/Dethatcher.jpg",
+            "cursive": true,
+            "subtitle": "Unbeatable Offer!",
+            "title": "40V Dethatcher",
+            "text": "Get our 40V <strong>Dethatcher with battery and charger</strong> now for almost <strong>half price</strong> - for only <strong>€199.99!</strong> Act now for a healthy, lively lawn!",
+            "text_color": "#26292b",
+            "bg_color": "#84c257",
+            "btn_1_text": "View Product",
+            "btn_1_link": "https://greenworkstools.eu/products/40v-dethatcher?variant=47729011982664",
+            "btn_1_style": "button-2",
+            "btn_2_text": "",
+            "btn_2_link": "",
+            "btn_2_style": "button-3",
+            "horizontal_alignment": "center",
+            "text_alignment": "center"
+          }
+        },
+        "slide_tPr46C": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "image_desktop": "shopify://shop_images/24V-Power_Tools--220830-1910n_c9a841c6-d37e-4289-bcaf-06d8c29cf31d_1.jpg",
+            "image_mobile": "shopify://shop_images/24V-Power_Tools--220830-1910n_c9a841c6-d37e-4289-bcaf-06d8c29cf31d_1.jpg",
+            "cursive": true,
+            "subtitle": "Available now!",
+            "title": "Tire Change Set",
+            "text": "Whether it's a flat tire on the roadside or routine tire rotation at home, our premium kit is your ultimate companion!",
+            "text_color": "#ffffff",
+            "bg_color": "#26292b",
+            "btn_1_text": "View Product",
+            "btn_1_link": "shopify://products/wheel-change-set-car-jack-impact-wrench",
+            "btn_1_style": "button-1",
+            "btn_2_text": "",
+            "btn_2_link": "",
+            "btn_2_style": "button-3",
+            "horizontal_alignment": "center",
+            "text_alignment": "center"
+          }
+        },
+        "slide_dy4ThH": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/test4.jpg",
+            "image_mobile": "shopify://shop_images/test4.jpg",
+            "cursive": true,
+            "subtitle": "Radiant Results",
+            "title": "with High Pressure!",
+            "text": "Discover our pressure washers now - with a <strong>25%</strong> discount! Effortlessly rid terraces, walkways, and vehicles of dirt and bring brilliance to your outdoor area!",
+            "text_color": "#ffffff",
+            "bg_color": "#26292b",
+            "btn_1_text": "View Offers",
+            "btn_1_link": "shopify://collections/pressure-washers",
+            "btn_1_style": "button-1",
+            "btn_2_text": "",
+            "btn_2_link": "",
+            "btn_2_style": "button-3",
+            "horizontal_alignment": "center",
+            "text_alignment": "center"
+          }
+        },
+        "9f4d437d-6430-40d4-a1ee-411c76e6b2a6": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/G24X2LM41-Pano-1-3601x1328-ae26db0.jpg",
+            "image_mobile": "shopify://shop_images/3_ab206702-1dcb-4ad9-9c2a-20f7b77ac20d.jpg",
+            "cursive": true,
+            "subtitle": "No petrol, No cords,",
+            "title": "Same Power.",
+            "text": "Products with the same power and capacity as before – but smarter, more modern and developed for the future.",
+            "text_color": "#26292b",
+            "bg_color": "#a3d181",
+            "btn_1_text": "Shop Lawn & Garden Tools",
+            "btn_1_link": "shopify://collections/lawn-garden-1",
+            "btn_1_style": "button-2",
+            "btn_2_text": "Help me choose",
+            "btn_2_link": "shopify://pages/battery-guide",
+            "btn_2_style": "button-3",
+            "horizontal_alignment": "center",
+            "text_alignment": "center"
+          }
+        },
+        "e295cecf-09ef-4ee6-b462-3cf5477a5bcd": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify://shop_images/Zero_Emissions-01.svg",
+            "title": "No emissions while in use",
+            "text": "When using battery-powered tools you avoid cable clutter and environmentally harmful emissions.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "aaec155f-fe6e-4d55-ad17-22bea52f24d3": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify://shop_images/Low_Noise_d4a83b3b-c7f7-47e4-a3dc-5b722f9a18a8.svg",
+            "title": "Quiet and low vibration operation",
+            "text": "Battery products have no smell, no mess, limited noise and a performance level equal or better to petrol products.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "1feb5e1c-9b76-4d43-9a66-643d42298aa9": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify://shop_images/Low_Cost_Maintenance.svg",
+            "title": "Lower maintenance costs",
+            "text": "Battery powered tools have lower running and maintenance costs than petrol equivalents as they don't need gas or oil.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "f403ad59-18cc-4996-b4db-6533dc1e9c1d": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify://shop_images/Interchaneable_Battery.svg",
+            "title": "Interchangeable battery system",
+            "text": "The battery can be used in a range of different tools, from grass trimmers, hedge trimmers, chainsaws and many more.",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_Bjnk6d",
+        "slide_gDEMLw",
+        "slide_tPr46C",
+        "slide_dy4ThH",
+        "9f4d437d-6430-40d4-a1ee-411c76e6b2a6",
+        "e295cecf-09ef-4ee6-b462-3cf5477a5bcd",
+        "aaec155f-fe6e-4d55-ad17-22bea52f24d3",
+        "1feb5e1c-9b76-4d43-9a66-643d42298aa9",
+        "f403ad59-18cc-4996-b4db-6533dc1e9c1d"
+      ],
+      "disabled": true,
+      "settings": {
+        "autoplay": 8.5,
+        "navigation": true,
+        "loop": true,
+        "mobile_layout": "slider"
+      }
+    },
+    "bd44339d-8f3b-4480-adfe-4246b876b2b8": {
+      "type": "gt-featured-products",
+      "settings": {
+        "collection": "combo-kits",
+        "product_list": [
+          "24v-lawn-mower-33-cm-grass-trimmer-25-cm-set-4ah-battery",
+          "2x24v-lawn-mower-46cm-grass-trimmer-set",
+          "40v-lawn-mower-46cm-string-trimmer-40cm-set-1",
+          "40v-lawn-mower-41cm-leaf-blower-186-km-h-set",
+          "24v-lawn-mower-33cm-hedge-trimmer-56cm-set",
+          "2x24v-lawn-mower-36cm-grass-trimmer-25cm-set"
+        ],
+        "btn_text": "View Collection"
+      }
+    },
+    "c0c5c2ed-c4b8-48b4-8f60-80c76d09e6b8": {
+      "type": "gt-text-video-image",
+      "disabled": true,
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#ffffff",
+        "title": "l",
+        "title_type": true,
+        "subheading": "",
+        "body": "",
+        "url_text": "Learn More",
+        "url": "",
+        "button_alignment": "left",
+        "button_style": "button-1",
+        "section_type": "full-width",
+        "reverse": false,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "banner_height": false
+      }
+    },
+    "565401fd-9a99-4664-b530-c978b80148cd": {
+      "type": "gt-multi-collection-accordion",
+      "blocks": {
+        "523fe98d-88dd-47e0-8438-aa8b578844a9": {
+          "type": "hotspot",
+          "settings": {
+            "x_coordinate": 33,
+            "y_coordinate": 72,
+            "name": "Lawn Mowers",
+            "collection": "lawn-mowers"
+          }
+        },
+        "bbf42a1b-a355-49fb-b75e-583df58a022d": {
+          "type": "hotspot",
+          "settings": {
+            "x_coordinate": 86,
+            "y_coordinate": 87,
+            "name": "Powertools",
+            "collection": "powertools"
+          }
+        },
+        "dd997c9d-63b1-4c10-8ffa-cff697b34840": {
+          "type": "hotspot",
+          "settings": {
+            "x_coordinate": 89,
+            "y_coordinate": 19,
+            "name": "String Trimmer",
+            "collection": "string-trimmers"
+          }
+        },
+        "86faeab1-fb91-4e32-9bba-9b74b21777a1": {
+          "type": "hotspot",
+          "settings": {
+            "x_coordinate": 25,
+            "y_coordinate": 16,
+            "name": "Chainsaws",
+            "collection": "chainsaws"
+          }
+        },
+        "ba55c85e-7ed8-4708-b5b4-d9ae9b2b48a1": {
+          "type": "hotspot",
+          "settings": {
+            "x_coordinate": 13,
+            "y_coordinate": 36,
+            "name": "Hedge Trimmers",
+            "collection": "hedge-trimmers"
+          }
+        },
+        "bf4d4b52-b68e-4209-bb27-401d6b2fbd75": {
+          "type": "hotspot",
+          "settings": {
+            "x_coordinate": 67,
+            "y_coordinate": 69,
+            "name": "Leaf Blower",
+            "collection": "blowers"
+          }
+        },
+        "5cf81ead-220c-4ea8-9704-6fa6219aed97": {
+          "type": "hotspot",
+          "settings": {
+            "x_coordinate": 65,
+            "y_coordinate": 87,
+            "name": "Batteries & Chargers",
+            "collection": "batteries-chargers"
+          }
+        }
+      },
+      "block_order": [
+        "523fe98d-88dd-47e0-8438-aa8b578844a9",
+        "bbf42a1b-a355-49fb-b75e-583df58a022d",
+        "dd997c9d-63b1-4c10-8ffa-cff697b34840",
+        "86faeab1-fb91-4e32-9bba-9b74b21777a1",
+        "ba55c85e-7ed8-4708-b5b4-d9ae9b2b48a1",
+        "bf4d4b52-b68e-4209-bb27-401d6b2fbd75",
+        "5cf81ead-220c-4ea8-9704-6fa6219aed97"
+      ],
+      "settings": {
+        "metaobject_handle": "",
+        "title": "Sustainable solutions for you",
+        "image": "shopify://shop_images/24_48V_FAMILY.jpg",
+        "text_colour": "#26292b",
+        "bg_color": "green"
+      }
+    },
+    "77be0fae-1a63-41c2-9b91-ff6cd11a3826": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "2f23f610-69f6-4a86-87d4-979e44f586a5": {
+          "type": "video_picker",
+          "settings": {
+            "video": "shopify://files/videos/GD40PSH_Web_720.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "2f23f610-69f6-4a86-87d4-979e44f586a5"
+      ],
+      "disabled": true,
+      "settings": {
+        "colour": "#fcfcfc",
+        "background": "#26292b",
+        "title": "<strong>Greenworks garden tool batteries  – pure power, zero emissions</strong>",
+        "title_type": false,
+        "subheading": "<p>Using Greenworks garden tool<br/>batteries is the smart environmental choice</p>",
+        "body": "<p>Greenworks batteries are designed to offer maximum use and efficiency with the latest technology. Our batteries use powerful lithium-ion cells which translates into more power, longer<br/>runtime, higher speeds and less noise. And each battery pack powers acomplete range of tools. </p>",
+        "url_text": "Battery Guide",
+        "url": "shopify://pages/battery-guide",
+        "button_alignment": "left",
+        "button_style": "button-1",
+        "section_type": "inner",
+        "reverse": false,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "banner_height": false
+      }
+    },
+    "bc19898f-c020-4054-a550-f2db9cd0032f": {
+      "type": "gt-recently-viewed",
+      "settings": {
+        "collection": "bestsellers"
+      }
+    },
+    "gt_text_video_image_3ayEw3": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "image_picker_yqncV7": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/thumbnail_image001.png",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_yqncV7"
+      ],
+      "disabled": true,
+      "settings": {
+        "colour": "#505254",
+        "background": "#f5f5f5",
+        "title": "<strong>GREENWORKS ANNOUNCES FEATURE IN BBC “THE HUMAN COMPONENT” SERIES</strong>",
+        "title_type": false,
+        "subheading": "",
+        "body": "<p>This compelling series explores the transformative power of technology in tackling some of the most pressing global challenges, from climate change to healthcare disparities. “The Human Component” is a testament to global collaboration, showcasing how innovations, such as those pioneered by Greenworks, are making a significant impact worldwide and touching lives at many levels</p>",
+        "url_text": "Learn More",
+        "url": "shopify://blogs/news/greenworks-announces-feature-in-bbc-the-human-component-series-1",
+        "button_alignment": "left",
+        "button_style": "button-1",
+        "section_type": "full-width",
+        "reverse": true,
+        "layout": "left",
+        "mobile_layout": "top",
+        "banner_height": true
+      }
+    },
+    "gt_text_fAD69Q": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "",
+        "heading_style": false,
+        "text": "",
+        "text_alignment": "center",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "b622b96f-b1f3-48c8-99b1-af396c95ee71": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "<strong>Something smarter, more user-friendly, agile and sustainable.</strong>",
+        "heading_style": false,
+        "text": "",
+        "text_alignment": "center",
+        "text_full_width": false,
+        "change_text_color": true,
+        "text_color": "#ffffff",
+        "background_color": true,
+        "background": "linear-gradient(231deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 1) 100%)",
+        "background_image": "shopify://shop_images/9_f3e2db1f-ad5e-41bc-ba3d-82d2b77755e6.jpg",
+        "overlay_opacity": 60,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "ae7427da-d552-46db-91d1-25c8ce98cd57": {
+      "type": "gt-cta-banner",
+      "disabled": true,
+      "settings": {
+        "title": "CTA Banner - Lorem ipsum dolor sit amet",
+        "body": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero</p>",
+        "url_one_text": "CTA here",
+        "url": "shopify://collections",
+        "url_two_text": "",
+        "url_two": "",
+        "title_type": true,
+        "colour": "#ffffff",
+        "button_one_style": "button-3",
+        "button_two_style": "button-1",
+        "background": "#26292b",
+        "image": "shopify://shop_images/carrer_page_banenrs_20220208-1_1.webp",
+        "overlay_opacity": 50
+      }
+    },
+    "dcf72791-7399-4094-815a-abdf72cf51f7": {
+      "type": "gt-article-slider",
+      "disabled": true,
+      "settings": {
+        "dark": false,
+        "heading": "",
+        "text": "",
+        "blog": "garden-calendar",
+        "articles_to_show": 4,
+        "anchor_text": ""
+      }
+    },
+    "gt_multi_collection_accordion_d3yMh4": {
+      "type": "gt-multi-collection-accordion",
+      "blocks": {
+        "hotspot_8RFJEk": {
+          "type": "hotspot",
+          "disabled": true,
+          "settings": {
+            "x_coordinate": 50,
+            "y_coordinate": 50,
+            "name": "24v-family",
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_8RFJEk"
+      ],
+      "disabled": true,
+      "settings": {
+        "metaobject_handle": "",
+        "title": "",
+        "text_colour": "#26292b",
+        "bg_color": "green"
+      }
+    }
+  },
+  "order": [
+    "home_hero_earth_pX7dcL",
+    "gt_alternative_hero_one_xhcMgg",
+    "c6d1e62a-63c2-4581-8d47-52259f80b1b7",
+    "gt_usp_banner_iAdWDQ",
+    "a145ae9c-8ad1-45b1-bca9-ac22f4bf509e",
+    "bd44339d-8f3b-4480-adfe-4246b876b2b8",
+    "c0c5c2ed-c4b8-48b4-8f60-80c76d09e6b8",
+    "565401fd-9a99-4664-b530-c978b80148cd",
+    "77be0fae-1a63-41c2-9b91-ff6cd11a3826",
+    "bc19898f-c020-4054-a550-f2db9cd0032f",
+    "gt_text_video_image_3ayEw3",
+    "gt_text_fAD69Q",
+    "b622b96f-b1f3-48c8-99b1-af396c95ee71",
+    "ae7427da-d552-46db-91d1-25c8ce98cd57",
+    "dcf72791-7399-4094-815a-abdf72cf51f7",
+    "gt_multi_collection_accordion_d3yMh4"
+  ]
+}

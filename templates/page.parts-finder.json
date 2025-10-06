@@ -1,0 +1,37 @@
+{
+  "sections": {
+    "main": {
+      "type": "gt-page",
+      "custom_css": [
+        ".rte {display: none;}"
+      ],
+      "settings": {
+        "hide_breadcrumbs": false,
+        "hide_title": true
+      }
+    },
+    "gt_custom_liquid_FnX9mF": {
+      "type": "gt-custom-liquid",
+      "disabled": true,
+      "custom_css": [
+
+      ],
+      "settings": {
+        "custom_liquid": "",
+        "color_scheme": "background-1",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "parts_finder_UFkgQm": {
+      "type": "parts-finder",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "main",
+    "gt_custom_liquid_FnX9mF",
+    "parts_finder_UFkgQm"
+  ]
+}

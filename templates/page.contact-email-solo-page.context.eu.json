@@ -1,0 +1,8 @@
+{
+  "parent": "page.contact-email-solo-page.json",
+  "context": {
+    "market": "eu"
+  },
+  "sections": {
+  }
+}

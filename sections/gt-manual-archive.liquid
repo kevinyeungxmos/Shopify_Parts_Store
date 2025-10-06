@@ -1,0 +1,120 @@
+{%- liquid
+  # Setup locale text
+  assign title = 'templates.manuals.title' | t
+  assign text = 'templates.manuals.text' | t
+  assign category_text = 'templates.manuals.category' | t | default: "Category"
+  assign model_text = 'templates.manuals.model' | t | default: "Model"
+  assign manual_text = 'templates.manuals.manual' | t | default: "Manual"
+  assign all = 'templates.manuals.select_all' | t | default: "All"
+  assign placeholder = 'templates.manuals.input_placeholder' | t | default: "Model number"
+  assign download_text = 'templates.manuals.download_text' | t | default: "Model number"
+  assign load_more = 'general.pagination.load_more' | t | default: "Load more"
+  assign no_results = 'templates.manuals.no_results' | t | default: "No results for that model number"
+
+  # Create array of unique categories for select
+  for manual in shop.metaobjects.download.values
+    assign categories = categories | append: manual['category'].value | append: ','
+  endfor
+  assign categories = categories | split: ','
+  assign categories_uniq = categories | uniq | join: ","
+  assign cats = categories_uniq | split: ','
+
+  # Load stylesheet
+  echo 'section-gt-manual-archive.min.css' | asset_url | stylesheet_tag
+
+  # Render breadcrumbs
+  render 'v2-breadcrumbs'
+
+  # Author: dan@quickfiredigital.com
+-%}
+
+<div class="heading-content">
+  <h1 class="heading-lg body-font">{{ title }}</h1>
+  {%- if text != blank -%}
+    <p>{{ text }}</p>
+  {%- endif -%}
+</div>
+
+<div class="search-content">
+  <div class="category inputs">
+    <label for="select-category">{{ category_text }}</label>
+    <div class="input-wrapper">
+      <select name="category" id="select-category">
+        <option value="all" selected>{{ all }}</option>
+        {%- for category in cats -%}
+          <option value="{{ category }}">{{ category }}</option>
+        {%- endfor -%}
+      </select>
+      {%- render 'gt-icons', icon: "arrow-down" -%}
+    </div>
+  </div>
+  <div class="model inputs">
+    <label for="model-input">{{ model_text }}</label>
+    <div class="input-wrapper">
+      <input type="text" name="model" placeholder="{{ placeholder }}" id="model-input" />
+      {%- render 'gt-icons', icon: "search" -%}
+    </div>
+  </div>
+</div>
+
+<div class="archive-listing-content">
+  <table manuals-table>
+    <tr>
+      <th>{{ category_text }}</th>
+      <th>{{ model_text }}</th>
+      <th>{{ manual_text }}</th>
+    </tr>
+    {%- for manual in shop.metaobjects.download.values -%}
+      <tr manual-row aria-hidden="true" id="{{ forloop.index0 }}" data-manual-category="{{ manual['category'].value }}" data-manual-model="{{ manual['model_number'].value }}" data-manual-title="{{ manual['title'].value }}">
+        <td>
+          {{ manual['category'].value }}
+        </td>
+        <td>
+          {{ manual['model_number'].value }}
+        </td>
+        <td>
+          <a href="{{ manual['download_file'].value.url }}" target="_blank">
+            <span>
+              {%- render 'gt-icons', icon: 'pdf' -%}
+            </span>
+            <span>
+              {{ download_text }} {{ manual['title'].value }}
+            </span>
+          </a>
+        </td>
+      </tr>
+    {%- endfor -%}
+  </table>
+
+  <div no-results class="hidden heading-md body-font">
+    {{ no_results }}
+  </div>
+</div>  
+
+<button
+  data-load-amount="{{ section.settings.load_amount }}"
+  load-more-btn
+  aria-label="Load more manuals"
+  class="button-2"
+>
+  {{ load_more }}
+</button>
+
+<script src="{{ 'fuse.min.js' | asset_url }}" defer></script>
+<script src="{{ 'manual-archive-filtering.min.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Manual Archive",
+  "tag": "section",
+  "class": "manual-archive page-width vertical-margin",
+  "settings": [
+    {
+      "type": "number",
+      "id": "load_amount",
+      "label": "Number of manuals to show",
+      "default": 9
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,37 @@
+{% for block in section.blocks %}
+  {% assign selected_collection = collections[block.settings.selected_collection] %}
+  {% if selected_collection %}
+    {{ selected_collection.title }}
+    {{ selected_collection.description | slice: 0, 200 | append: '...' }}
+    {{ selected_collection.url }}
+    {{ selected_collection.image | img_url: 'medium' }}
+  {% endif %}
+{% endfor %}
+
+{% schema %}
+  {
+    "name": "GT Collection Selector",
+    "settings": [
+
+    ],
+    "blocks": [
+      {
+        "type": "block",
+        "name": "Collections",
+        "settings": [
+          {
+            "type": "collection",
+            "id": "selected_collection",
+            "label": "Select Collection",
+            "info": "Choose the collection to display"
+          }
+        ]
+      }
+    ],
+  "presets": [
+    {
+      "name": "GT Collection Selector"
+    }
+  ]
+  }
+{% endschema %}

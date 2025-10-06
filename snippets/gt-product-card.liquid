@@ -1,0 +1,111 @@
+{%- liquid
+# – - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#   Greenworks Product Card
+# – - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+    assign url = product.url
+
+    # Primary Image
+    if product.featured_image != blank
+        if lazy == true
+            assign featured_image = product.featured_image | image_url: width: 230 | image_tag: loading: "lazy", decoding: "async", class: "primary-image"
+        else
+            assign featured_image = product.featured_image | image_url: width: 230 | image_tag: loading: "eager", fetchpriority: "high", class: "primary-image"
+        endif
+    endif
+
+        # Secondary Image
+    if product.images[1] != blank
+        if lazy == true
+            assign secondary_image = product.images[1] | image_url: width: 230 | image_tag: loading: "lazy", decoding: "async", class: "secondary-image"
+        else
+            assign secondary_image = product.images[1] | image_url: width: 230 | image_tag: loading: "eager", fetchpriority: "high", class: "secondary-image"
+        endif
+    endif
+
+    # Fallback Image
+    if settings.product_fallback != blank
+        if lazy == true
+            assign fallback_image = settings.product_fallback | image_url: width: 230 | image_tag: loading: "lazy", decoding: "async", class: "primary-image"
+        else
+            assign fallback_image = settings.product_fallback | image_url: width: 230 | image_tag: loading: "eager", fetchpriority: "high", class: "primary-image"
+        endif
+    else
+        assign fallback_image = 'product-1' | placeholder_svg_tag
+    endif
+
+    # Swiper Lazy Preloader
+    assign swiper_preloader = ''
+    if swiper == true and lazy == true
+        assign swiper_preloader = '<div class="swiper-lazy-preloader"></div>'
+    endif
+
+
+# – - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#   Product Metafields
+# – - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+    assign model_num = product.metafields.custom.product_model_
+
+
+# – - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#   Product Card Translations
+# – - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+    assign t_details = 'products.product.card.details' | t
+    assign t_link_prefix = 'products.product.card.link_prefix' | t
+    assign t_quick_view = 'products.product.card.quick_view' | t
+    # assign t_quick_add = 'products.product.card.quick_add' | t
+    # assign t_lowest_price_prefix = 'products.product.card.lowest_price_prefix' | t
+
+
+# – - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+-%}
+<div {% if product.metafields.product_data.restricted_delivery %}restricted-shipping-product-card {% endif %} {% if product.metafields.product_data.hide_from_search %}search-hide{% endif %} class="gt-product-card" data-product-id="{{ product.id }}">
+    <a class="product-image" href="{{- url -}}">
+        {%- liquid
+            if featured_image != blank
+                echo featured_image
+            else
+                echo fallback_image
+            endif
+
+            if secondary_image != blank
+                echo secondary_image
+            endif
+
+            echo swiper_preloader
+
+            render 'gt-button-wishlist', product: product
+            render 'gt-product-badges', product: product
+        -%}
+
+        {%- if product.metafields.product_data.restricted_delivery -%}
+            <div class="warning-icon" data-tooltip="{{ "restricted_shipping.icon_tooltip_label" | t }}" restricted-product-warning>
+                <img src="{{ "package-x.svg" | asset_url }}" width="30" height="30" alt="Restricted delivery warning icon" loading="lazy" decoding="async">
+            </div>
+        {%- endif -%}
+    </a>
+    <div class="title-container">
+        <a class="product-title" href="{{- url -}}" aria-label="{{- product.title | prepend: t_link_prefix -}}">{{- product.title -}}</a>
+        <div class="model">{{ model_num }}</div>
+        <div class="additional-info">
+            {% comment %} {{ fake_stars }} {% endcomment %}
+           <a href="#reviews"> {% render 'bv-inline-ratings', product: product %}</a>
+        </div>
+    </div>
+	<div class="product-price" data-price="{{- product.price -}}" data-product-id="{{- product.id -}}">
+        {%- render 'gt-price', product: product -%}
+	</div>
+    <div class="product-buttons">
+		<a class="button-3 product-link" href="{{- url -}}">
+			{{- t_details -}}
+			<div class="link-text">{{- product.title | prepend: t_link_prefix -}}</div>
+		</a>
+		{% comment %} <button class="quick-add-cart button-3" quick-add-qf data-id="{{- product.selected_or_first_available_variant.id -}}" data-quantity="1">{{- t_quick_add -}}</button> {% endcomment %}
+		<button class="button-1 quick-view-btn" open-quick-view data-product-handle="{{ product.handle }}" data-product-simple="{{ product.has_only_default_variant }}">
+            <!--{%- render 'gt-icons', icon: 'add-to-cart' -%}-->
+            {{- t_quick_view -}}
+        </button>
+    </div>
+</div>

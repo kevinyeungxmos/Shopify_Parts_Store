@@ -1,0 +1,106 @@
+{% comment %}
+
+  === SECTION RENDERING API ===
+
+  This used for resources/js/snippets/predictive-search.js to populate the predictive search modal
+
+
+  Section Author: dan@quickfiredigital.com
+
+{% endcomment %}
+
+{{ 'section-v2-predictive-search.min.css' | asset_url | stylesheet_tag }}
+
+{%- if predictive_search.performed -%}
+<div id="predictive-search-results">
+
+  {%- if predictive_search.resources != blank -%}
+
+  <div class="search-wrapper">
+
+    <div class="search-products">
+
+      {%- if predictive_search.resources.products.size > 0 -%}
+
+        <h2 class="heading-lg">Products</h2>
+
+        <div class="search-grid">
+
+          {%- for product in predictive_search.resources.products -%}
+
+            {% render 'gt-product-card', product: product -%}
+
+          {%- endfor -%}
+
+        </div>
+
+      {%- else -%}
+
+        <h2 class="heading-lg">No product results</h2>
+
+      {%- endif -%} 
+
+    </div>
+
+    <div class="search-sidebar">
+
+      {%- if predictive_search.resources.collections.size > 0 -%}
+  
+        <div class="search-sidebar-container">
+
+              <h2 class="heading-lg">Collections</h2>
+
+              {%- for collection in predictive_search.resources.collections -%}
+
+                <div><a href="{{ collection.url }}" aria-label="Link to {{ collection.title }}">{{ collection.title }}</a></div>
+
+              {%- endfor -%}
+              
+        </div>
+
+      {%- endif -%}
+
+      {%- if predictive_search.resources.pages.size > 0 -%}
+  
+        <div class="search-sidebar-container">
+
+              <h2 class="heading-lg">Pages</h2>
+
+              {%- for page in predictive_search.resources.pages -%}
+
+                <div><a href="{{ page.url }}" aria-label="Link to {{ page.title }}">{{ page.title }}</a></div>
+
+              {%- endfor -%}
+              
+        </div>
+
+      {%- endif -%}
+
+      {%- if predictive_search.resources.articles.size > 0 -%}
+  
+        <div class="search-sidebar-container">
+
+              <h2 class="heading-lg">Articles</h2>
+
+              {%- for article in predictive_search.resources.articles -%}
+
+                <div><a href="{{ article.url }}" aria-label="Link to {{ article.title }}">{{ article.title }}</a></div>
+
+              {%- endfor -%}
+              
+        </div>
+
+      {%- endif -%}
+
+    </div>
+
+  </div>
+
+  {%- else -%}
+
+    <h2 class="heading-lg">No search results</h2>
+
+  {%- endif -%}
+
+</div>
+{%- endif -%}

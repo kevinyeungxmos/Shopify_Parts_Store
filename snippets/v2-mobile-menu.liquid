@@ -1,0 +1,56 @@
+{% comment %}
+  === FUNCTIONALITY ===
+
+  Section notes:
+
+  - Menu items to dropdown when opened
+  - Option to hide images with links on mobile
+  - Burger changes to ‘X’ when open - Clickable to close
+  - Void to the left/right of the menu clickable to close menu
+  - Word and arrow clickable
+
+
+  === PARAMETERS ===
+
+  - "menu" is a linklist passed from the mega menu section settings to create the links/navigation for the mobile menu.
+  - "logo" is an image passed from the mega menu.
+
+
+  Section Author: jo@quickfiredigital.com
+{% endcomment %}
+
+<section class="mobile-menu-outer-wrapper">
+  <div class="mobile-menu">
+    <div class="mobile-menu-top">
+      {% if logo != blank %}
+        <a href="/" class="store-logo" aria-label="Link to {{ shop.name }}">
+          {{ section.settings.logo | image_url: width: 600 | image_tag }}
+        </a>
+      {% endif %}
+
+      {% comment %} <i class="close-mobile-menu">{% render 'v2-icon', icon: 'menu-close' %} </i> {% endcomment %}
+    </div>
+
+    <nav class="mobile-menu-navigation">
+      {% for link in menu.links %}
+        {% capture child_links %}
+            {% for sublink in link.links %}
+                <a class="sublink" href="{{ sublink.url }}" aria-label="Link to {{ sublink.title }}">{{ sublink.title }}</a>
+            {% endfor %}
+        {% endcapture %}
+
+        {% if link.links.size > 0 %}
+          {% render 'v2-accordion', question: link.title, content: child_links %}
+        {% else %}
+          <a class="link heading-sm" href="{{ link.url }}" aria-label="Link to {{ link.title }}">{{ link.title }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+
+    {% comment %}
+      <div class="mobile-menu-bottom">
+        {% render 'v2-search', placeholder: 'Search' %}
+      </div>
+    {% endcomment %}
+  </div>
+</section>

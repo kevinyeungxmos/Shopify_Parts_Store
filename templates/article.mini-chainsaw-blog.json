@@ -1,0 +1,280 @@
+{
+  "sections": {
+    "2b366ae7-b513-4cb3-b499-1380cac28094": {
+      "type": "gt-article-slider",
+      "disabled": true,
+      "settings": {
+        "dark": false,
+        "heading": "Related Articles",
+        "text": "<p>Also browse through our different gardening- and DYI-Blog articles. Discover general tipps that improve your gardening skills and learn helpful things about our tools and how to use them the most efficient way!<\/p>",
+        "blog": "",
+        "articles_to_show": 10,
+        "anchor_text": ""
+      }
+    },
+    "main": {
+      "type": "gt-main-article",
+      "disabled": true,
+      "settings": {
+      }
+    },
+    "gt_cta_banner_mYNeg3": {
+      "type": "gt-cta-banner",
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "body": "<h6>Introducing our latest garden tool...<\/h6>",
+        "url_one_text": "",
+        "url": "",
+        "url_two_text": "",
+        "url_two": "",
+        "title_type": true,
+        "colour": "#000000",
+        "button_one_style": "button-1",
+        "button_two_style": "button-1",
+        "background": "#66b32e",
+        "overlay_opacity": 0
+      }
+    },
+    "gt_page_header_VTQJCi": {
+      "type": "gt-page-header",
+      "settings": {
+        "heading_style": true,
+        "heading": "MINI CHAINSAW",
+        "text": "",
+        "background_color": "linear-gradient(180deg, rgba(102, 179, 46, 1), rgba(238, 238, 238, 1) 100%)",
+        "text_color": "#26292b",
+        "overlay": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "overlay_opacity": 30,
+        "anchor_links_snippet": false
+      }
+    },
+    "9e943f21-28f9-41ce-81c8-d5306a48f036": {
+      "type": "gt-featured-products",
+      "disabled": true,
+      "settings": {
+        "collection": "24v",
+        "product_list": [
+          "24v-chainsaw-25cm"
+        ],
+        "btn_text": "View Collection"
+      }
+    },
+    "gt_text_pMqyHT": {
+      "type": "gt-text",
+      "disabled": true,
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "medium",
+        "heading": "<em>Introducing our latest garden tool...<\/em>",
+        "heading_style": false,
+        "text": "",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_image_slider_MejNd8": {
+      "type": "gt-text-image-slider",
+      "blocks": {
+        "image_picker_7GtYJb": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Unbenannt.png",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_7GtYJb"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "title_type": true,
+        "body": "<ul><li>Part of the 24V family – One battery for multiple application areas<\/li><li>Tool-less chain tensioner<\/li><li>Variable trigger for efficient use<\/li><li>Ideal for cutting small branches and slats<\/li><li>Shark fin for added safety<\/li><li>Lightweight<\/li><li>Cordless convenience with no fuel, cables, or emissions<\/li><li>10 cm sword length<\/li><li>Weighs only 1,25 kg<\/li><li>Chain Speed – 7.8 m\/s<\/li><li>Oil Tank – 50 ml, automatic chain oiling with oil level indicator<\/li><li>Safety – has a safety chain to prevent kickback and a safety switch the chain tension is adjusted without tools<\/li><\/ul>",
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "banner_height": false,
+        "collection": "",
+        "product": "",
+        "btn_text": "View Collection",
+        "anchor_text": ""
+      }
+    },
+    "gt_text_video_image_WfceWX": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "image_picker_bmE46w": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Unbenannt_6115b0e6-85e3-4638-904b-85fb13c99b3e.png",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_bmE46w"
+      ],
+      "settings": {
+        "colour": "#000000",
+        "background": "#f5f5f5",
+        "title": "<strong>24V Mini Chainsaw <\/strong>",
+        "title_type": true,
+        "subheading": "",
+        "body": "<ul><li>Part of the 24V family – One battery for multiple application areas<\/li><li>High chain speed - 7.8 m\/s<\/li><li>Variable trigger for efficient use<\/li><li>Ideal for cutting small branches and slats<\/li><li>Toolless chain adjustment<\/li><li>Cover for added safety<\/li><li>Cordless convenience with no fuel, cables, or emissions<\/li><li>Block-free, quiet and efficient cutting performance<\/li><li>Super Lightweight and easy to use - Only 1.28 kg <\/li><li>Rotating surface protection and undergrip protection, a lock button and rubberised and ergonomic handles for the safety of the user<\/li><\/ul>",
+        "url_text": "View Product",
+        "url": "shopify:\/\/products\/24v-mini-chainsaw",
+        "section_type": "full-width",
+        "reverse": false,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "banner_height": false,
+        "button_style": "button-4"
+      }
+    },
+    "gt_text_video_image_69arRp": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "image_picker_Hwe448": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/G24MCS10_20230627_BK_Greenworks23_10836-1200x800-5b2df79.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_Hwe448"
+      ],
+      "settings": {
+        "colour": "#000000",
+        "background": "#f5f5f5",
+        "title": "<strong>Compact, powerful and versatile<\/strong>",
+        "title_type": true,
+        "subheading": "",
+        "body": "<h3>Our handy Greenworks 24V chainsaw will help you in various gardening tasks and outdoor projects! The mini chainsaw provides you with a jam-free, low-noise, and efficient cutting performance. With a chain speed of 7.8 m\/s and a guide bar of 10 cm, you'll only need a few seconds to cut through wood logs with a diameter of 10 cm. Thanks to the weight of 1.28 kg, the fatigue of your arms during cutting is minimized. Its compact size allows to operate in tight spaces where larger saws may not fit, such as between tree branches or bushes. It operates on a reliable battery, providing you with the freedom to move and tackle your cutting and projects with ease. The battery-driven feature ensures environmental friendliness, as there are no harmful emissions or fuel consumption.<\/h3>",
+        "url_text": "Learn More",
+        "url": "",
+        "section_type": "full-width",
+        "reverse": false,
+        "layout": "right",
+        "mobile_layout": "bottom",
+        "banner_height": false,
+        "button_style": "button-1"
+      }
+    },
+    "gt_spacer_LNFYqA": {
+      "type": "gt-spacer",
+      "disabled": true,
+      "settings": {
+        "height": 60,
+        "bg_color": "#ffffff"
+      }
+    },
+    "gt_spacer_iNVByh": {
+      "type": "gt-spacer",
+      "disabled": true,
+      "settings": {
+        "height": 60,
+        "bg_color": "#ffffff"
+      }
+    },
+    "gt_text_video_image_HFebw9": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "image_picker_Kxdd8i": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/G24MCS10_20230627_BK_Greenworks23_10793_1_xx.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_Kxdd8i"
+      ],
+      "settings": {
+        "colour": "#26292b",
+        "background": "#f5f5f5",
+        "title": "<strong>Small but mighty<\/strong>",
+        "title_type": true,
+        "subheading": "",
+        "body": "<h3>Don't be fooled by its size – this mini chainsaw packs a punch. Equipped with a powerful brushless motor, it effortlessly cuts through branches and logs with precision and speed. The cord-free design eliminates the risk of tripping or getting entangled, making it the ideal choice for both beginners and experienced users. Whether you're a DIY enthusiast, a homeowner maintaining a garden, or a professional in need of a reliable cutting tool, the mini cordless electric chainsaw is a game-changer. Say hello to efficiency, portability, and a new level of convenience – make the switch to a cordless mini chainsaw today!<\/h3>",
+        "url_text": "Learn More",
+        "url": "",
+        "section_type": "full-width",
+        "reverse": false,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "banner_height": false,
+        "button_style": "button-1"
+      }
+    },
+    "gt_spacer_G7pBcB": {
+      "type": "gt-spacer",
+      "disabled": true,
+      "settings": {
+        "height": 60,
+        "bg_color": "#ffffff"
+      }
+    },
+    "gt_product_information_AWjw9C": {
+      "type": "gt-product-information",
+      "blocks": {
+        "technical_data_HkVYPY": {
+          "type": "technical_data",
+          "settings": {
+          }
+        }
+      },
+      "block_order": [
+        "technical_data_HkVYPY"
+      ],
+      "disabled": true,
+      "settings": {
+      }
+    },
+    "gt_featured_products_pLRX9K": {
+      "type": "gt-featured-products",
+      "disabled": true,
+      "settings": {
+        "collection": "chainsaws",
+        "product_list": [
+          "24v-chainsaw-25cm"
+        ],
+        "btn_text": "View Collection"
+      }
+    },
+    "gt_spacer_PAiCKg": {
+      "type": "gt-spacer",
+      "settings": {
+        "height": 60,
+        "bg_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "2b366ae7-b513-4cb3-b499-1380cac28094",
+    "main",
+    "gt_cta_banner_mYNeg3",
+    "gt_page_header_VTQJCi",
+    "9e943f21-28f9-41ce-81c8-d5306a48f036",
+    "gt_text_pMqyHT",
+    "gt_text_image_slider_MejNd8",
+    "gt_text_video_image_WfceWX",
+    "gt_text_video_image_69arRp",
+    "gt_spacer_LNFYqA",
+    "gt_spacer_iNVByh",
+    "gt_text_video_image_HFebw9",
+    "gt_spacer_G7pBcB",
+    "gt_product_information_AWjw9C",
+    "gt_featured_products_pLRX9K",
+    "gt_spacer_PAiCKg"
+  ]
+}

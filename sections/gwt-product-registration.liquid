@@ -1,0 +1,261 @@
+{% style %}
+   .product-registration-form *{
+     font-family: inherit !important;
+   }
+  .product-registration-form select {
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 11px 24px !important;
+    transition: border-color .2s,box-shadow .2s,outline .2s !important;
+    border: 1px solid rgba(36,39,42,0.2) !important;
+    border-radius: 0 !important;
+    background-color: #fff !important;
+    color: #24272a !important;
+    line-height: 1.2em !important;
+    height: auto !important;
+   }
+  
+   .mt-12{
+     margin-top: calc(12 * 0.4rem);
+   }
+   .mb-12{
+     margin-bottom: calc(12 * 0.4rem);
+   }
+   .text-center{
+     text-align: center;
+   }
+   .font-bold{
+     font-weight: bold;
+   }
+   .underline{
+     text-decoration: underline;
+   }
+  
+   .product-registration-form input[type="text"], .product-registration-form input[type="email"], .product-registration-form input[type="tel"], .product-registration-form input[type="date"]{
+    padding: 11px 24px !important;
+    transition: border-color .2s,box-shadow .2s,outline .2s !important;
+    border: 1px solid rgba(36,39,42,0.2) !important;
+    border-radius: 0 !important;
+    background-color: #fff !important;
+    color: #24272a !important;
+    line-height: 1.2em !important;
+    height: auto !important;
+    margin-top: 0 !important;
+   }
+   .product-registration-form input[type="file"]{
+    padding: 11px 24px !important;
+    color: #24272a !important;
+    line-height: 1.2em !important;
+    height: auto !important;
+   }
+  .product-registration-form input[type="text"]:focus{
+    border-color: rgba(36,39,42,0.6) !important;
+    outline: 0 !important;
+    box-shadow: 0 0 0 1px rgba(36,39,42,0.6) !important;
+  }
+  .product-registration-form button{
+    display: inline-block !important;
+    position: relative !important;
+    max-width: 100% !important;
+    padding: 12px 26px !important;
+    transition: opacity 0.6s ease, color 0.6s ease, background-position 0.4s ease-out !important;
+    border-radius: 0 !important;
+    outline-offset: 2px !important;
+    font-weight: 700 !important;
+    line-height: 1.2em !important;
+    text-align: center !important;
+    text-transform: none !important;
+    -webkit-appearance: none!important;
+     appearance: none !important;
+     word-break: break-word !important;
+     border: 2px solid #046a38 !important;
+     outline-color: #046a38 !important;
+     outline-offset: 3px !important;
+     background: rgb(46,140,94) linear-gradient(104deg, rgb(46,140,94) 60%, rgb(4,106,56) 60%, rgb(4,106,56) 100%) no-repeat 100% 100% !important;
+     background-size: 300% 100% !important;
+     color: #fff !important;
+   }
+  .product-registration-form .ownerInfoHeader{
+    color: #24272a !important;
+    font-weight: bold;
+    margin: 10px auto;
+    text-decoration: underline;
+  }
+  @media (hover: hover) {
+  .product-registration-form button:hover {
+    background-position: 0 100%;
+  }
+}
+{% endstyle %}
+  
+      {%- if request.locale.iso_code == 'fr' -%}
+        <!DOCTYPE html>
+  <html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    
+    <!-- This script is required to load the Lightning library -->
+  <script src="https://greenworkstools123.my.salesforce-sites.com/eufrforms/lightning/lightning.out.js"></script>
+  </head>
+    <body>
+      <div class="gradient page-width">
+        <div class="registration-text mt-12 mb-12">
+           <h1 class="text-center font-bold underline heading-lg">{{ section.settings.title }}</h1>
+        </div>
+        <div class="contact product-registration-form mt-12 mb-12" style="min-height: 50vh;">
+          <!-- This div is where the component gets inserted to the DOM -->
+         <div id="embedder"></div>
+        </div>
+      </div>
+     
+      <script>
+           $Lightning.use("c:embeddedProductRegistrationEUFRApp",    // name of the Lightning app
+                function() {                
+                    $Lightning.createComponent(
+                        "c:embeddedProductRegistrationFormEUFR", // name of the LWC form
+                        { },             
+                        "embedder",   // the id of the DOM location to insert the component
+                        function(cmp) {}
+                    );
+                },
+                'https://greenworkstools123.my.salesforce-sites.com/eufrforms'  // Site endpoint
+            );
+        </script>
+    </body>
+  </html>
+         
+
+      {%- elsif request.locale.iso_code == 'it' -%}
+         <!DOCTYPE html>
+  <html lang="it">
+  <head>
+    <meta charset="UTF-8">
+    
+    <!-- This script is required to load the Lightning library -->
+   <script src="https://greenworkstools123.my.salesforce-sites.com/euitforms/lightning/lightning.out.js"></script>
+  </head>
+    <body>
+      <div class="gradient page-width">
+        <div class="registration-text mt-12 mb-12">
+           <h1 class="text-center font-bold underline heading-lg">{{ section.settings.title }}</h1>
+        </div>
+        <div class="contact product-registration-form mt-12 mb-12" style="min-height: 50vh;">
+          <!-- This div is where the component gets inserted to the DOM -->
+         <div id="embedder"></div>
+        </div>
+      </div>
+     
+     <script>
+           $Lightning.use("c:embeddedProductRegistrationEUITApp",    // name of the Lightning app
+                function() {                
+                    $Lightning.createComponent(
+                        "c:embeddedProductRegistrationFormEUIT", // name of the LWC form
+                        { },             
+                        "embedder",   // the id of the DOM location to insert the component
+                        function(cmp) {}
+                    );
+                },
+                'https://greenworkstools123.my.salesforce-sites.com/euitforms'  // Site endpoint
+            );
+        </script>
+    </body>
+  </html>
+         
+
+      {%- elsif request.locale.iso_code == 'de' -%}
+                 <!DOCTYPE html>
+  <html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    
+    <!-- This script is required to load the Lightning library -->
+   <script src="https://greenworkstools123.my.salesforce-sites.com/eudeforms/lightning/lightning.out.js"></script>
+  </head>
+    <body>
+      <div class="gradient page-width">
+        <div class="registration-text mt-12 mb-12">
+           <h1 class="text-center font-bold underline heading-lg">{{ section.settings.title }}</h1>
+        </div>
+        <div class="contact product-registration-form mt-12 mb-12" style="min-height: 50vh;">
+          <!-- This div is where the component gets inserted to the DOM -->
+         <div id="embedder"></div>
+        </div>
+      </div>
+     
+    <script>
+            $Lightning.use("c:embeddedProductRegistrationEUDEApp",    // name of the Lightning app
+                function() {                
+                    $Lightning.createComponent(
+                        "c:embeddedProductRegistrationFormEUDE", // name of the LWC form
+                        { },             
+                        "embedder",   // the id of the DOM location to insert the component
+                        function(cmp) {}
+                    );
+                },
+                'https://greenworkstools123.my.salesforce-sites.com/eudeforms'  // Site endpoint
+            );
+        </script>
+    </body>
+  </html>
+         
+      {%- else -%}
+        <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    
+    <!-- This script is required to load the Lightning library -->
+    <script src="https://greenworkstools123.my.salesforce-sites.com/forms/lightning/lightning.out.js"></script>
+  </head>
+    <body>
+      <div class="gradient page-width">
+        <div class="registration-text mt-12 mb-12">
+           <h1 class="text-center font-bold underline heading-lg">{{ section.settings.title }}</h1>
+        </div>
+        <div class="contact product-registration-form mt-12 mb-12" style="min-height: 50vh;">
+          <!-- This div is where the component gets inserted to the DOM -->
+         <div id="embedder"></div>
+        </div>
+      </div>
+     
+        <script>
+            $Lightning.use("c:embeddedProductRegistrationEUENApp",    // name of the Lightning app
+                function() {                
+                    $Lightning.createComponent(
+                        "c:embeddedProductRegistrationFormEUEN", // name of the LWC form
+                        { },             
+                        "embedder",   // the id of the DOM location to insert the component
+                        function(cmp) {}
+                    );
+                },
+                'https://greenworkstools123.my.salesforce-sites.com/euenforms'  // Site endpoint
+            );
+        </script>
+    </body>
+  </html>
+      {%- endif -%}
+
+
+
+{% schema %}
+{
+  "name": "Product Registration Form",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Section Title"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Registration Form",
+      "settings": {
+        "title": "Product Registration Form"
+      }
+    }
+  ]
+}
+{% endschema %}

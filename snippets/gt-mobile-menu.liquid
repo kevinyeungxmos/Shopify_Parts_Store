@@ -1,0 +1,112 @@
+{% comment %}
+  === FUNCTIONALITY ===
+
+  Section notes:
+
+  - Menu items to dropdown when opened
+  - Option to hide images with links on mobile
+  - Burger changes to ‘X’ when open - Clickable to close
+  - Void to the left/right of the menu clickable to close menu
+  - Word and arrow clickable
+
+
+  === PARAMETERS ===
+
+  - "menu" is a linklist passed from the mega menu section settings to create the links/navigation for the mobile menu.
+  - "logo" is an image passed from the mega menu.
+
+
+  Section Author: jo@quickfiredigital.com
+{% endcomment %}
+{%- liquid
+  assign hidden_collections = localization.market.metafields.custom.hidden_collections.value
+  if hidden_collections != blank
+      for c in hidden_collections
+          assign col = c.id
+          assign hidden_colls = hidden_colls | append: ', ' | append: col
+      endfor
+  endif
+-%}
+<section class="mobile-menu-outer-wrapper">
+  <div class="mobile-menu">
+
+    {% comment %}
+      <div class="mobile-menu-top">
+        {% if logo != blank %}
+          <a href="/" class="store-logo" aria-label="Link to {{ shop.name }}">
+            {{ section.settings.logo | image_url: width: 600 | image_tag }}
+          </a>
+        {% endif %}
+  
+        {% comment %} <i class="close-mobile-menu">{% render 'v2-icon', icon: 'menu-close' %} </i> {% endcomment %}
+      </div>
+    {% endcomment %}
+
+    <nav class="mobile-menu-navigation accordion-category">
+      {% for link in menu.links %}
+        {%- liquid
+          # Reset 
+          assign link_thumbnail = blank
+          
+          # Get Metafield path based on type to access thumbnail
+          assign thumbnail_meta_path = link.type | replace: '_link', '_data'
+          assign link_thumbnail = link.object.metafields[thumbnail_meta_path].thumbnail_image | image_url: width: 115 | image_tag: loading: 'lazy', decoding: 'async'
+        -%}
+
+        {% capture child_links %}
+            {% for sublink in link.links %}
+                {%- assign sub_handle = sublink.object.id | strip -%}
+                {%- unless hidden_colls contains sub_handle -%}
+                  <a class="sublink" href="{{ sublink.url }}" aria-label="Link to {{ sublink.title }}">{{- sublink.title -}}</a>
+
+                  {% if request.host == 'greenworkstools.fr' and forloop.last %}
+                    <a class="sublink" href="/pages/promozione-della-batteria" aria-label="Link to Batterie Gratuite">{{ 'sections.header.free_battery' | t }}</a>
+                    {% elsif request.host == 'greenworkstools.it' and forloop.last %}
+                    <a class="sublink" href="/pages/promozione-della-batteria" aria-label="Link to Batterie Gratuite">{{ 'sections.header.free_battery' | t }}</a>
+                  {% endif %}
+                {%- endunless -%}
+            {% endfor %}
+        {% endcapture %}
+
+        {% capture link_title %}
+          {%- if link_thumbnail != blank -%}
+            <div class="link-icon"> {{- link_thumbnail -}} </div>
+          {%- endif -%}
+          {{- link.title -}}
+        {% endcapture %}
+
+        {% if link.links.size > 0 %}
+          {% render 'v3-accordion', title: link_title, content: child_links %}
+        {% else %}
+          <a class="link heading-sm" href="{{ link.url }}" aria-label="Link to {{ link.title }}">
+            {%- if link_thumbnail != blank -%}
+              <div class="link-icon"> {{- link_thumbnail -}} </div>
+            {%- endif -%}
+            {{- link.title -}}
+          </a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+
+
+      <div class="mobile-menu-bottom">
+        <a href="/account" class="footer-link">
+          {%- render 'gt-icons', icon: 'user' -%}
+          {{ 'sections.header.my_account' | t }}
+        </a>
+
+        <a href="{{ pages['wishlist'].url }}" class="footer-link wishlist" >
+          {%- render 'gt-icons', icon: 'wishlist-heart' -%}
+          {{ 'sections.header.wishlist' | t }}
+        </a>
+
+        <a href="/cart" class="basket footer-link openSideCart" aria-label="Open Basket">
+          {%- render 'gt-icons', icon: 'cart' -%}
+          {{ 'sections.header.basket' | t }}
+        </a>
+      </div>
+
+  </div>
+</section>
+
+<script></script>

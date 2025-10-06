@@ -1,0 +1,366 @@
+{% comment %}
+  Section notes:
+
+  - Menu opens on hover (on focus for accessibility)
+  - Top level menu items links
+  - Menu title, list of multiple links (Max 10 per column)
+  - Images on the right with links (Max 3) - Full box clickable
+
+
+  Section Author: jo@quickfiredigital.com
+{% endcomment %}
+
+<link rel="stylesheet" href="{{ 'section-gt-header.min.css' | asset_url }}">
+<style>
+  #shopify-section-gt-header .mega-menu{
+    background-color: #fff;
+    color: #000;
+    border-bottom: 2px solid #82bc00;
+    box-shadow: 0 5px 7px 0 #CDCDCD;
+  }
+  #shopify-section-gt-header .mega-menu hr{
+    border: 0;
+    width: 100%;
+    height: 1px;
+    background: #000;
+    margin: 5px 0;
+  }
+  #shopify-section-gt-header  .top-level-link{
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .top-level-links-wrapper .top-level-links{
+    justify-content: space-between;
+  }
+  .top-level-links-wrapper .top-level-links .link-group{
+    height: 35px;
+  }
+  .top-level-links-wrapper .top-level-links .link-group .top-level-link:before{
+    background: #82BC00;
+  }
+  .mega-menu .mega-menu-wrapper .header-search-bar-wrapper{
+    border: 1px solid #000;
+  }
+  .mega-menu .mega-menu-wrapper a{
+    text-decoration: none;
+  }
+  .mega-menu .mega-menu-wrapper a:not(.store-logo).basket, .mega-menu .mega-menu-wrapper i:not(.store-logo).basket {
+    font-style: initial;
+    color: #000000;
+  }
+  .mega-menu .mega-menu-wrapper a.account>span, .mega-menu .mega-menu-wrapper a>.shane-wishlist, .mega-menu .mega-menu-wrapper a>.shane-support, .mega-menu .mega-menu-wrapper .openSideCart span.cart-text{
+    color: #000000;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .mega-menu .mega-menu-wrapper a:not(.store-logo) svg,
+  .mega-menu .mega-menu-wrapper i:not(.store-logo) svg{
+    width: 23px;
+    margin-right: 10px;
+  }
+  .mega-menu .mega-menu-wrapper a:not(.store-logo), .mega-menu .mega-menu-wrapper i:not(.store-logo){
+    width:fit-content;
+    display: flex;
+    aspect-ratio: auto;
+  }
+  [data-hover=anim-grow]:hover {
+    scale: 100%;
+  }
+  .mega-menu .mega-menu-wrapper .search-bar-qf .header-search{
+    background: #e8e5de !important;
+    font-weight: 700;
+  }
+  .mega-menu .mega-menu-wrapper .search-bar-qf .header-search::placeholder{
+    font-weight: 700;
+  }
+@media only screen and (max-width: 1024px) {
+  .mega-menu .mega-menu-wrapper .mega-menu-controls>a.wishlist{
+    display: none;
+  }
+  .mega-menu .mega-menu-wrapper .mega-menu-controls i.basket span.cart-text {
+      display: block;
+  }
+}
+@media screen and (max-width: 768px){
+  .mega-menu .mega-menu-wrapper .header-search-bar-wrapper.active{
+    padding-bottom: 10px;
+  }
+  .mega-menu .mega-menu-wrapper a:not(.store-logo) svg,
+  .mega-menu .mega-menu-wrapper i:not(.store-logo) svg,
+  .mega-menu .mega-menu-wrapper a:not(.store-logo).basket,
+  .mega-menu .mega-menu-wrapper i:not(.store-logo).basket{
+    margin-right: 5px;    
+  }
+  .mega-menu .mega-menu-wrapper .mega-menu-controls .menu-support{
+    display: none;
+  }
+}
+@media screen and (max-width: 576px){
+  .mega-menu .mega-menu-wrapper .mega-menu-controls i.basket span.cart-text{
+    display: none !important;
+  }
+  .mega-menu .mega-menu-wrapper {
+    gap: 5px;
+  }
+  .mega-menu .mega-menu-wrapper a span.shane-support {
+    font-size: 11px;
+ }
+ .mega-menu-controls {
+    max-width: 63px;
+    width: 100%;
+    display: flex !important;
+    justify-content: end !important;
+ }
+}
+@media screen and (max-width: 576px){
+  .mega-menu .mega-menu-wrapper .mega-menu-controls i.basket span.cart-text{
+    display: none !important;
+  }
+  .mega-menu .mega-menu-wrapper {
+    gap: 5px;
+  }
+  .mega-menu .mega-menu-wrapper a span.shane-support {
+    font-size: 11px;
+ }
+}
+</style> 
+
+<section class="mega-menu">
+  <div class="page-width mega-menu-wrapper">
+    
+    
+    <div class="mega-menu-controls mobile-controls">
+      <button class="mobile-control" id="open-mobile-menu">
+        <i class="burger openMenu" data-hover="anim-grow" role="button" aria-label="Open Menu">{%- render 'gt-icons', icon: 'hamburger-menu' -%}</i>
+        <i class="cross closeMenu" data-hover="anim-grow" role="button" aria-label="Close Menu">{%- render 'gt-icons', icon: 'cross' -%}</i>
+      </button>
+      
+      {% comment %} MOBILE SEARCH BUTTON {% endcomment %}
+      <i class="search" data-hover="anim-grow" role="button" aria-label="Open Search" data-open-search>
+        {%- render 'gt-icons', icon: 'search' -%}
+      </i>
+    </div>
+    
+    {% comment %} DESKTOP SEARCH BAR {% endcomment %}
+    <div class="header-search-bar-wrapper">
+      {% assign placeholder = 'general.search_bar.placeholder' | t %}
+      {% render 'gt-search', placeholder: placeholder, class: 'header-search' %}
+    </div>
+    
+    {% if section.settings.logo != blank %}
+      <a href="{{ routes.root_url }}" class="store-logo" aria-label="Link to {{ shop.name }}">
+        {{ section.settings.logo | image_url: width: 600 | image_tag: loading: 'eager', fetchpriority: "high" }}
+      </a>
+    {% elsif shop.brand.logo != blank %}
+      <a href="{{ routes.root_url }}" class="store-logo" aria-label="Link to {{ shop.name }}">
+        {{ shop.brand.logo | image_url: width: 600 | image_tag: loading: 'eager', fetchpriority: "high" }}
+      </a>
+    {% else %}
+    {% endif %}
+
+    {% comment %} Main Header Controls {% endcomment %}
+    <div class="mega-menu-controls">
+      {% comment %}
+      <a class="wishlist" data-hover="anim-grow" aria-label="Go To Wishlist" href="/pages/wishlist">
+        {%- render 'gt-icons', icon: 'wishlist-heart' -%}
+        <span class="shane-wishlist">{{ 'general.header.wishlist_text' | t }}</span>
+        {% comment %} <span id="wishlistCount" class="is-hidden"></span> {% endcomment %}
+      </a>
+      {% endcomment %}
+      <a class="menu-support" data-hover="anim-grow" aria-label="Go To Support" href="/pages/contact">
+        {%- render 'gt-icons', icon: 'support' -%}
+        <span class="shane-support">{{ 'templates.contact.live_chat.support' | t }}</span>
+      </a>
+      <a class="account" data-hover="anim-grow" aria-label="Go To Account" href="/account">
+        {%- render 'gt-icons', icon: 'userNew' -%}
+        <span class="account">{{ 'general.header.login_text' | t }}</span>
+      </a>
+      {%- if settings.side_cart and template != 'cart' -%}
+        {%- if localization.market.handle == 'se' or localization.market.handle == 'germany' or localization.market.handle == 'italy' or localization.market.handle == 'france' -%}
+          <i class="basket openSideCart" role="button" data-hover="anim-grow" aria-label="Open Basket">
+            {%- render 'gt-icons', icon: 'cartNew' -%}
+            <span class="cart-text">{{ 'general.header.cart_text' | t }}</span>
+            <span class="cart-count {%- if cart.item_count == 0 %} empty-cart{%- endif -%}">{{ cart.item_count }}</span>
+          </i>
+        {%- endif -%}
+      {%- elsif template == 'cart' -%}
+      <i class="basket" role="button">
+        {%- render 'gt-icons', icon: 'cartNew' -%}
+      </i>
+      {%- else -%}
+        {%- if localization.market.handle == 'se' or localization.market.handle == 'germany' or localization.market.handle == 'italy' or localization.market.handle == 'france' -%}
+          <a href="/cart" class="basket" data-hover="anim-grow" aria-label="Open Basket">
+            {%- render 'gt-icons', icon: 'cartNew' -%}
+          </a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>    
+  </div>
+  <div class="page-width" style="width: 100%;"><hr></div>
+  {% render 'gt-mega-menu' %}
+  <div class="predictive-search">
+      <div class="predictive-search-modal">
+        <div class="inner"></div>
+        <div class="close">{% render 'v2-icon', icon: 'close-md' %}</div>
+      </div>
+  </div>
+</section>
+
+{% render 'gt-mobile-menu', menu: section.settings.mobile_menu, logo: section.settings.logo, placeholder: 'Search' %}
+
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "section",
+  "class": "mega-menu-outer-shopify-wrapper",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Mega Menu"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Picker"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "mobile_menu",
+      "label": "Menu Links"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Mega menu",
+      "type": "mega_menu",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Menu Item Settings"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu Links",
+          "info": "Only the first 9 links will show"
+        },
+        {
+          "type": "text",
+          "id": "link_title",
+          "label": "Menu Item Title",
+          "info": "This overrides the existing title of the menu"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Menu Item URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "sub_title",
+          "label": "Hide the sub titles for this menu item",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Block Link Settings"
+        },
+        {
+          "type": "url",
+          "id": "block_link",
+          "label": "Block Link"
+        },
+        {
+          "type": "text",
+          "id": "block_title",
+          "label": "Block Title",
+          "info": "Overrides Block Link Title"
+        },
+        {
+          "type": "textarea",
+          "id": "block_description",
+          "label": "Block Link Description"
+        },
+        {
+          "type": "text",
+          "id": "block_link_text",
+          "label": "Block Link Text"
+        },
+        {
+          "type": "image_picker",
+          "id": "block_img",
+          "label": "Block Link Image"
+        },
+        {
+          "type": "header",
+          "content": "Block Two Link Settings"
+        },
+        {
+          "type": "url",
+          "id": "block_link_two",
+          "label": "Block Link Two"
+        },
+        {
+          "type": "text",
+          "id": "block_title_two",
+          "label": "Block Title Two",
+          "info": "Overrides Block Link Title"
+        },
+        {
+          "type": "textarea",
+          "id": "block_description_two",
+          "label": "Block Link Description Two"
+        },
+        {
+          "type": "text",
+          "id": "block_link_text_two",
+          "label": "Block Link Text Two"
+        },
+        {
+          "type": "image_picker",
+          "id": "block_img_two",
+          "label": "Block Link Image Two"
+        }
+      ]
+    },
+    {
+      "name": "Menu Item",
+      "type": "menu_link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "link_title",
+          "label": "Link title"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL" 
+        }
+      ]
+    },
+    {
+      "name": "Seperator",
+      "type": "seperator",
+      "settings": [
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}

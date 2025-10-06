@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "main": {
+      "type": "gt-page",
+      "settings": {
+        "hide_breadcrumbs": false,
+        "hide_title": false
+      }
+    },
+    "167740ab-2ac2-4caf-b49e-e1978921c47d": {
+      "type": "gt-faq-group-accordions",
+      "blocks": {
+        "507c0e78-cc62-4578-9296-79e41f35cd43": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "Delivery & Shipping",
+            "heading": "Delivery & Shipping",
+            "image": "shopify:\/\/shop_images\/8_6cf45c93-aa4e-4ce8-b0de-16247ce23ad4.jpg",
+            "above_fold": false,
+            "anchor": false,
+            "anchor_id": ""
+          }
+        },
+        "3eeb068d-56eb-440a-94dc-e9c2d1cf74a1": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "Returns",
+            "heading": "Returns",
+            "image": "shopify:\/\/shop_images\/5_802bbc25-12a2-4bb2-913d-a58f1d9fecce.jpg",
+            "above_fold": false,
+            "anchor": false,
+            "anchor_id": ""
+          }
+        }
+      },
+      "block_order": [
+        "507c0e78-cc62-4578-9296-79e41f35cd43",
+        "3eeb068d-56eb-440a-94dc-e9c2d1cf74a1"
+      ],
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "main",
+    "167740ab-2ac2-4caf-b49e-e1978921c47d"
+  ]
+}

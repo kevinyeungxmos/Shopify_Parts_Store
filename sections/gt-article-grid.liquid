@@ -1,0 +1,145 @@
+{%- liquid
+    # Setup locale text
+    assign load_more = 'general.pagination.load_more' | t | default: "Load more"
+    
+   # Load stylesheet    
+    echo 'section-gt-article-grid.min.css' | asset_url | stylesheet_tag
+
+    # Render breadcrumbs
+    render 'v2-breadcrumbs'
+
+    # Author: dan@quickfiredigital.com
+-%}
+
+<div class="heading">
+    <h1 class="heading-lg {% if section.settings.cursive_font == false %}body-font{% endif %}">{{ blog.title }}</h1>
+    {%- if section.settings.text != blank -%}
+        {{ section.settings.text }}
+    {%- endif -%}
+
+</div>
+
+{%- assign page_urls = content_for_header | split:'"pageurl":"' | last | split:'"' | first | split: request.host | last | replace:'\/','/' | replace:'%20',' ' | replace:'\u0026','&'  -%}
+{% assign page_url = page_urls | split:'?' | last %}
+{%- assign params = page_url | split:'&' -%}
+
+  {%- for tag in params -%}
+    {%- assign key_and_value = tag | split:'=' -%}
+    {%- if key_and_value.size > 1 -%}
+      {% if key_and_value[0] == 'tag' %}
+        {% assign parm_tag = key_and_value[1] %}
+      {% endif %}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- assign tags = shop.metaobjects.blog_tags.values -%}
+<form id="blogFilter" action="" method="get">
+ <select name="tag">
+    <option value="">All Tags</option>
+    
+    {%- for tag in tags -%}
+      {%- assign blogTag = tag.tag.value | handleize | downcase -%}
+      {% if parm_tag != blank and parm_tag == blogTag %}
+        <option value="{{ blogTag | url_encode }}" selected="selected">{{ tag.tag.value }}</option>
+      {% else %}
+        <option value="{{ blogTag | url_encode }}">{{ tag.tag.value }}</option>
+      {% endif %}
+    {%- endfor -%}
+ </select>
+ <button type="submit">Filter</button>
+</form>
+  
+<div class="grid" id="blogPosts">
+ {%- if parm_tag != blank -%}
+    {%- assign sorted_articles = blog.articles | sort: section.settings.order_by -%}
+     {% assign filtertag = parm_tag %}
+    {%- for article in sorted_articles -%}
+      {%- assign sortedTag = article.metafields.custom.tags.value.tag.value |  handleize |  downcase -%}
+      {% if sortedTag contains filtertag %}
+        {%- render 'gt-article-card', article: article, aria_hidden: true -%}
+      {%- elsif article.tags contains filtertag -%}
+        {%- render 'gt-article-card', article: article, aria_hidden: true -%}
+      {% endif %}
+    {%- endfor -%}
+  
+   {% else %}
+   {%- assign sorted_articles = blog.articles | sort: section.settings.order_by -%}
+   {%- for article in sorted_articles -%}
+      {%- render 'gt-article-card', article: article, aria_hidden: true -%}
+   {%- endfor -%}
+ {%- endif -%}
+</div>
+
+
+<button
+    load-more-btn
+    aria-label="Load more manuals"
+    class="button-2"
+  >
+    {{ load_more }}
+</button>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const articles_load_more = new window.LoadMore({
+        target: '.article-card', 
+        container: '.gt-article-grid', 
+        loadBtn: '[load-more-btn]',
+        initLoadAmount: {{ section.settings.load_amount }},
+        loadProgressAmount: {{ section.settings.load_amount }}
+      });
+
+      document.getElementById('blogFilter').addEventListener('submit', function(event) {
+        event.preventDefault();
+        var selectedTag = event.target.tag.value;
+        var blogPostsContainer = document.getElementById('blogPosts');
+
+        window.location.href = '{{ request.path }}/?tag=' + selectedTag;
+
+      });
+    });
+</script>
+
+{% schema %}
+{
+  "name": "Aricle Grid",
+  "class": "gt-article-grid page-width vertical-margin",
+  "settings": [
+    {
+        "type": "inline_richtext",
+        "id": "text",
+        "label": "Optional introduction text"
+    },
+    {
+        "type": "checkbox",
+        "id": "cursive_font",
+        "label": "Heading cursive font",
+        "default": true
+    },
+    {
+        "type": "number",
+        "id": "load_amount",
+        "label": "Number of articles to show",
+        "default": 12
+    },
+    {
+      "type": "select",
+      "id": "order_by",
+      "label": "Order by",
+      "default": "creation_date",
+      "options": [
+        { "value": "creation_date", "label": "Creation Date" },
+        { "value": "title", "label": "Title" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+        "name": "GT Article Grid"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["blog"]
+  }
+}
+{% endschema %}

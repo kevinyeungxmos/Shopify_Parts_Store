@@ -1,0 +1,59 @@
+{% case type %}
+
+    {% when 'list' %}
+
+        {%- for tech_spec in product.metafields.technical_data -%}
+            {%- if tech_spec[0] != blank %}
+                {% assign tech_spec_t = tech_spec[0] | prepend: 'technical_specs.' | t %}
+                <li>
+                    <span class="title">{{ tech_spec[0] | prepend: 'technical_specs.' | t }}</span>
+                    <span class="value">{{ tech_spec[1] }}</span>
+                </li>
+            {%- endif -%}
+        {%- endfor -%}
+
+    {% when 'specs' %}
+
+        {%- for tech_spec in product.metafields.technical_data -%}
+            {%- if show_firsts contains tech_spec[0] -%}
+                {%- if tech_spec[0] != blank %}
+                    {% assign tech_spec_t = tech_spec[0] | prepend: 'technical_specs.' | t %}
+                    <div class="spec">{{ tech_spec_t }}</div>
+                {%- endif -%}
+            {%- endif -%}
+        {%- endfor -%}
+
+        {%- for tech_spec in product.metafields.technical_data -%}
+            {%- unless show_firsts contains tech_spec[0] -%}
+                {%- if tech_spec[0] != blank %}
+                    {% assign tech_spec_t = tech_spec[0] | prepend: 'technical_specs.' | t %}
+                    <div class="spec">{{ tech_spec_t }}</div>
+                {%- endif -%}
+            {%- endunless -%}
+        {%- endfor -%}
+
+    {% when "spec_value" %}
+
+        {%- for tech_spec in product.metafields.technical_data -%}
+            {%- if show_firsts contains tech_spec[0] -%}
+                {%- if tech_spec[0] != blank %}
+                    <div class="spec">
+                        <div class="spec-mobile">{{ tech_spec[0] }}</div>
+                        {{ tech_spec[1] }}
+                    </div>
+                {%- endif -%}
+            {%- endif -%}
+        {%- endfor -%}
+
+        {%- for tech_spec in product.metafields.technical_data -%}
+            {%- unless show_firsts contains tech_spec[0] -%}
+                {%- if tech_spec[0] != blank %}
+                    <div class="spec">
+                        <div class="spec-mobile">{{ tech_spec[0] }}</div>
+                        {{ tech_spec[1] }}
+                    </div>
+                {%- endif -%}
+            {%- endunless -%}
+        {%- endfor -%}
+
+{% endcase %}

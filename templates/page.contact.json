@@ -1,0 +1,40 @@
+{
+  "sections": {
+    "main": {
+      "type": "gt-contact-page",
+      "blocks": {
+        "05c77d5a-6db7-40ef-97c6-7a09e98b49a5": {
+          "type": "text",
+          "settings": {
+            "heading": "Contact Us",
+            "text": "We want you to be completely satisfied with our products and your overall experience with Greenworks. Do you want to get in touch with us? Fill in the contact form and we will make sure to get back to you as soon as we can.",
+            "contact_image": "shopify:\/\/shop_images\/404-contact-banner.png"
+          }
+        },
+        "0e6ceb4d-2f15-41cd-804a-c056d6f2cceb": {
+          "type": "live_chat",
+          "settings": {
+            "show_support_button": true,
+            "support": "shopify:\/\/pages\/support",
+            "hide_live_chat_button": true
+          }
+        },
+        "290fe000-e73a-4751-9031-30634a53143d": {
+          "type": "social_icons",
+          "settings": {
+          }
+        }
+      },
+      "block_order": [
+        "05c77d5a-6db7-40ef-97c6-7a09e98b49a5",
+        "0e6ceb4d-2f15-41cd-804a-c056d6f2cceb",
+        "290fe000-e73a-4751-9031-30634a53143d"
+      ],
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

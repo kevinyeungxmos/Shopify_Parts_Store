@@ -1,0 +1,53 @@
+<section id="srklr-form-content">
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+    crossorigin="anonymous"
+  >
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+  <div class="srklr container" id="{{ section.settings.srklr-form-id }}"></div>
+  <script>
+     	var intl	= '';
+    var url		= new URL(document.location.href);
+    var tld		= url.hostname.split(/\./).slice(-2)[1];
+
+       $(document).ready(function () {
+         $.get('{{ section.settings.srklr-form-url }}',function(page) {
+                 $('#{{ section.settings.srklr-form-id }}').html(page)
+             });
+      	if (tld == 'eu') {
+             $('.d-none').removeClass('d-none');
+
+           }
+       });
+  </script>
+</section>
+{% schema %}
+{
+  "name": "srklr-form",
+    "settings": [
+    {
+        "type": "text",
+        "id": "srklr-form-url",
+        "label": "Form URL",
+        "default": "https://www.greenworkstools.eu/tools/support/battery/form/?page={{ page.name }}"
+    },
+    {
+        "type": "text",
+        "id": "srklr-form-id",
+        "label": "Form ID",
+        "default": "form-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "srklr-form"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["page"]
+  }
+}
+{% endschema %}

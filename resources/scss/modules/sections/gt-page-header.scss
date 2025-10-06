@@ -1,0 +1,63 @@
+@import '../../../scss/breakpoints.scss';
+
+.page-header {
+    .page-header-container {
+        position: relative;
+        //min-height: 330px;
+        box-sizing: border-box;
+        @include to-sm() {
+            min-height: 300px;
+        }
+        .header-image-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            img, video {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .page-width {
+            position: relative;
+            min-height: inherit;
+            .header-text-container {
+                max-width: 600px;
+                margin: 0 auto;
+                margin-top: -48px;
+                text-align: center;
+                min-height: inherit;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+
+
+                &.vertical-padding {
+                    padding-top: 28px;
+                    padding-bottom: 73px;
+                }
+                strong {
+                    color: var(--primary-color);
+                }
+            }
+            .breadcrumbs-container {
+                padding-top: 6px;
+                li {
+                    a {
+                        color: var(--text-color);
+                    }
+                }
+            }
+        }
+    }
+}

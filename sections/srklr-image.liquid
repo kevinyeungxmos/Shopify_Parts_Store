@@ -1,0 +1,45 @@
+<section id="srklr-image-content">
+  <div class="container">
+    <img
+      class="srklr-image"
+      width="{{  section.settings.width }}"
+      height="{{  section.settings.height }}"
+      src="{{  section.settings.srklr-image }}"
+      loading="lazy"
+      decoding="async"
+    >
+  </div>
+</section>
+{% schema %}
+{
+  "name": "srklr-image",
+    "settings": [
+    {
+        "type": "text",
+        "id": "srklr-image",
+        "label": "Image URL",
+        "default": "https://srklr.greenworkstools.com/lang/header-fr.png"
+    },
+    {
+        "type": "text",
+        "id": "width",
+        "label": "Image Width",
+        "default": "100%"
+    },
+    {
+        "type": "text",
+        "id": "height",
+        "label": "Image Height",
+        "default": "100%"
+    }
+  ],
+  "presets": [
+    {
+      "name": "srklr-image"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["page"]
+  }
+}
+{% endschema %}

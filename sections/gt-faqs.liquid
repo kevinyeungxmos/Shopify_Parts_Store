@@ -1,0 +1,98 @@
+{% comment %}
+  === FUNCTIONALITY ===
+
+  Section notes:
+    - Got from furniture online
+    - tag based FAQs that pull from QF Connector
+    - requires accordion snippet
+
+  Section Author: Matt Parkes / Dan Hall
+{% endcomment %}
+
+{{ 'section-gt-faqs.min.css' | asset_url | stylesheet_tag }}
+ 
+<div class="vertical-padding faqs-tags-based-wrapper">
+
+  <div class="page-width">
+
+    <div class="faqs-tags-based-container">
+
+      <div class="faq-header-container">
+        
+<div class="heading-md">{% if section.settings.heading != blank %}{{ section.settings.heading }}{% else %}{{ 'general.faqs.heading' | t }}{% endif %}</div>
+          {%- if section.settings.link != blank -%}
+            <a href="{{ section.settings.link }}" class="button-2" aria-label="{{ 'general.faqs.view_all_label' | t }}">{{ 'general.faqs.view_all' | t }}</a>
+          {%- endif -%}
+
+      </div>
+
+      <div class="faq-container">
+        {% assign product_faqs = product.metafields.product_data.faqs %}
+        {% assign collection_faqs = collection.metafields.collection_data.faqs %}
+
+        {% if product_faqs != blank %}
+            {% assign faqsGroup = product_faqs.value %}
+          {% elsif collection_faqs != blank %}
+            {% assign faqsGroup = collection_faqs.value %}
+        {% else %}
+            {% assign ref = section.settings.ref | handleize %}
+            {% assign faqsGroup = shop.metaobjects['faq_group'][ref] %}
+        {% endif %}
+        
+        {% assign title = faqsGroup.name %}
+        {% assign faqs = faqsGroup.faqs.value %}
+
+        <div class="accordion-category">
+
+            {%- liquid
+
+                for faq in faqs
+                    if forloop.index == 1
+                        assign active = true
+                    else
+                        assign active = false
+                    endif
+                    assign question = faq.question
+                    assign content = faq.answer | metafield_tag
+                    render 'v3-accordion', active: active, title: question, content: content
+                endfor
+            -%}
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "GT FAQs",
+  "class": "faqs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "ref",
+      "label": "FAQ metaobject reference"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link to all FAQs"
+    }
+  ],
+  "presets": [
+    {
+      "name": "GT FAQs"
+    }
+  ]
+}
+{% endschema %}

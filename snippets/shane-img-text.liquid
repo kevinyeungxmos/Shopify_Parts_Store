@@ -1,0 +1,44 @@
+{% if product.metafields.shane_img_text.img_url_1.value != blank and product.metafields.shane_img_text.title_1 != blank %}
+<div class="img-text-list">
+  <div class="img-text-image">
+    <img src="{{ product.metafields.shane_img_text.img_url_1.value | image_url }}">
+    <div>{{ product.metafields.shane_img_text.title_1 }}</div>
+  </div>
+  <div class="img-text-content">
+    {{ product.metafields.shane_img_text.content_1 }}
+  </div>
+</div>
+{% endif %}
+{% if product.metafields.shane_img_text.img_url_2.value != blank and product.metafields.shane_img_text.title_2 != blank %}
+<div class="img-text-list">
+  <div class="img-text-image">
+    <img src="{{ product.metafields.shane_img_text.img_url_2.value | image_url }}">
+    <div>{{ product.metafields.shane_img_text.title_2 }}</div>
+  </div>
+  <div class="img-text-content">
+    {{ product.metafields.shane_img_text.content_2 }}
+  </div>
+</div>
+{% endif %}
+{% if product.metafields.shane_img_text.img_url_3.value != blank and product.metafields.shane_img_text.title_3 != blank %}
+<div class="img-text-list">
+  <div class="img-text-image">
+    <img src="{{ product.metafields.shane_img_text.img_url_3.value | image_url }}">
+    <div>{{ product.metafields.shane_img_text.title_3 }}</div>
+  </div>
+  <div class="img-text-content">
+    {{ product.metafields.shane_img_text.content_3 }}
+  </div>
+</div>
+{% endif %}
+{% if product.metafields.shane_img_text.img_url_4.value != blank and product.metafields.shane_img_text.title_4 != blank %}
+<div class="img-text-list">
+  <div class="img-text-image">
+    <img src="{{ product.metafields.shane_img_text.img_url_4.value | image_url }}">
+    <div>{{ product.metafields.shane_img_text.title_4 }}</div>
+  </div>
+  <div class="img-text-content">
+    {{ product.metafields.shane_img_text.content_4 }}
+  </div>
+</div>
+{% endif %}

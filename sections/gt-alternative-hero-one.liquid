@@ -1,0 +1,456 @@
+{% comment %}
+  === FUNCTIONALITY ===
+  Section notes:
+  - Automatic scroll (Speed customisable)
+  - Title, description, CTA button (Limited to one)
+  - Alignment (Left/Central/Right)
+  - Position on mobile if different
+  - Background image with overlay/gradient (Y/N)
+  - Text and button colours editable
+  - Different image for mobile and desktop (Y/N)
+  - Video (Y/N)
+  Section Author: Dan Hall
+{% endcomment %}
+
+{%- liquid 
+  assign bg_color = section.settings.color_background | prepend: "--bg-color: " | append: ";"
+  assign bg_opacity = section.settings.overlay_opacity | prepend: "0." | prepend: "--bg-opacity: " | append: ";"
+  assign layout_type = section.settings.layout_type
+-%}
+
+{{ 'section-gt-hero-alt-one.min.css' | asset_url | stylesheet_tag: preload: true }}
+<style>
+@media only screen and (max-width: 767px) {
+  .hero-alt-one .hero-grid .hero-container .hero-blocks {
+    align-items: start;
+  }
+  .hero-alt-one .hero-grid .hero-container .hero-blocks .hero-block {
+    display: block;
+  }
+  .hero-alt-one .hero-grid .hero-container .hero-blocks .hero-block .hero-block-text .heading-sm {
+    max-width: 100%;
+  }
+  .hero-alt-one .hero-grid .hero-container .hero-blocks .hero-block .hero-block-image {
+    height: unset;
+    width: 100%;
+    display: block;
+    clip-path: polygon(0 10%,100% 25%,105% 105%,0% 105%);
+  }
+  .hero-alt-one .hero-grid .hero-container .hero-blocks .hero-block .hero-block-image img, .hero-alt-one .hero-grid .hero-container .hero-blocks .hero-block .hero-block-image svg {
+    height: unset;
+    position: relative;
+    display: block;
+  }
+}  
+</style>
+
+<div data-market="{{ localization.market.handle }}" class="hero-grid page-width" id="{{ section.id }}" style="opacity: 1;">
+    <div class="hero-container {{ layout_type }}" style="min-height: {{ section.settings.min_height }}px;">
+        <div class="hero-main {% if section.settings.image_overlay == true %}full-width{% endif %}" {% if section.settings.color_background and section.settings.image_overlay == false %} style="background-color:{{ section.settings.color_background }};"{% else %}style="{{ bg_color }} {{ bg_opacity }}"{% endif %}>
+
+            <div class="image-container">
+
+                  {%- if section.settings.image_mobile != blank -%}
+
+                      {%- if section.settings.image != blank -%}
+
+                      {% render 'v2-picture', image: section.settings.image, image_mobile: section.settings.image_mobile, desktop_width: 800, mobile_width: 300, above_fold: true, preload: true %}
+
+                      {%- endif -%}
+
+                  {%- else -%}
+
+                      {%- if section.settings.image != blank -%}
+
+                          {{ section.settings.image | image_url: width: 800 | image_tag: fetchpriority: "high", loading: "eager" }}
+
+                      {%- endif -%}
+
+                  {%- endif -%}
+                
+              </div>
+              <div class="text-container-wrapper">
+                  <div class="text-container">
+                    {%- if section.settings.heading != blank -%}
+
+                        <div class="heading-md body-font" style="color:{{ section.settings.text_color }}; font-size:{{ section.settings.heading_size }}px;">
+                            {{ section.settings.heading }}
+                        </div>
+                        <div class="subheading heading-lg" style="color:{{ section.settings.brand_color }}; font-size:{{ section.settings.subheading_size }}px;">
+                            {{ section.settings.subheading }}
+                        </div>
+
+                    {%- endif -%}
+
+                    {%- if section.settings.text != blank -%}
+
+                        <div class="text" style="color:{{ section.settings.text_color }}; font-size:{{ section.settings.text_size }}px;">
+                            {{ section.settings.text }}
+                        </div>
+
+                    {%- endif -%}
+                    
+                    <div class="button-container">
+                      {%- if section.settings.link_text_one != blank and section.settings.link_one != blank -%}
+
+                          <a href="{{ section.settings.link_one }}" class="{{ section.settings.button_style_one }}" aria-label="Link to {{ section.settings.link_one }}">{{ section.settings.link_text_one }}</a>
+
+                      {%- endif -%}
+                      {%- if section.settings.link_text_two != blank and section.settings.link_two != blank -%}
+
+                        <a href="{{ section.settings.link_two }}" class="{{ section.settings.button_style_two }}" aria-label="Link to {{ section.settings.link_two }}">{{ section.settings.link_text_two }}</a>
+
+                      {%- endif -%}
+                    </div>
+                  </div>
+              </div>
+
+             
+        </div>
+        <div class="hero-blocks">
+          {%- for block in section.blocks -%}
+            {%- liquid 
+              assign block_bg_color = block.settings.color_background_panel | prepend: "--bg-color-block: " | append: ";"
+              assign block_bg_opacity = block.settings.overlay_opacity_block | prepend: "0." | prepend: "--bg-opacity-block: " | append: ";"
+            -%}
+
+            <div class="hero-block {% if block.settings.image_overlay_block == true %}full-width{% endif %}" {% if block.settings.color_background_panel and block.settings.image_overlay_block == false %} style="background-color:{{ block.settings.color_background_panel }};"{% else %}style="{{ block_bg_color }} {{ block_bg_opacity }}"{% endif %}>
+                <div class="hero-block-text">
+                    <div>
+                        <div class="heading-sm body-font" style="font-size:{{ block.settings.heading_size }}px;">
+                            {{ block.settings.heading_panel }}
+                        </div>
+                        {%- if block.settings.link_panel != blank and block.settings.link_text_panel != blank -%}
+                            <a href="{{ block.settings.link_panel }}" class="{{ block.settings.button_style }}">
+                                {{ block.settings.link_text_panel }}
+                            </a>
+                        {%- endif -%}
+                    </div>
+                </div>
+                <div class="hero-block-image">
+                    {%- if block.settings.image_panel != blank -%}
+                        {{ block.settings.image_panel | image_url: width: 250 | image_tag: fetchpriority: "high", loading: "eager" }}
+                    {%- else -%}
+                        {{ shop.brand.logo | image_url: width: 250 | image_tag: fetchpriority: "high", loading: "eager" }}
+                    {%- endif -%}
+                </div>
+            </div>
+          {%- endfor -%}
+        </div>
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "GT Hero alt one",
+  "class": "hero-alt-one",
+  "settings": [
+    {
+        "type": "header",
+        "content": "Main panel"
+    },
+    {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background colour"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text colour"
+    },
+    {
+      "type": "color",
+      "id": "brand_color",
+      "label": "Brand text colour"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Minimum height",
+      "default": 400,
+      "min": 100,
+      "max": 1000,
+      "step": 50
+    },
+    {
+      "type": "select",
+      "id": "layout_type",
+      "label": "Layout Type",
+      "default": "standard",
+      "options": [
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "reverse",
+          "label": "Reverse"
+        },
+        {
+          "value": "full_width_over",
+          "label": "Full Width Over"
+        },
+        {
+          "value": "full_width_under",
+          "label": "Full Width Under"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Background image (Mobile)",
+      "info": "If no image is selected mobile will use desktop image"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_overlay",
+      "label": "Add opacity to text overlay for the main block",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "label": "Overlay Opacity",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Heading <i>to go</i> <b>here</b>",
+      "label": "Heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "default": 32,
+      "min": 20,
+      "max": 80,
+      "step": 1
+    },
+    {
+        "type": "inline_richtext",
+        "id": "subheading",
+        "default": "Subheading <i>to go</i> <b>here</b>",
+        "label": "Subheading"
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Subheading size",
+      "default": 65,
+      "min": 20,
+      "max": 80,
+      "step": 1
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "default": "Text <i>to go</i> <b>here</b>",
+      "label": "Text"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text size",
+      "default": 16,
+      "min": 14,
+      "max": 40,
+      "step": 1
+    },
+    {
+      "type": "text",
+      "id": "link_text_one",
+      "label": "Link text one"
+    },
+    {
+      "type": "color",
+      "id": "text_color_one",
+      "label": "Text colour one",
+      "default": "#fff"
+    },
+    {
+      "type": "url",
+      "id": "link_one",
+      "label": "Link one"
+    },
+    {
+      "type": "select",
+      "id": "button_style_one",
+      "label": "Button Style one",
+      "options": [
+        {
+          "value": "button-1",
+          "label": "Style 1"
+        },
+        {
+          "value": "button-2",
+          "label": "Style 2"
+        },
+        {
+          "value": "button-3",
+          "label": "Style 3"
+        },
+        {
+          "value": "button-4",
+          "label": "Style 4"
+        }
+      ],
+      "default": "button-1"
+    },
+    {
+      "type": "text",
+      "id": "link_text_two",
+      "label": "Link text two"
+    },
+    {
+      "type": "color",
+      "id": "text_color_two",
+      "label": "Text colour two",
+      "default": "#fff"
+    },
+    {
+      "type": "url",
+      "id": "link_two",
+      "label": "Link two"
+    },
+    {
+      "type": "select",
+      "id": "button_style_two",
+      "label": "Button Style two",
+      "options": [
+        {
+          "value": "button-1",
+          "label": "Style 1"
+        },
+        {
+          "value": "button-2",
+          "label": "Style 2"
+        },
+        {
+          "value": "button-3",
+          "label": "Style 3"
+        },
+        {
+          "value": "button-4",
+          "label": "Style 4"
+        }
+      ],
+      "default": "button-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hero_block",
+      "name": "Hero Block",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "color",
+          "id": "color_background_panel",
+          "label": "Background colour",
+          "default": "#eee"
+        },
+        {
+          "type": "color",
+          "id": "color_panel",
+          "label": "Text colour",
+          "default": "#1c1c1c"
+        },
+        {
+            "type": "image_picker",
+            "id": "image_panel",
+            "label": "Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "image_overlay_block",
+          "label": "Add opacity to text overlay for this block",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity_block",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "label": "Overlay Opacity",
+          "default": 50
+        },
+        {
+            "type": "inline_richtext",
+            "id": "heading_panel",
+            "default": "Heading <i>to go</i> <b>here</b>",
+            "label": "Heading"
+        },
+        {
+          "type": "range",
+          "id": "heading_size",
+          "label": "Block heading size",
+          "default": 20,
+          "min": 14,
+          "max": 40,
+          "step": 1
+        },
+        {
+            "type": "text",
+            "id": "link_text_panel",
+            "label": "Link text"
+        },
+        {
+            "type": "url",
+            "id": "link_panel",
+            "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button Style",
+          "options": [
+            {
+              "value": "button-1",
+              "label": "Style 1"
+            },
+            {
+              "value": "button-2",
+              "label": "Style 2"
+            },
+            {
+              "value": "button-3",
+              "label": "Style 3"
+            },
+            {
+              "value": "button-4",
+              "label": "Style 4"
+            }
+          ],
+          "default": "button-1"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GT Hero alt one"
+    }
+  ]
+}
+{% endschema %}

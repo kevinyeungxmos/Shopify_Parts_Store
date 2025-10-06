@@ -1,0 +1,71 @@
+<link rel="stylesheet" href="{{ 'section-gt-main-article.min.css' | asset_url }}" >
+
+<div class="main-article-qf-section">
+
+  <div class="featured-image">
+
+    {%- if article.image != blank -%}
+
+      {{ article.image | image_url: width: 1600 | image_tag: fetchpriority: 'high', loading: 'eager', preload: true }}
+      
+    {%- elsif settings.article_fallback != blank -%}
+
+      {{ settings.article_fallback | image_url: width: 1600 | image_tag: fetchpriority: 'high', loading: 'eager', preload: true }}
+
+    {%- endif -%}
+      
+  
+      <div class="featured-image-content page-width">
+          
+          {% render 'v2-breadcrumbs', template_suffix: article.title %}
+
+          <div class="heading-content">
+
+              <h1 class="heading-lg">{{ article.title }}</h1>
+
+              {% if article.metafields.custom.sub_heading != blank %}
+                <div class="sub-heading">{{ article.metafields.custom.sub_heading }}</div>
+              {% endif %}
+              <div class="updated">
+                {{ article.updated_at | date: "%b %d, %Y" }}
+                {% if article.metafields.custom.reading_time != blank %}
+                  <span class="reading-time">{{ article.metafields.custom.reading_time }}</span>
+                {% endif %}
+              </div>
+              
+          </div>
+          
+      </div>
+  </div>
+
+  <div class="main-content page-width">
+
+      <div class="article">
+
+          <div class="article-content">
+              {{ article.content }}
+          </div>
+          
+      </div>
+
+  </div>
+
+</div>
+
+
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": [
+  ],
+  "enabled_on" : {
+    "templates": ["article"]
+  },
+  "presets": [
+    {
+      "name": "Article"
+    }
+  ]
+}
+{% endschema %}

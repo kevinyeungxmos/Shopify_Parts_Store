@@ -1,0 +1,37 @@
+.anchor-links-container {
+    //display: flex;
+    flex-direction: row;
+    //justify-content: center;
+    gap: 20px;
+    width: 100%;
+    padding: 30px 0;
+    position: relative;
+    overflow-x: auto;
+    white-space: nowrap;
+
+    &.gray {
+        background-color: var(--accent-1-color);
+    }
+    .skip {
+        align-self: center;
+        font-size: 20px;
+        line-height: 24px;
+    }
+    .anchor-link {
+        display: inline-block;
+        margin: 0 5px;
+    }
+    .anchor-link__text {
+        white-space: nowrap;
+    }
+
+    // @include to-sm() {
+    //     overflow: auto;
+    //     justify-content: unset;
+    //     gap: 10px;
+    //     .anchor-link {
+    //         padding: 10px 20px;
+    //         //width: 109px;
+    //     }
+    // }
+}

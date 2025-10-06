@@ -1,0 +1,175 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "gt-main-article",
+      "settings": {}
+    },
+    "9e943f21-28f9-41ce-81c8-d5306a48f036": {
+      "type": "gt-featured-products",
+      "disabled": true,
+      "settings": {
+        "collection": "24v",
+        "product_list": [
+          "24v-brad-nailer-tool-only"
+        ],
+        "btn_text": "View Collection"
+      }
+    },
+    "gt_text_image_slider_xUJ8ag": {
+      "type": "gt-text-image-slider",
+      "blocks": {
+        "image_picker_HprmCn": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/The_Human_component_1.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_HprmCn"
+      ],
+      "settings": {
+        "title": "GREENWORKS ANNOUNCES FEATURE IN BBC “THE HUMAN COMPONENT” SERIES",
+        "title_type": false,
+        "body": "<p>Mooresville, TN – The Greenworks®Group, a trailblazer in battery-powered tools and lawn equipment, is thrilled to announce its spotlight in the groundbreaking BBC online series, “The Human Component.” This compelling series explores the transformative power of technology in tackling some of the most pressing global challenges, from climate change to healthcare disparities. “The Human Component” is a testament to global collaboration, showcasing how innovations, such as those pioneered by Greenworks, are making a significant impact worldwide and touching lives at many levels. “We are excited to be part of the BBC’s ‘The Human Component’ series, which highlights how our innovative battery-powered tools make a real difference in people’s lives,” says Klaus Hahn, President of Greenworks®North America and Europe. “This partnership reinforces Greenworks’ commitment to using battery technology for the greater good, helping people to breathe clean air and use sustainable power in their daily activities.”One of the standout stories in the Greenworks segment features recent retiree Bob Bishop, who has transformed his 30-acre hobby farm overlooking the picturesque Mississippi River in Albany, IL, using Greenworks tools. Bishop, a former electrical lineman dedicated to restoring power for others, now enjoys the seamless power and versatility of his Greenworks riding mower, chainsaw, power tools and more to maintain his beautiful farm. He appreciates that Greenworks products are lightweight and easy to use, a significant improvement over gas-powered alternatives. </p>",
+        "colour": "#26292b",
+        "background": "#fcfcfc",
+        "banner_height": true,
+        "collection": "",
+        "product": "",
+        "btn_text": "View Collection",
+        "anchor_text": ""
+      }
+    },
+    "gt_text_JxnHg4": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "“Being a good steward of the land and the air we breathe is a good motivating reason to use battery-powered outdoor equipment,” says Bishop. “Having a well-maintained piece of property, that’s where I get my sense of pride. We look after the environment the best we can.”",
+        "heading_style": false,
+        "text": "",
+        "text_alignment": "center",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": true,
+        "background": "",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_image_slider_RzF9Rm": {
+      "type": "gt-text-image-slider",
+      "blocks": {
+        "image_picker_HHVtyQ": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/The_Human_component_image_2.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_HHVtyQ"
+      ],
+      "settings": {
+        "title": "Two additional “The Human Component” episodes",
+        "title_type": false,
+        "body": "<p>Two additional brands within the Greenworks® Group, <a href=\"https://cramertools.com/global/en\">Cramer </a>and Greenworks Commercial, will be featured in two additional “The Human Component” episodes. The <a href=\"https://www.bbc.com/storyworks/the-human-component/greenworks-tools-3\">Cramer episode</a>showcases how battery-powered landscaping tools are revolutionary in maintaining the historical Castle Bromwich Hall Hotel in the United Kingdom, while the upcoming Greenworks Commercial episode highlights a hot topic in California: new state regulations banning gas-powered outdoor power equipment. “<em>Greenworks Commercial is excited to showcase our highly innovative Optimus EnergyCube™ mobile charging solutions, which allow landscapers to never run out of power on the jobsite,”</em> says Klaus Hahn. “Our new lineup of Optimus handheld tools, ride-on and walk-behind equipment as well as batteries will be viewed through the eyes of a California-based landscaper adjusting to the new state regulations limiting the use of gas-powered equipment.” </p>",
+        "colour": "#000000",
+        "background": "#fcfcfc",
+        "banner_height": false,
+        "collection": "",
+        "product": "",
+        "btn_text": "View Collection",
+        "anchor_text": ""
+      }
+    },
+    "gt_text_image_slider_b6z9Eg": {
+      "type": "gt-text-image-slider",
+      "blocks": {
+        "video_picker_Lr3gWH": {
+          "type": "video_picker",
+          "disabled": true,
+          "settings": {
+            "video": "shopify://files/videos/GW MASTER_1x1_60s.mov"
+          }
+        },
+        "image_picker_aFaNcm": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/GREENWORKS_FACTORY-7-1200x800-5b2df79.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "video_picker_Lr3gWH",
+        "image_picker_aFaNcm"
+      ],
+      "settings": {
+        "title": "<strong>About Greenworks® Group   </strong>",
+        "title_type": false,
+        "body": "<p>An innovative leader in battery technology for over 20 years, Greenworks® Group is committed to building a more powerful future for everyone with clean energy. The company designs, manufactures and sells a wide range of affordable, high-quality battery-powered products created for today's consumers at home, at work and on the go. </p><p>Greenworks® Group offers five different battery platforms — each compatible with a wide array of power tools, outdoor products and lifestyle products — to meet the needs of every consumer: 24-volt, 40-volt, 60-volt, 80-volt and 82-volt. Greenworks Group — which includes the brands Greenworks, Greenworks Commercial and Cramer— proudly operates in the Americas, Europe, United Kingdom, South Africa, Australia and Asia, in various retailers and dealerships around the globe.</p>",
+        "colour": "#ffffff",
+        "background": "#505254",
+        "banner_height": true,
+        "collection": "",
+        "product": "",
+        "btn_text": "View Collection",
+        "anchor_text": ""
+      }
+    },
+    "gt_cta_banner_z6XRkV": {
+      "type": "gt-cta-banner",
+      "settings": {
+        "title": "To learn more about the Greenworks® Group, collaboration with the BBC and to watch “The Human Component,” visit BBC’s \"A Resilient Planet\"",
+        "body": "",
+        "url_one_text": "BBC A Resilient Planet",
+        "url": "https://www.bbc.com/storyworks/specials/the-human-component/a-resilient-planet/",
+        "url_two_text": "",
+        "url_two": "",
+        "title_type": false,
+        "colour": "#FFFFFF",
+        "button_one_style": "button-1",
+        "button_two_style": "button-1",
+        "background": "",
+        "overlay_opacity": 50
+      }
+    },
+    "2b366ae7-b513-4cb3-b499-1380cac28094": {
+      "type": "gt-article-slider",
+      "disabled": true,
+      "settings": {
+        "dark": false,
+        "heading": "Related Articles",
+        "text": "<p>Also browse through our different gardening- and DYI-Blog articles. Discover general tipps that improve your gardening skills and learn helpful things about our tools and how to use them the most efficient way!</p>",
+        "blog": "",
+        "articles_to_show": 10,
+        "anchor_text": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "9e943f21-28f9-41ce-81c8-d5306a48f036",
+    "gt_text_image_slider_xUJ8ag",
+    "gt_text_JxnHg4",
+    "gt_text_image_slider_RzF9Rm",
+    "gt_text_image_slider_b6z9Eg",
+    "gt_cta_banner_z6XRkV",
+    "2b366ae7-b513-4cb3-b499-1380cac28094"
+  ]
+}

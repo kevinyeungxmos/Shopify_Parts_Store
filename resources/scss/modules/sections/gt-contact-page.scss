@@ -1,0 +1,89 @@
+@import '../../../scss/breakpoints.scss';
+
+.contact-form {
+    .contact-form-wrapper {
+        display: flex;
+        justify-content: space-between;
+        @include to-sm() {
+            flex-direction: column;
+        }
+        >div {
+            box-sizing: border-box;
+            padding: 50px 0 50px 50px;
+            width: 50%;
+            @include to-sm() {
+                width: 100%;
+                padding: 50px 0px;
+            }
+        }
+        .contact-details {
+            padding: 22px 0 150px;
+            position: relative;
+            @include from-sm() {
+                padding-right: 75px;
+            }
+            @include from-md() {
+                padding-right: 100px;
+            }
+            @include from-lg() {
+                padding-right: 140px;
+            }
+            .contact-block {
+                margin-bottom: 20px;
+                h1 {
+                    margin-bottom: 10px;
+                    font-size: 40px;
+                }
+                // div {
+                //     line-height: 1.4;
+                // }
+                &.details {
+                    ul {
+                        margin: 0;
+                        padding: 0;
+                        list-style: none;
+                        li {
+                            margin-bottom: 10px;
+                            display: flex;
+                            align-items: center;
+                            &:last-of-type {
+                                margin-bottom: 0;
+                            }
+                            svg {
+                                width: 20px;
+                                margin-right: 15px;
+                                fill: var(--primary-color);
+                            }
+                        }
+                    }
+                }
+            }
+            .contact-banner-image {
+                position: absolute;
+                bottom: 0;
+                width: 110%;
+                left: -5%;
+                pointer-events: none;
+
+                @include from-sm() {
+                    bottom: 50px;
+                }
+
+                img {
+                    width: fit-content;
+                    height: auto;
+                    max-height: 222px;
+
+                    @include from-sm() {
+                        width: 100%;
+                        max-height: none;
+                    }
+                }
+            }
+            .contact-block-wrapper {
+                display: flex;
+                gap: 30px;
+            }
+        }
+    }
+}

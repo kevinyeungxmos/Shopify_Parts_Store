@@ -1,0 +1,52 @@
+{
+  "sections": {
+    "475246d7-ad0e-43a9-9a20-d2471985e283": {
+      "type": "gt-page-header",
+      "settings": {
+        "heading_style": false,
+        "heading": "Collections",
+        "text": "Here you can find all collections at a glance!",
+        "background_color": "linear-gradient(180deg, rgba(238, 238, 238, 1), rgba(238, 238, 238, 1) 100%)",
+        "text_color": "#ffffff",
+        "image": "shopify:\/\/shop_images\/24V_a3ce3da1-03d4-484c-9795-5d65e3f35d17.jpg",
+        "overlay": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "overlay_opacity": 40,
+        "anchor_links_snippet": false
+      }
+    },
+    "main": {
+      "type": "gt-grouped-collection-grid",
+      "settings": {
+      }
+    },
+    "gt_grouped_collection_grid_selector_zJFgex": {
+      "type": "gt-grouped-collection-grid-selector",
+      "blocks": {
+        "block_ERHcXc": {
+          "type": "block",
+          "settings": {
+            "selected_collection": "24v"
+          }
+        },
+        "block_L4MtRc": {
+          "type": "block",
+          "settings": {
+            "selected_collection": "40v"
+          }
+        }
+      },
+      "block_order": [
+        "block_ERHcXc",
+        "block_L4MtRc"
+      ],
+      "disabled": true,
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "475246d7-ad0e-43a9-9a20-d2471985e283",
+    "main",
+    "gt_grouped_collection_grid_selector_zJFgex"
+  ]
+}

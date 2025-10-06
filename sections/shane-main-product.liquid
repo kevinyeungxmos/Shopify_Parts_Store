@@ -1,0 +1,1088 @@
+{%- liquid
+    # Locales
+    assign add_to_cart_t = 'products.product.add_to_cart' | t
+    assign in_stock_t = 'products.product.in_stock' | t
+    assign sold_out_t = 'products.product.sold_out' | t
+    assign availability_t = 'products.product.availability' | t
+    assign klarna_message_t = 'products.product.klarna_message' | t
+    assign usp_free_shipping_t = 'products.product.usps.free_shipping' | t
+    assign usp_pay_with_klarna_t = 'products.product.usps.pay_with_klarna' | t
+    assign usp_delivery_t = 'products.product.usps.delivery' | t
+  
+    assign product_unavailable_t = 'products.product.out_of_stock.product_unavailable' | t
+    assign view_full_details_t = 'products.product.out_of_stock.view_full_details' | t
+    assign coming_back_soon_t = 'products.product.out_of_stock.coming_back_soon' | t
+    assign notify_me_t = 'products.product.out_of_stock.form.notify_me' | t
+    assign sending_t = 'products.product.out_of_stock.form.sending' | t
+    assign input_placeholder_t = 'products.product.out_of_stock.form.input_placeholder' | t
+    assign success_message_t = 'products.product.out_of_stock.form.success_message' | t
+    assign error_message_t = 'products.product.out_of_stock.form.error_message' | t
+    assign full_product_details_t = 'products.product.full_product_details' | t
+  
+    # Metafields
+    assign model_number = product.metafields.custom.product_model_
+  
+    assign variants_size = product.variants | size
+  
+    assign market_specific_variant_products = product.metafields.market_specific.product_group
+  
+    # Load stylesheet
+    echo 'section-gt-main-product.min.css' | asset_url | stylesheet_tag
+  -%}
+  <style>
+    .margin-bottom-l, .margin-l{
+      margin:0;      
+    }
+    .shane-main-product-container{
+       background-image: url(https://cdn.shopify.com/s/files/1/0767/7070/5736/files/pro_bg.jpg?v=1732685972);
+       background-attachment: fixed;
+       background-position: center;
+       background-size: 100% 100vh;
+       background-repeat: no-repeat;
+      padding-bottom: 60px;
+    }
+    #main-product-container #main-product{
+      grid-template-columns: 50% 50%;
+    }
+    #main-product-container.shane-main-product-container #main-product .gallery .gallery-wrapper .thumb-gallery,
+    #main-product-container.shane-main-product-container #main-product .gallery .gallery-wrapper .gallery-container .swiper-button-prev,
+    #main-product-container.shane-main-product-container #main-product .gallery .gallery-wrapper .gallery-container .swiper-button-next
+    {
+      display:none;
+    }
+    nav.breadcrumbs ul{
+      padding: 10px 0;
+      margin: 0;
+      color: #fff;
+    }
+    .shane-main-product-container .variant-wrapper,
+    .shane-main-product-container .quantity-select,
+    #main-product-container #main-product .product-information .product-details .pdp-section .usp-wrapper .usp .icon{
+      color:#26292b;
+    }
+    nav.breadcrumbs ul li a,
+    .shane-main-product-container #main-product,
+    .shane-main-product-container h1,
+    #main-product-container #main-product .product-information .product-details .pdp-section .usp-wrapper .usp a{
+      color: #fff;
+    }    
+   </style> 
+  {% if request.host == 'greenworkstools.fr' %}
+    {% if template == 'product.no-show-france' %}
+      {% assign product_tags = product.tags %}
+  
+      <div id="ProductSection">
+        {% if product_tags contains 'no-show-france' %}
+          <style>
+            .product-submit-wrapper, .quantity-wrapper {
+              display: none !important;
+            }
+          </style>
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endif %}
+  
+  <section
+    id="main-product-container" class="shane-main-product-container"
+    {% if product.metafields.product_data.restricted_delivery %}
+      restricted-shipping-product
+    {% endif %}
+  >
+    <div class="breadcrumbs page-width">
+      {% render 'v2-breadcrumbs' %}
+    </div>
+  
+    {%- unless product.available -%}
+      <section class="oos-product-container page-width margin-bottom-l">
+        <div class="main-product-oos">
+          <div class="oos-product">
+            <div class="oos-product-image">
+              {%- if product.images[0] != blank -%}
+                {{ product.images[0] | image_url: width: 300 | image_tag: fetchpriority: 'high', loading: 'eager' }}
+              {%- else -%}
+                {{
+                  settings.product_fallback
+                  | image_url: width: 300
+                  | image_tag: fetchpriority: 'high', loading: 'eager'
+                }}
+              {%- endif -%}
+            </div>
+  
+            <div class="oos-product-content">
+              <h2 class="body-font">{{ product.title }}</h2>
+              <div class="oos-title">{{ product_unavailable_t }}</div>
+              <a href="#main-product">{{ view_full_details_t }}</a>
+            </div>
+          </div>
+  
+          <div class="oos-form">
+            <p>{{ coming_back_soon_t }}</p>
+  
+            <form class="notify-form account-form" id="NotifyForm__{{ product.id }}">
+              <div class="form-row">
+                <div class="form-field">
+                  <input
+                    type="email"
+                    name="Klaviyo back in stock"
+                    value="{{ customer.email }}"
+                    placeholder="{{ input_placeholder_t }}"
+                    aria-required="true"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    autocomplete="email"
+                    required
+                  >
+                </div>
+                <button type="submit" class="button-1" aria-label="Notify me" value="Submit">{{ notify_me_t }}</button>
+              </div>
+              <div id="bis-message-container"></div>
+            </form>
+  
+            <script>
+              document.addEventListener('DOMContentLoaded', () => {
+                  const bis_form = document.querySelector('form.notify-form');
+                  const messageContainer = document.getElementById('bis-message-container');
+  
+                  if (bis_form) {
+                    console.log('form exists')
+                      bis_form.addEventListener('submit', (e) => {
+                        console.log('submitting form')
+                          e.preventDefault();
+  
+                          const emailInput = bis_form.querySelector('input[type="email"]');
+                          const notifyButton = bis_form.querySelector('button');
+  
+                          notifyButton.textContent = "{{ sending_t }}...";
+                          notifyButton.disabled = true;
+  
+                          var myHeaders = new Headers();
+                          myHeaders.append("Content-Type", "application/x-www-form-urlencoded");
+                          const email = bis_form.querySelector('input[type="email"]').value;
+  
+                          function xvalidateEmail(emailField){
+                            var reg = /^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,4})$/;
+  
+                            if (reg.test(emailField.value) == false)
+                            {
+                                return false;
+                            }
+  
+                            return true;
+  
+                          }
+                        function validateEmail(email) {
+                          return email.match(/^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/);
+                        }
+  
+                          if (validateEmail(email) === null) {
+                            notifyButton.textContent = "Invalid";
+                            notifyButton.disabled = false;
+                            console.log('invalid email')
+                          } else {
+                            console.log('valid email')
+                            var urlencoded = new URLSearchParams();
+                            urlencoded.append("a", "{{ settings.klaviyo_key }}");
+                            urlencoded.append("variant", "{{- product.selected_or_first_available_variant.id -}}");
+                            urlencoded.append("platform", "shopify");
+                            urlencoded.append("email", email);
+  
+                            var requestOptions = {
+                              method: 'POST',
+                              headers: myHeaders,
+                              body: urlencoded,
+                              redirect: 'follow'
+                            };
+  
+                            fetch("https://a.klaviyo.com/onsite/components/back-in-stock/subscribe", requestOptions)
+                            .then(response => response.text())
+                            .then(result => console.log(result))
+                            .catch(error => console.log('error', error));
+  
+                            fetch("https://a.klaviyo.com/onsite/components/back-in-stock/subscribe", requestOptions)
+                              .then(response => response.json())
+                              .then(data => {
+                                  if (data.success) {
+                                      // Display success message
+                                      messageContainer.textContent = "{{ success_message_t }}";
+                                      emailInput.value = "";
+                                      notifyButton.textContent = "{{ notify_me_t }}";
+                                      notifyButton.disabled = false;
+                                  } else {
+                                      // Display error message
+                                      messageContainer.textContent = "Error: " + data.error_message;
+                                  }
+                              })
+                              .catch(error => {
+                                  // Display error message if the API request fails
+                                  messageContainer.textContent = "{{ error_message_t }}";
+                              });
+                          }
+  
+  
+                      });
+                  }
+              });
+            </script>
+          </div>
+        </div>
+        {% comment %} {% assign alternate_heading = 'products.product.out_of_stock.alternative_products_heading' | t %} {% endcomment %}
+        <div class="vertical-margin">
+          <div class="recommended-heading">
+            <h2 class="heading-md body-font">
+              {{ 'products.product.out_of_stock.alternative_products_heading' | t }}
+            </h2>
+          </div>
+  
+          {% render 'gt-product-recommended-products' %}
+        </div>
+      </section>
+    {%- endunless -%}
+  
+    <div id="main-product" class="page-width">
+      {% comment %}
+        =============================================================
+                                  GALLERY
+        =============================================================
+      {% endcomment %}
+      
+  
+      <div class="product-information">
+        <div class="product-details">
+          {% comment %}
+            =============================================================
+                                  PRODUCT DETAILS
+            =============================================================
+          {% endcomment %}
+          <div class="pdp-section">
+            <div class="product-title-wrapper">
+              <div class="model-serial-wishlist-wrapper">
+                <div class="model-serial-container">
+                  {{ model_number }} | <span variant-sku>{{ product.selected_or_first_available_variant.sku }}</span>
+                </div>
+                <div class="wishlist-container">
+                  {%- render 'gt-button-wishlist', product: product -%}
+                </div>
+              </div>
+              <div class="product-title">
+                <h1 class="body-font">{{ product.title }}</h1>
+              </div>
+              <div class="product-reviews">
+                {% comment %} Paste review snippet here {% endcomment %}
+                {% render 'bv-summary' %}
+                {%- if product.metafields.reviews.rating.value != blank -%}
+                  {% liquid
+                    assign rating_decimal = 0
+                    assign decimal = product.metafields.reviews.rating.value.rating | modulo: 1
+                    if decimal >= 0.3 and decimal <= 0.7
+                      assign rating_decimal = 0.5
+                    elsif decimal > 0.7
+                      assign rating_decimal = 1
+                    endif
+                  %}
+                  <div
+                    class="rating"
+                    role="img"
+                    aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: product.metafields.reviews.rating.value, rating_max: product.metafields.reviews.rating.value.scale_max }}"
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="rating-star color-icon-{{ settings.accent_icons }}"
+                      style="--rating: {{ product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"
+                    ></span>
+                  </div>
+                  <p class="rating-text caption">
+                    <span aria-hidden="true">
+                      {{- product.metafields.reviews.rating.value }} /
+                      {{ product.metafields.reviews.rating.value.scale_max -}}
+                    </span>
+                  </p>
+                  <p class="rating-count caption">
+                    <span aria-hidden="true">({{ product.metafields.reviews.rating_count }})</span>
+                    <span class="visually-hidden">
+                      {{- product.metafields.reviews.rating_count }}
+                      {{ 'accessibility.total_reviews' | t -}}
+                    </span>
+                  </p>
+                {%- endif -%}
+              </div>
+            </div>
+  
+            <div class="price">
+              {% render 'v2-product-variant-prices', product: product %}
+            </div>
+  
+            <div class="description">
+              {{ product.description }}
+            </div>
+          </div>
+  
+          {% comment %}
+            =============================================================
+                                  PRODUCT FORM
+            =============================================================
+          {% endcomment %}
+  
+          {%- if localization.market.handle == 'se' or localization.market.handle == 'germany' or localization.market.handle == 'italy' or localization.market.handle == 'france' -%}
+            <style>
+             div#no-show-france .availability-quantity-wrapper,
+             div#no-show-france .product-submit-wrapper,
+             div#no-show-france .variant-selector-wrapper{
+               display: none !important;
+             }
+            </style>
+            <div class="pdp-section form">
+              {% if product.template_suffix == 'no-show-france' and product.tags contains 'no-show-france' %}
+                <div class="store--locator_info">
+                  <p style="font-weight: 700; margin-top: 0px;">Il s'agit d'un produit exclusif au détail, trouvez un magasin ici</p>
+                  <a class="button-1" href="https://greenworkstools.fr/pages/localisateur-de-magasin" style="margin-bottom: 10px;">Localisateur de magasin</a>
+                </div>
+              {% endif %}
+              <div class="product-form" id="{% if product.template_suffix == 'no-show-france' and product.tags contains 'no-show-france' %}no-show-france{% endif %}">
+                {% form 'product', product %}
+                  {%- assign bundle_prod = product.metafields.product_data.virtual_bundle_product.value -%}
+                  {%- assign bundle_prod_true = product.metafields.product_data.virtual_product_bundle.value -%}
+                  {% unless product.has_only_default_variant or variants_size < 2 or market_specific_variant_products != blank %}
+                    <div class="variant-selector-wrapper">
+  
+                      {% comment %} Master Variant selector {% endcomment %}
+                      {% if product.available %}
+                        <select name="id" id="product-id">
+                          {% for variant in product.variants %}
+                            {% if variant.metafields.variant_data.restricted_shipping %}
+                              <option data-sku="{{ variant.sku }}" data-price="{{ variant.price | money }}" data-compare-price="{{ variant.compare_at_price | money }}" data-availability="{{ variant.available }}" data-restricted-variant="true" value="{{ variant.id }}" {% if variant == current_variant %}selected="selected"{% endif %}>
+                                {{ variant.title }} - {{ variant.price | money }}
+                              </option>
+                            {% else %}
+                              <option data-sku="{{ variant.sku }}" data-price="{{ variant.price | money }}" data-compare-price="{{ variant.compare_at_price | money }}" data-availability="{{ variant.available }}" value="{{ variant.id }}" {% if variant == current_variant %}selected="selected"{% endif %}>
+                                {{ variant.title }} - {{ variant.price | money }}
+                              </option>
+                            {% endif %}
+                          {% endfor %}
+                        </select>
+                      {% endif %}
+  
+                      {% comment %} Option radio buttons {% endcomment %}
+                     <div class="option-radios-wrapper">
+                        {% for option in product.options_with_values %}
+                          <div class="radio-option" data-option="product-id-option-{{ forloop.index0 }}">
+                            <div class="option-name">
+                              {{ option.name }}:
+                            </div>
+                            <div class="variant-radios">
+                              {% for value in option.values %}
+                                {% assign variant = product.variants | where: 'option1', value | first %}
+  
+                                <div class="variant-wrapper">
+                                  <input {% unless product.available %}disabled{% endunless %} type="radio" data-id="{{ variant.id }}" name="{{ option.name }}" value="{{ value }}" id="{{ value }}">
+                                  <label data-option-name="{{ value }}" for="{{ value }}">
+                                    {{ value }}
+                                    <div class="restricted-variant-icon" data-tooltip="{{ "restricted_shipping.icon_tooltip_label" | t }}" restricted-variant-warning>
+                                      <img src="{{ 'package-x.svg' | asset_url }}" width="24px" height="24px" alt="Restricted delivery icon" loading="lazy" decoding="async">
+                                    </div>
+                                    <span class="variant-price"></span>
+                                    <div class="check">
+                                      {% render 'gt-icons', icon: 'tick' %}
+                                    </div>
+                                  </label>
+                                </div>
+                              {% endfor %}
+                              {% comment %} Variant Bundle Product {% endcomment %}
+  
+                              {%- if bundle_prod != blank -%}
+  
+                                <a href="{{ bundle_prod.url }}" class="variant-wrapper bundle-product">
+                                  <label>
+                                    {%- if product.metafields.product_data.virtual_bundle_name.value != blank -%}
+                                      {{ product.metafields.product_data.virtual_bundle_name.value }}
+                                    {%- else -%}
+                                      {{ bundle_prod.handle }}
+                                    {%- endif -%}
+                                    <div class="restricted-variant-icon" data-tooltip="{{ "restricted_shipping.icon_tooltip_label" | t }}" restricted-variant-warning>
+                                      <img src="{{ 'package-x.svg' | asset_url }}" width="24px" height="24px" alt="Restricted delivery icon" loading="lazy" decoding="async">
+                                    </div>
+                                    <span class="variant-price">{{ bundle_prod.price | money }}</span>
+                                    <div class="check">
+                                      {%- render 'gt-icons', icon: 'tick' -%}
+                                    </div>
+                                  </label>
+                                </a>
+                              {%- endif -%}
+                            </div>
+                          </div>
+                        {% endfor %}
+  
+                      </div>
+  
+                    </div>
+                    {% render 'gt-restricted-shipping-label', type: 'variant' %}
+                  {% else %}
+                    <input type="hidden" id="product-id" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                    {%- unless bundle_prod_true == true -%}
+                    {% assign variant_count = product.variants.size %}
+                    {% if variant_count > 1 %}
+                      <div class="variant-selector-wrapper">
+                        <div class="option-radios-wrapper">
+                          <div class="radio-option">
+                            <div class="option-name">
+                              {{ product.handle | replace: '-', ' '}}:
+                            </div>
+                            <div class="variant-radios">
+                              <div class="variant-wrapper active-product">
+                                <label>
+                                  {{ product.handle | replace: '-', ' ' }}
+                                  <span class="variant-price">{{ product.price | money }}</span>
+                                  <div class="check">
+                                    {%- render 'gt-icons', icon: 'tick' -%}
+                                  </div>
+                                </label>
+                              </div>
+  
+                              {% comment %} Variant Bundle Product {% endcomment %}
+                              {%- if bundle_prod != blank -%}
+                              <a href="{{ bundle_prod.url }}" class="variant-wrapper bundle-product">
+                                <label>
+                                  {%- if bundle_prod.metafields.product_data.virtual_bundle_name.value != blank -%}
+                                    {{ bundle_prod.metafields.product_data.virtual_bundle_name.value }}
+                                  {%- else -%}
+                                    {{ bundle_prod.handle | replace: '-', ' ' }}
+                                  {%- endif -%}
+                                  <div class="restricted-variant-icon" data-tooltip="{{ "restricted_shipping.icon_tooltip_label" | t }}" restricted-variant-warning>
+                                    <img src="{{ 'package-x.svg' | asset_url }}" width="24px" height="24px" alt="Restricted delivery icon" loading="lazy" decoding="async">
+                                  </div>
+                                  <span class="variant-price">{{ bundle_prod.price | money }}</span>
+                                  <div class="check">
+                                    {%- render 'gt-icons', icon: 'tick' -%}
+                                  </div>
+                                </label>
+                              </a>
+                              {%- endif -%}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    {% endif %}
+                    {%- endunless -%}
+                    {%- if market_specific_variant_products != blank -%}
+                      <div class="variant-selector-wrapper">
+                        <div class="option-radios-wrapper">
+                          <div class="radio-option">
+                            {%- if market_specific_variant_products.value.option_name.value != blank -%}
+                              <div class="option-name">
+                                {{ market_specific_variant_products.value.option_name.value }}:
+                              </div>
+                            {%- endif -%}
+                            <div class="variant-radios">
+                              {% comment %} Variant Bundle Products {% endcomment %}
+                              {%- for prod in market_specific_variant_products.value.products.value -%}
+                                {%- unless prod.metafields.market_specific.hide_on_sweden == true and localization.market.handle == 'se' -%}
+                                  <a href="{{ prod.url }}" class="variant-wrapper bundle-product">
+                                    <label>
+                                      {{ prod.title }}
+                                      <div class="restricted-variant-icon" data-tooltip="{{ "restricted_shipping.icon_tooltip_label" | t }}" restricted-variant-warning>
+                                        <img src="{{ 'package-x.svg' | asset_url }}" width="24px" height="24px" alt="Restricted delivery icon" loading="lazy" decoding="async">
+                                      </div>
+                                      <span class="variant-price">{{ prod.price | money }}</span>
+                                      <div class="check" {% if prod.id == product.id %}style="display:flex"{% endif %}>
+                                        {%- render 'gt-icons', icon: 'tick' -%}
+                                      </div>
+                                    </label>
+                                  </a>
+                                {%- endunless -%}
+                              {%- endfor -%}
+  
+                              {%- if product.metafields.product_data.virtual_bundle_product != blank -%}
+  
+                                <a href="{{ bundle_prod.url }}" class="variant-wrapper bundle-product">
+                                  <label>
+                                    {% if product.metafields.product_data.virtual_bundle_name.value != blank %}
+                                      {{ product.metafields.product_data.virtual_bundle_name.value }}
+                                    {% else %}
+                                      {{ bundle_prod.handle }}
+                                    {% endif %}
+                                    <div class="restricted-variant-icon" data-tooltip="{{ "restricted_shipping.icon_tooltip_label" | t }}" restricted-variant-warning>
+                                      <img src="{{ 'package-x.svg' | asset_url }}" width="24px" height="24px" alt="Restricted delivery icon" loading="lazy" decoding="async">
+                                    </div>
+                                    <span class="variant-price">{{ bundle_prod.price | money }}</span>
+                                    <div class="check">
+                                      {% render 'gt-icons', icon: 'tick' %}
+                                    </div>
+                                  </label>
+                                </a>
+                              {%- endif -%}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    {%- endif -%}
+                    {%- if bundle_prod_true == true -%}
+                      <div class="variant-selector-wrapper">
+                        <div class="option-radios-wrapper">
+                          <div class="radio-option">
+                            <div class="option-name">
+                              {%- if product.metafields.product_data.virtual_bundle_name.value != blank -%}
+                                {{ product.metafields.product_data.virtual_bundle_name.value }}:
+                              {%- else -%}
+                                {{ product.handle | replace: '-', ' ' }}:
+                              {%- endif -%}
+                            </div>
+                            <div class="variant-radios">
+  
+                              {% comment %} Variant Bundle Products {% endcomment %}
+                              {%- assign products = product.metafields.product_data.product_bundle.value.bundle_contains.value -%}
+                              {%- for prod in products -%}
+                                <a href="{{ prod.url }}" class="variant-wrapper bundle-product">
+                                  <label>
+                                    {{ prod.handle | replace: '-', ' ' }}
+                                    <div class="restricted-variant-icon" data-tooltip="{{ "restricted_shipping.icon_tooltip_label" | t }}" restricted-variant-warning>
+                                      <img src="{{ 'package-x.svg' | asset_url }}" width="24px" height="24px" alt="Restricted delivery icon" loading="lazy" decoding="async">
+                                    </div>
+                                    <span class="variant-price">{{ prod.price | money }}</span>
+                                    <div class="check">
+                                      {%- render 'gt-icons', icon: 'tick' -%}
+                                    </div>
+                                  </label>
+                                </a>
+                              {%- endfor -%}
+                              {%- if product.metafields.product_data.virtual_bundle_product != blank -%}
+  
+                                <a href="{{ bundle_prod.url }}" class="variant-wrapper bundle-product">
+                                  <label>
+                                    {% if product.metafields.product_data.virtual_bundle_name.value != blank %}
+                                      {{ product.metafields.product_data.virtual_bundle_name.value }}
+                                    {% else %}
+                                      {{ bundle_prod.handle }}
+                                    {% endif %}
+                                    <div class="restricted-variant-icon" data-tooltip="{{ "restricted_shipping.icon_tooltip_label" | t }}" restricted-variant-warning>
+                                      <img src="{{ 'package-x.svg' | asset_url }}" width="24px" height="24px" alt="Restricted delivery icon" loading="lazy" decoding="async">
+                                    </div>
+                                    <span class="variant-price">{{ bundle_prod.price | money }}</span>
+                                    <div class="check">
+                                      {% render 'gt-icons', icon: 'tick' %}
+                                    </div>
+                                  </label>
+                                </a>
+                              {%- endif -%}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    {%- endif -%}
+                  {% endunless %}
+  
+                  {% if product.available %}
+                    <div class="quantity-total-wrapper">
+                      <div class="view-main-product">
+                        <a href="{{ product.url }}">{{ full_product_details_t }}</a>
+                      </div>
+                      <div class="availability-quantity-wrapper">
+                        <div class="availability">
+                          {% if product.available %}
+                          {{ availability_t }}:<span availability> {{ in_stock_t }}</span>
+                          {% else %}
+                          {{ availability_t }}:<span availability> {{ sold_out_t }}</span>
+                          {% endif %}
+                        </div>
+  
+                        <div class="quantity-wrapper">
+                          <div class="quantity-select">
+                            <div class="minus">{% render 'gt-icons', icon: 'minus' %}</div>
+                            <div class="quantity"> 1 </div>
+                            <div class="plus">{% render 'gt-icons', icon: 'plus' %}</div>
+                            <input style="display: none!important" type="number" id="quantity" name="quantity" value="1" min="1"  max="{% if product.selected_or_first_available_variant.inventory_management == "shopify"  and product.selected_or_first_available_variant.inventory_policy != "continue" %}{{ product.selected_or_first_available_variant.inventory_quantity }}{% else %}10000000{% endif %}" class="quantity-selector quantity-input" >
+                          </div>
+                        </div>
+                      </div>
+  
+                      <div class="product-submit-wrapper">
+                        {% if product.available %}
+                          <button type="submit" class="button-1" value="Add to Basket">{% render 'gt-icons', icon: 'add-to-cart' %} {{ add_to_cart_t }} - <span id="subtotal">{{ product.selected_or_first_available_variant.price | money }}</span></button>
+                        {% endif %}
+  
+                        {% unless product.has_only_default_variant or variants_size < 2 %}
+                          <div class="oos-notification product-unavailable" style="display: none;">
+                            {{ sold_out_t }}
+                          </div>
+                        {% endunless %}
+                      </div>
+  
+  
+                      <div class="klarna-installments">
+                        {% if request.host == 'greenworkstools.de' %}
+                          <div restricted-shipping-open class="restricted-modle" style="cursor: pointer;background-color: var(--secondary-color) !important;color: var(--text-alternate-color);font-weight: 700;border-radius: 5px;display: inline-flex;flex-direction: column;font-stretch: condensed;padding: 10px 30px;position: relative;text-align: center;transition: all .3s;font-family: proxima-nova;font-size: 14px;">
+                             Lieferverfügbarkeit für deine PLZ prüfen
+                          </div>
+                        {% elsif request.host == 'greenworkstools.it' %}
+                          <div restricted-shipping-open class="restricted-modle" style="cursor: pointer;background-color: var(--secondary-color) !important;color: var(--text-alternate-color);font-weight: 700;border-radius: 5px;display: inline-flex;flex-direction: column;font-stretch: condensed;padding: 10px 30px;position: relative;text-align: center;transition: all .3s;font-family: proxima-nova;font-size: 14px;">
+                             Verifica le spedizioni nella tua zona
+                          </div>
+                        {% elsif request.host == 'greenworkstools.fr' %}
+                          <div restricted-shipping-open class="restricted-modle" style="cursor: pointer;background-color: var(--secondary-color) !important;color: var(--text-alternate-color);font-weight: 700;border-radius: 5px;display: inline-flex;flex-direction: column;font-stretch: condensed;padding: 10px 30px;position: relative;text-align: center;transition: all .3s;font-family: proxima-nova;font-size: 14px;">
+                             Vérifier l'expédition dans votre région
+                          </div>
+                        {% elsif request.host == 'greenworkstools.se' %}
+                          <div restricted-shipping-open class="restricted-modle" style="cursor: pointer;background-color: var(--secondary-color) !important;color: var(--text-alternate-color);font-weight: 700;border-radius: 5px;display: inline-flex;flex-direction: column;font-stretch: condensed;padding: 10px 30px;position: relative;text-align: center;transition: all .3s;font-family: proxima-nova;font-size: 14px;">
+                             Kontrollera frakten i ditt område
+                          </div>
+                        {% endif %}
+                        <div>
+                          <div>{{ usp_pay_with_klarna_t }}&nbsp;<span klarna-installment data-price="{{ product.price | divided_by: 3 | ceil }}">{{ product.price | divided_by: 3 | ceil | money }}</span></div>
+                          <img src="{{ 'klarna-pink.svg' | asset_url }}" width="100" height="40.45" fetchpriority="high" loading="eager" alt="Klarna logo">
+                        </div>
+                      </div>
+  
+                    </div>
+                  {% else %}
+                  <div class="oos-notification product-unavailable">
+                    {{ sold_out_t }}
+                  </div>
+                  {% endif %}
+  
+                {% endform %}
+              </div>
+            </div>
+  
+            {%- endif -%}
+  
+          {%- if product.metafields.product_data.restricted_delivery -%}
+            {% render 'gt-restricted-shipping-label', type: 'product' %}
+          {%- endif -%}
+  
+          <div class="pdp-section usp">
+            <div class="usp-wrapper">
+              {%- if section.settings.usp_shipping_url != blank %}
+                <div class="usp">
+                  <div class="icon">
+                    {% render 'gt-icons', icon: 'return' %}
+                  </div>
+                  <div class="heading">
+                    <a href="{{ section.settings.usp_shipping_url }}">{{ usp_free_shipping_t }}</a>
+                  </div>
+                </div>
+              {%- endif -%}
+              {%- if section.settings.usp_klarna_url != blank %}
+                <div class="usp">
+                  <div class="icon">
+                    {% render 'gt-icons', icon: 'klarna' %}
+                  </div>
+                  <div class="heading">
+                    <a href="{{ section.settings.usp_klarna_url }}">{{ usp_pay_with_klarna_t }}</a>
+                  </div>
+                </div>
+              {%- endif -%}
+              {%- if section.settings.usp_delivery_url != blank %}
+                <div class="usp">
+                  <div class="icon">
+                    {% render 'gt-icons', icon: 'shipping' %}
+                  </div>
+                  <div class="heading">
+                    <a href="{{ section.settings.usp_delivery_url }}">{{ usp_delivery_t }}</a>
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        {% render 'gt-product-gallery' %}
+      </div>
+    </div>
+  </section>
+  
+  
+  
+  {% comment %} BUILD PRODUCT SELECTORS {% endcomment %}
+  {% if product.available %}
+    <script
+      qv-run
+    >
+    document.addEventListener("DOMContentLoaded", () => {
+      let first_load = true;
+  
+      // TRACK VARIANT STOCK
+      let variant_stock = {}
+      let variant_images = document.querySelectorAll(`[data-image-variant-id]`)
+      let variant_images_main = document.querySelectorAll(`[data-main-variant-id]`)
+  
+      {% for variant in product.variants %}
+  
+        {% if variant.inventory_management == "shopify" and variant.inventory_policy == "deny" %}
+          variant_stock[{{ variant.id | json }}] = {{ variant.inventory_quantity | json }}
+        {% else %}
+          variant_stock[{{ variant.id | json }}] = Number.MAX_SAFE_INTEGER
+        {% endif %}
+  
+  
+        variant_images.forEach((variant_image) => {
+          {% unless variant.selected %}
+            if(variant_image.getAttribute("data-image-variant-id") == {{ variant.id }}){
+              variant_image.style.display = "none"
+            }
+          {% endunless %}
+        })
+        variant_images_main.forEach((variant_image) => {
+          {% if variant.selected %}
+            let swiper_index = variant_image.getAttribute("data-swiper-slide-index");
+              let swiper = window.mainSwiper;
+              window.mainSwiper.slideTo(swiper_index);
+              console.log(swiper)
+          {% endif %}
+        })
+  
+      {% endfor %}
+  
+      {% unless product.has_only_default_variant or variants_size < 2 %}
+  
+        // VARIANT SELECT CALLBACK
+        var selectCallback = function(variant, selector) {
+          let submit = document.querySelector("#main-product button[type=submit]");
+  
+          // if variant doesnt exist
+          if(!variant) {
+              submit.classList.add('unavailable');
+              submit.setAttribute('disabled', "")
+              submit.value = "{{ section.settings.unavailable_txt }}"
+              return;
+          }
+  
+          submit.classList.remove('unavailable');
+          submit.removeAttribute('disabled', "")
+          submit.value = "{{ section.settings.add_to_basket_txt }}"
+  
+          oos_visibility = variant.available ? 'none' : 'flex';
+          availability = variant.available ? '{{ in_stock_t }}' : '{{ sold_out_t }}';
+          submit_visibility = variant.available ? 'block' : 'none';
+          quantity_visibility = variant.available ? 'flex' : 'none';
+          submit = submit_visibility;
+          new_title = variant.name;
+          document.querySelector(".oos-notification").style.display = oos_visibility
+          document.querySelector(".availability span").innerHTML = availability
+          document.querySelector("#main-product button[type=submit]").style.display = submit_visibility
+          document.querySelector("#main-product .quantity-wrapper").style.display = quantity_visibility
+  
+          const discount_badge = document.querySelector(".main-gallery .discount-percentage-badge");
+          if (discount_badge) {
+            if (variant.compare_at_price == variant.price) {
+              discount_badge.style.display = 'none';
+            } else {
+              if(variant.available) {
+                discount_badge.style.display = 'flex';
+                discount_badge.innerHTML = Math.round((1 - (variant.price / variant.compare_at_price)) * 100) + '%';
+              } else {
+                discount_badge.style.display = 'none';
+              }
+            }
+          }
+  
+          //change title
+          document.querySelector('.product-title h1').innerHTML = new_title;
+  
+          // Reset quantity
+          let quantity_input = document.getElementById("quantity")
+          let quantity = document.querySelector(".quantity-select .quantity")
+  
+          quantity_input.setAttribute("value", 1 );
+          quantity_input.setAttribute("max", variant_stock[variant.id] );
+  
+          quantity.innerHTML = 1
+  
+          // Show correct price for variant
+          let current_price_el = document.querySelector(".variant-price-wrapper:not(.hidden)")
+          let new_price_el = document.querySelector(`.variant-price-wrapper[data-variant-id="${variant.id}"]`)
+  
+          current_price_el.classList.add("hidden")
+          new_price_el.classList.remove("hidden")
+  
+          // Change variant SKU
+          document.querySelector('.model-serial-container [variant-sku]').innerHTML = variant.sku;
+  
+          // Change variant image
+          variant_images.forEach((variant_image) => {
+  
+            if(variant_image.getAttribute("data-image-variant-id") == variant.id){
+              variant_image.style.display = "block"
+            } else {
+              variant_image.style.display = "none"
+            }
+  
+          })
+          variant_images_main.forEach((variant_image) => {
+  
+            if(variant_image.getAttribute("data-main-variant-id") == variant.id){
+  
+              let swiper_index = variant_image.getAttribute("data-swiper-slide-index");
+  
+              window.mainSwiper.slideTo(swiper_index);
+  
+            }
+  
+          })
+  
+          // Reset subtotal
+          let subtotal_el = document.querySelector('#subtotal');
+  
+          let formattedPrice = Shopify.formatMoney(variant.price,'{{ shop.money_format }}');
+          subtotal_el.innerHTML = formattedPrice;
+  
+          let klarna_installment_el = document.querySelector('[klarna-installment]');
+          let klarna_installment_price = Math.ceil(variant.price / 3);
+          klarna_installment_el.innerHTML = Shopify.formatMoney(klarna_installment_price,'{{ shop.money_format }}');
+        }
+  
+      // RADIO BUTTONS TO CONTROL SELECTS GENERATED BY SHOPIFY OPTION SELECTORS
+  
+      let master_selector = document.querySelector('#product-id');
+  
+      let radios = document.querySelectorAll('.option-radios-wrapper input[type=radio]');
+        radios.forEach((radio) => {
+        radio.addEventListener('change', (e) => {
+  
+          let radio_option = radio.closest('.radio-option').dataset.option;
+          radio_option = '#' + radio_option;
+          let radio_value = radio.value;
+  
+          // CHANGE SELECT VALUE
+  
+          let select = document.querySelector(radio_option);
+          select.value = radio_value;
+  
+          select.onchange();
+  
+          window.restrictedShipping.checkRestrictedVariant(master_selector);
+  
+        })
+      })
+  
+  
+        // INIT VARIANT SELECTORS
+        new Shopify.OptionSelectors('product-id', {
+          product: {{ product | json }},
+          onVariantSelected: selectCallback,
+          enableHistoryState: true
+        });
+  
+  
+  
+      // VARIANT URL CHANGE CHECKED RADIO
+  
+      setTimeout(()=>{
+  
+        const master_options = master_selector.querySelectorAll('option');
+        let variant_selects = document.querySelectorAll('.product-form .single-option-selector');
+  
+        if (variant_selects.length == 1) {
+          const radios = document.querySelectorAll('.variant-radios label .variant-price');
+          const sale_badge = document.querySelector('.main-gallery .discount-percentage-badge');
+          for (let i = 0; i < master_options.length; i++) {
+            //radios[i].innerHTML = master_options[i].innerHTML.split(' - ')[1].trim();
+            let price = master_options[i].getAttribute('data-price');
+            let compare_price = master_options[i].getAttribute('data-compare-price');
+            // if (compare_price == price) {
+            //   compare_price = '';
+            //   if (sale_badge) {
+            //     sale_badge.style.display = 'none';
+            //   }
+            // } else {
+            //   if (sale_badge) {
+            //     sale_badge.style.display = 'flex';
+            //   }
+            // }
+            radios[i].innerHTML = `<span class="compare-price">${compare_price}</span> <span class="price">${price}</span>`;
+          }
+        }
+  
+        variant_selects.forEach((variant_select) => {
+          let select_option = variant_select.id;
+          let select_option_value = variant_select.value;
+  
+          let radio_to_check = document.querySelector(`.option-radios-wrapper .radio-option[data-option="${select_option}"] input[value="${select_option_value}"]`);
+  
+          radio_to_check.checked = true;
+          radio_to_check.setAttribute("checked", true)
+  
+          let oos_values = [];
+  
+          console.log(oos_values);
+  
+          master_options.forEach(master_option => {
+            master_availability = master_option.getAttribute('data-availability');
+  
+            console.log(master_option);
+  
+            if (master_availability == "false") {
+              //oos_values.push(master_option.innerHTML.split(' - ')[0].trim())
+              oos_values.push(master_option.value)
+            }
+          })
+  
+          oos_values.forEach(oos_value => {
+            document.querySelector(`.variant-radios input[data-id="${oos_value}"]`).classList.add('oos');
+          })
+  
+          if(first_load && radio_to_check.classList.contains('oos')) {
+            let radio_to_check = document.querySelector(`.option-radios-wrapper .radio-option input:not(.oos):first-of-type`);
+  
+            radio_to_check.checked = true;
+            radio_to_check.setAttribute("checked", true)
+  
+            var event = new Event('change');
+            radio_to_check.dispatchEvent(event);
+  
+            first_load = false;
+          }
+        })
+        window.restrictedShipping.checkRestrictedVariant(master_selector);
+      }, 1)
+  
+      {% endunless %}
+  
+      // QUANTITY LISTENERS
+      let quantity_input = document.getElementById("quantity")
+  
+      let minus = document.querySelector(".quantity-select .minus")
+      let quantity = document.querySelector(".quantity-select .quantity")
+      let plus = document.querySelector(".quantity-select .plus")
+  
+  
+      if(quantity_input){
+        minus.addEventListener("click", () => {
+            let current_value = quantity_input.getAttribute("value")
+            let new_value = parseInt(current_value) - 1;
+  
+            if(new_value > 0){
+  
+              // Set quantity
+              quantity_input.setAttribute("value", new_value)
+              quantity.innerHTML = new_value
+  
+              // Set subtotal
+              let price_el = document.querySelector(".variant-price-wrapper:not(.hidden)")
+              let subtotal_el = document.querySelector('#subtotal')
+  
+              let price_per = price_el.getAttribute("data-price")
+              let subtotal = (parseFloat(price_per) * parseFloat(new_value))
+              let formattedPrice = Shopify.formatMoney(subtotal,'{{ shop.money_format }}');
+              subtotal_el.innerHTML = formattedPrice
+  
+              let klarna_installment_el = document.querySelector('[klarna-installment]');
+              let klarna_installment_price = Math.ceil(subtotal / 3);
+              klarna_installment_el.innerHTML = Shopify.formatMoney(klarna_installment_price,'{{ shop.money_format }}');
+  
+            }
+  
+        })
+  
+        plus.addEventListener("click", () => {
+  
+          let current_value = quantity_input.getAttribute("value")
+          let new_value = parseInt(current_value) + 1;
+          let max = quantity_input.getAttribute("max")
+  
+          if(new_value <= max){
+  
+            // Set quantity
+            quantity_input.setAttribute("value", new_value)
+            quantity.innerHTML = new_value
+  
+            // Set subtotal
+            let price_el = document.querySelector(".variant-price-wrapper:not(.hidden)")
+            let subtotal_el = document.querySelector('#subtotal')
+  
+            let price_per = price_el.getAttribute("data-price")
+            let subtotal = (parseFloat(price_per) * parseFloat(new_value))
+            let formattedPrice = Shopify.formatMoney(subtotal,'{{ shop.money_format }}');
+            subtotal_el.innerHTML = formattedPrice
+  
+            let klarna_installment_el = document.querySelector('[klarna-installment]');
+            let klarna_installment_price = Math.ceil(subtotal / 3);
+            klarna_installment_el.innerHTML = Shopify.formatMoney(klarna_installment_price,'{{ shop.money_format }}');
+          }
+  
+        })
+      }
+  
+      var swiper_alternatives_products = new window.swiper(".alternatives-products-slider", {
+        slidesPerView: 1.7,
+        spaceBetween: 20,
+        centeredSlides: true,
+        lazy: {
+            enabled: true,
+            checkInView: true,
+            loadOnTransitionStart: true,
+            loadPrevNext: true,
+            loadPrevNextAmount: 1
+        },
+        breakpoints: {
+            768: {
+                slidesPerView: 3.5,
+                centeredSlides: true,
+            },
+            1200: {
+                slidesPerView: 5,
+                spaceBetween: 30,
+                centeredSlides: false,
+            }
+        },
+        navigation: {
+            nextEl: '.alternatives-products-swiper-button-next.swiper-button-next',
+            prevEl: '.alternatives-products-swiper-button-prev.swiper-button-prev',
+        },
+    });
+    });
+    </script>
+  
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      jQuery(document).ready(function(){
+          jQuery('input[type="radio"][name="Stil"]').on('click', function(){
+              var selected_variant = jQuery(this).attr('data-id');
+              jQuery('.gt-product-badges').each(function(){
+                  if(jQuery(this).attr('data-product-id') == selected_variant){
+                      jQuery(this).show();
+                  } else {
+                      jQuery(this).hide();
+                  }
+              });
+          });
+        });
+    </script>
+  
+  {% endif %}
+  
+  {% schema %}
+  {
+    "name": "Shane Main product",
+    "class": "gt-main-product margin-bottom-l",
+    "settings": [
+      {
+        "type": "url",
+        "id": "usp_shipping_url",
+        "label": "USP Shipping URL"
+      },
+      {
+        "type": "url",
+        "id": "usp_klarna_url",
+        "label": "USP Klarna URL"
+      },
+      {
+        "type": "url",
+        "id": "usp_delivery_url",
+        "label": "URL Delivery URL"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Shane Main Product"
+      }
+    ],
+    "enabled_on": {
+      "templates": ["product"]
+    }
+  }
+  {% endschema %}
+  

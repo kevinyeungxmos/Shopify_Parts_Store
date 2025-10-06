@@ -1,0 +1,388 @@
+
+{% comment %}
+
+
+    Section notes:
+        - takes both text image/video and featured products to create whole section
+        --- Text/Image/Video
+        - Split down the middle (Half image, half text box)
+        - Title, description
+        - Mobile stack text then image
+        --- Featured Products
+        - Featured Collection card links to collection
+        - Products from Collection.
+        - Carousel of products or limited to 10
+
+    Section Author: Jeremy@quickfiredigital.com
+
+{% endcomment %}
+
+{{ 'section-gt-text-image-slider.min.css' | asset_url | stylesheet_tag }}
+
+{%- liquid 
+    assign id = section.id
+    assign title = section.settings.title 
+    assign body = section.settings.body  
+
+    assign colour = section.settings.colour 
+    assign background = section.settings.background 
+    assign bg_color = section.settings.background | prepend: "--bg-color: " | append: ";"
+
+    assign btn_text = section.settings.btn_text
+    assign coll = section.settings.collection
+    assign products = collections[coll].products
+    assign prod = section.settings.product
+     # Collection Thumbnail
+     assign thumbnail_image = blank
+    
+     # Get Metafield path based on type to access thumbnail
+     assign collection_thumbnail = coll.metafields.collection_data.thumbnail_image 
+     if collection_thumbnail == blank 
+         assign collection_thumbnail = settings.collection_fallback
+     endif
+
+     assign anchor_text = section.settings.anchor_text | handleize
+-%}
+
+<div class="page-width">
+    <div class="text-video-wrapper" style="{{ bg_color }} {% if settings.banner_height != blank and section.settings.banner_height == true %}min-height:{{ settings.banner_height }}px;{% endif %}" id="{{ anchor_text }}">
+        <div class="image-wrapper">
+            <div class="swiper-container text-video-slider-{{ section.index }}">
+            
+            <div class="swiper-wrapper">
+                {% for block in section.blocks %}
+                {% case block.type %}
+                    {% when 'image_picker' %}
+                    <div class="swiper-slide">
+                        {%- if block.settings.image != blank -%}
+                        {% if section.settings.above_fold == true %}
+                            {{ block.settings.image | image_url: width: 900, format: 'jpg' | image_tag: fetchpriority: 'high', loading: 'eager' }}
+                        {% else %}
+                            {{ block.settings.image | image_url: width: 900, format: 'jpg' | image_tag: loading: 'lazy', decoding: "async" }}
+                        {% endif %}
+                        
+                        {%- endif -%}
+                    </div>
+                    {% when 'video_picker' %}
+                    <div class="swiper-slide  video-wrapper">
+                        {%- if block.settings.video != blank -%}
+                        <video preload="none" muted="true" loop>
+                            <source src="{{ block.settings.video.sources[1].url }}" type="{{ block.settings.video.sources[1].mime_type }}">
+                        </video>
+                        <div class="video-control pause-video">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="pause" viewBox="0 0 24 24">
+                                <path d="M15,16H13V8H15M11,16H9V8H11M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+                            </svg>
+                            </div>
+                        <div class="video-overlay">
+                            {{ block.settings.video.preview_image | image_url: width: 600 | image_tag: loading: 'lazy', decoding: "async" }}
+                            <div class="video-control play-video play-video-trigger">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="play" viewBox="0 0 24 24">
+                                <path d="M10,16.5V7.5L16,12M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+                            </svg>
+                            </div>
+                            
+                        </div>
+                        {%- endif -%}
+                    </div>
+                {% endcase %} 
+                {% endfor %}
+            </div>
+            <!-- Pagination -->
+            <div class="swiper-pagination"></div>
+            </div>
+        </div>
+
+        <!-- start of the content -->
+        {% if title != blank or body != blank %}
+        <div class="content-wrapper" style="color: {{ colour }};background-color: {{ background }}">
+                <h2 class="title {{ size }} {% if section.settings.title_type == false %}body-font{% endif %}">
+                    {% if title != blank %}
+                        {{ title }}
+                    {% endif %}
+                </h2>
+                {% if body != blank %}
+                    <div class="body">
+                        {{ body }}
+                    </div>
+                {% endif %}
+
+            </div>
+        {% endif %}
+    </div>
+    <div class="collection-wrapper">
+        {%- if coll != blank -%}
+            <div class="featured-collection-card">
+                {%- if collection_thumbnail != blank -%}
+                    {{- collection_thumbnail | image_url: width: 600 | image_tag: loading: 'lazy', decoding: "async", class: 'image' -}}
+                {%- endif -%}
+                
+                <div class="content">
+                    <div class="title heading-md">{{- coll.title -}}</div>
+                    
+                    <a class="button-5" href="{{- coll.url -}}">{{- btn_text -}}</a>
+                </div>
+                
+            </div>
+        {%- endif -%}
+        {% if prod != blank %}
+            <div class="product-card">
+                {% render 'gt-product-card', product: prod, lazy: true  %}
+            </div>
+        {% endif %}
+
+        {% if products != blank %}
+            <div class="swiper-outer-wrapper">
+                <div class="swiper featured-products-slider {{ id | prepend: "featured-products-slider-" -}}">
+                    <div class="swiper-wrapper">
+                        {%- for product in products limit: 10 -%}
+
+                            {% unless product == prod %}
+                                <div class="swiper-slide">
+                                    {%- render 'gt-product-card', product: product, swiper: true, lazy: true -%}
+                                </div>
+                            {% endunless %}
+                            
+                        {%- endfor -%}
+                    </div>
+                </div>
+                
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+            <div class="swiper-outer-wrapper mobile">
+                <div class="swiper featured-products-slider {{ id | prepend: "featured-products-slider-" -}} mobile">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            {%- render 'gt-product-card', product: prod, swiper: true, lazy: true -%}
+                        </div>
+                        {%- for product in products limit: 10 -%}
+                            {% unless product == prod %}
+                                <div class="swiper-slide">
+                                    {%- render 'gt-product-card', product: product, swiper: true, lazy: true -%}
+                                </div>
+                            {% endunless %}
+                            
+                        {%- endfor -%}
+                    </div>
+                </div>
+                
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+        {% endif %}
+    </div>
+</div> 
+
+<script>
+
+  document.addEventListener('DOMContentLoaded',  function() {
+    // variable
+    var swiper_{{ section.index }} = new window.swiper(".text-video-slider-{{ section.index }}", {
+      pagination: {
+        el: '.swiper-pagination',
+        type: 'bullets',
+        clickable: true,
+      },
+    });
+    
+    {% assign video_triggers_var = id | remove: "template" | remove: "_" | remove: "-" | prepend: "videoTriggers__" %}
+    const {{ video_triggers_var }} = document.querySelectorAll('{{ id | prepend: "#" }} .play-video-trigger');
+    if ({{- video_triggers_var -}}) {
+        window.addEventListener('click', function (e) {
+            if (e.target.classList.contains('play-video-trigger')) {
+                let video = e.target.closest('.video-wrapper').querySelector('video');
+                let overlay = e.target.closest('.video-wrapper').querySelector('.video-overlay');
+                // Play Video
+                video.play();
+                overlay.style.display = 'none';
+                setTimeout(function () {
+                    overlay.querySelector('img').style.display = 'none';
+                }, 100);
+                
+                // Hide Play Button
+                e.target.classList.add('playing');
+            } else if (e.target.tagName.toLowerCase() == 'video') {
+                let video = e.target.closest('.video-wrapper').querySelector('video');
+                let trigger = e.target.closest('.video-wrapper').querySelector('.play-video-trigger');
+                let overlay = e.target.closest('.video-wrapper').querySelector('.video-overlay');
+                // Pause Video
+                video.pause();
+                overlay.style.display = 'block';
+                // Show Play Button
+                trigger.classList.remove('playing');
+            }
+        });
+    }
+
+    var {{ id | prepend: "featuredProductsSwiper_" | replace: "-", "" }} = new window.swiper("{{- section.id | prepend: "#shopify-section-" | append: " .swiper.featured-products-slider" -}}", {
+        slidesPerView: 1.3,
+        spaceBetween: 15,
+        lazy: true,
+        
+        navigation: {
+            nextEl: '{{- section.id | prepend: "#shopify-section-" | append: " .swiper-outer-wrapper .swiper-button-next" -}}',
+            prevEl: '{{- section.id | prepend: "#shopify-section-" | append: " .swiper-outer-wrapper .swiper-button-prev" -}}',
+        },            
+        
+        breakpoints: {
+            500: {
+                spaceBetween: 30,
+                slidesPerView: 2,
+            },
+            767: {
+                slidesPerView: 3,
+                spaceBetween: 30,
+            },
+            950: {
+                slidesPerView: 2,
+                spaceBetween: 30,
+            },
+            1280: {
+                slidesPerView: 2,
+                spaceBetween: 30,
+            },
+        },
+    });
+    
+    var {{ id | prepend: "featuredProductsSwiperMobile_" | replace: "-", "" }} = new window.swiper("{{- section.id | prepend: "#shopify-section-" | append: " .swiper.featured-products-slider" -}}.mobile", {
+        slidesPerView: 1.3,
+        spaceBetween: 15,
+        lazy: true,
+        
+        navigation: {
+            nextEl: '{{- section.id | prepend: "#shopify-section-" | append: " .swiper-outer-wrapper .swiper-button-next" -}}',
+            prevEl: '{{- section.id | prepend: "#shopify-section-" | append: " .swiper-outer-wrapper .swiper-button-prev" -}}',
+        },            
+        
+        breakpoints: {
+            
+            500: {
+                slidesPerView: 2,
+                spaceBetween: 30,
+            },
+            1000: {
+                slidesPerView: 3,
+                spaceBetween: 30,
+            },
+           
+        },
+    });
+});
+
+</script>
+
+{% schema %}
+{
+  "name": "GT Text Image Slider",
+  "tag": "section",
+  "class": "text-image-slider-section vertical-margin",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title",
+      "default": "Subtitle Here"
+    },
+    {
+        "type": "checkbox",
+        "id": "title_type",
+        "label": "Cursive Title",
+        "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Styles"
+    },
+    {
+      "type": "color",
+      "id": "colour",
+      "label": "Colour",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "checkbox",
+      "id": "banner_height",
+      "label": "Use global banner height",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Collection content"
+    },
+    {
+        "type": "collection",
+        "id": "collection",
+        "label": "Collection",
+        "info": "A maximum of 10 products from the collection will show."
+    },
+    {
+        "type": "product",
+        "id": "product",
+        "label": "Collection product"
+    }, 
+    {
+        "type": "text",
+        "id": "btn_text",
+        "label": "Button Text",
+        "default": "View Collection"
+    },
+    {
+        "type": "text",
+        "id": "anchor_text",
+        "label": "Anchor Link",
+        "info": "Add an anchor link to the section"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Image Picker",
+      "type": "image_picker",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "above_fold",
+          "label": "select if above the fold",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "Video Picker",
+      "type": "video_picker",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GT Text Image Slider"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,693 @@
+<style>
+  section.hero__home--earth .container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0px 5rem;
+  }
+  section.hero__home--earth .container .hero_box--main .hero_box {
+    display: flex;
+    flex-direction: column;
+    align-items: self-start;
+    justify-content: center;
+    gap: 30px;
+  }
+  section.hero__home--earth .container .hero_box--main .hero_box img {
+    width: 100%;
+    height: 100%;
+  }
+  section.hero__home--earth .container .hero_box--main .hero_box .hero--content {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: self-start;
+    justify-content: center;
+    padding-left: 55px;
+    gap: 30px;
+  }
+  {%- for block in section.blocks -%}
+  section.hero__home--earth .container .hero_box--main .hero_box p {
+    font-size: {{ block.settings.desk_description_size }};
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: 0px;
+    margin: 0px;
+    max-width: 373px;
+  }
+  {% endfor %}
+  section.hero__home--earth .container .hero_box--main {
+    margin-bottom: 20px;
+  }
+  section.hero__home--earth .container .hero_box--main .hero_box h2 {
+    font-weight: 800 !important;
+    font-size: 36px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    vertical-align: middle;;
+    margin: 0px;
+    max-width: 304px;
+    font-family: proxima-nova;
+  }
+  section.hero__home--earth .container .hero_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 20px;
+    margin-bottom: 10px;
+  }
+  section.hero__home--earth .container .hero_grid .hero_boxes img {
+    width: 100%;
+    height: 100%;
+  }
+  section.hero__home--earth .container .hero_grid .hero_boxes {
+    position: relative;
+  }
+  section.hero__home--earth .container .hero_grid .hero_boxes h3{
+    position: absolute;
+    font-size: 26px;
+    line-height: 32px;
+    width: 100%;
+    left:0;
+    top: 15px;
+    padding: 0px 20px;
+    font-family: proxima-nova;
+  }
+  section.hero__home--earth .container .hero_grid .hero_boxes a.btn_heroHome {
+    position: absolute;
+    bottom: 27px;
+    left: 0px;
+    right: 0px;
+    margin: auto;
+    width: 100%;
+    max-width: 255px;
+    height: 50px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  section.hero__home--earth .container .hero_box--main .hero_box a.btn_heroHome {
+    width: 100%;
+    max-width: 255px;
+    height: 50px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  section.hero__home--earth .container .hero_grid .hero_boxes a.btn_heroHome:hover,
+  section.hero__home--earth .container .hero_box--main .hero_box a.btn_heroHome:hover {
+    background-color: #ffffff !important;
+    color: #046a38 !important;
+  }
+  section.hero__home--earth .container .hero_grid .hero_boxes a.btn_heroHome.one:hover{
+    background-color:{{ section.settings.button_1_hover_bgcolor }} !important;
+    color: {{ section.settings.button_1_hover_color }} !important;
+  }
+  section.hero__home--earth .container .hero_grid .hero_boxes a.btn_heroHome.two:hover{
+    background-color:{{ section.settings.button_2_hover_bgcolor }} !important;
+    color: {{ section.settings.button_2_hover_color }} !important;
+  }
+  section.hero__home--earth .container .hero_grid .hero_boxes a.btn_heroHome.three:hover{
+    background-color:{{ section.settings.button_3_hover_bgcolor }} !important;
+    color: {{ section.settings.button_3_hover_color }} !important;
+  }
+  {%- for block in section.blocks -%}
+  section.hero__home--earth .container .hero_box--main .hero_box a.shane-btn-{{ forloop.index }}:hover {
+    background-color: {{ block.settings.button_hover_bgcolor }} !important;
+    color: {{ block.settings.button_hover_color }} !important;
+  }
+  {% endfor %}
+  @media screen and (max-width: 1280px) {
+    section.hero__home--earth .container .hero_box--main .hero_box .hero--content{
+      width: 50%;
+    }
+    section.hero__home--earth .container .hero_box--main .hero_box h2{
+      font-size: 30px;
+      max-width: 100%;
+    }
+    section.hero__home--earth .container .hero_box--main .hero_box p {
+      max-width: 100%;
+    }
+    section.hero__home--earth .container .hero_grid .hero_boxes h3{
+      font-size: 20px;
+      line-height: 26px;
+    }
+  }
+  @media screen and (max-width: 991px) {
+    section.hero__home--earth .container .hero_grid .hero_boxes a.btn_heroHome {
+      max-width: 176px;
+      height: 44px;
+      font-size: 14px;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    section.hero__home--earth .container {
+      padding: 0px 1.5rem;
+    }
+    section.hero__home--earth .container .hero_grid {
+      grid-template-columns: repeat(1, 1fr);
+      gap: 0px 10px;
+      margin-bottom: 0px;
+    }
+    section.hero__home--earth .container .hero_box--main .hero_box img.mobile_image {
+      display: block !important;
+    }
+    section.hero__home--earth .container .hero_box--main .hero_box img.hero_desktop_image {
+      display: none !important;
+    }
+    section.hero__home--earth .container .hero_box--main .hero_box {
+      justify-content: start;
+    }
+    section.hero__home--earth .container .hero_box--main .hero_box .hero--content {
+      top: 37%;
+      padding: 30px;
+      width: 100%;
+    }
+    section.hero__home--earth .container .hero_box--main {
+      margin-bottom: 10px;
+      margin-top: 15px;
+    }
+    section.hero__home--earth .container .hero_box--main .hero_box h2 {
+      font-size: 9vw;
+      line-height: 10vw;      
+    }
+    {%- for block in section.blocks -%}
+    section.hero__home--earth .container .hero_box--main .hero_box p {
+      font-size: {{ block.settings.mob_description_size }};
+      line-height: 6vw;;
+    }
+    {% endfor %}
+    section.hero__home--earth .container .hero_box--main .hero_box a.btn_heroHome{
+      margin: 0px auto;
+    }
+  }
+  @media screen and (max-width: 576px) {
+    section.hero__home--earth .container .hero_grid .hero_boxes a.btn_heroHome {
+      max-width: 150px;
+      height: 40px;
+      font-size: 14px;
+    }
+    section.hero__home--earth .container .hero_grid .hero_boxes img.mobile_image {
+      display: block !important;
+    }
+    section.hero__home--earth .container .hero_grid .hero_boxes img.hero_desktop_image {
+      display: none !important;
+    }
+    section.hero__home--earth .container .hero_grid {
+      grid-template-columns: repeat(1, 1fr);
+      gap: 10px;
+    }
+    section.hero__home--earth .container .hero_box--main .hero_box .hero--content {
+      gap: 10px;
+      padding: 15px;
+    }
+    section.hero__home--earth .container .hero_box--main .hero_box a.btn_heroHome {
+      max-width: 150px;
+      height: 40px;
+      font-size: 14px;
+      margin-top: 35px;
+    }
+  }
+  .swiperHomeBanner .swiper-button-next:empty, .swiperHomeBanner .swiper-button-prev:empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .swiperHomeBanner .swiper-button-next:empty:after, .swiperHomeBanner .swiper-button-prev:empty:after {
+    color:rgb(255, 255, 255) !important;
+    font-size: 19px !important;
+    font-weight: 800;
+  }
+  @media screen and (max-width: 768px) {
+    .swiperHomeBanner .swiper-button-next{
+      right:0;
+    }
+    .swiperHomeBanner .swiper-button-prev{
+      left:0;
+    }
+    .swiperHomeBanner .swiper-button-next:empty:after, .swiperHomeBanner .swiper-button-prev:empty:after {
+      font-size: 14px !important;
+    }
+  }
+</style>
+
+<section class="hero__home--earth">
+  <div class="container">
+    {% if section.settings.display_option == '1' %}
+    <div class="hero_box--main swiper swiperHomeBanner">
+      <div class="swiper-wrapper">
+        {%- for block in section.blocks -%}
+        <div class="hero_box swiper-slide">
+          <img class="hero_desktop_image" src="{{ block.settings.collection_image_1 | image_url }}" alt="" width="100%" height="auto">
+          <img
+            class="mobile_image"
+            style="display: none;"
+            src="{{ block.settings.collection_image_1_mobile | image_url }}"
+            width="100%"
+            height="auto"
+            alt="">
+          <div class="hero--content">
+            <h2 style="color:{{ block.settings.heading_color }};">{{ block.settings.collection_heading_1 }}</h2>
+            <div style="color:{{ block.settings.description_color }};">
+              {{ block.settings.collection_description_1 }}
+            </div>
+            <a
+              style="background-color: {{ block.settings.button_1_background_color }};color: {{ block.settings.button_1_color }};border: {{ block.settings.button_1_background_color }};"
+              href="{{ block.settings.button_link_1 }}"
+              class="btn_heroHome shane-btn-{{ forloop.index }}"
+            >
+              {{- block.settings['button1-text'] -}}
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% if section.blocks.size > 1 %}
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+      {% endif %}
+    </div>
+    {% endif %}
+    {% if section.settings.display_option_2 == '1' %}
+    <div class="hero_grid">      
+      <div class="hero_boxes">
+        <a href="{{ section.settings.collection_link_1 }}">
+          <div class="hero_box">
+            <img class="hero_desktop_image" src="{{ section.settings.collection_image_1 | image_url }}" alt="" width="100%" height="auto">
+            <img
+              class="mobile_image"
+              style="display: none;"
+              src="{{ section.settings.collection_mobile_image_1 | image_url }}"
+              width="100%"
+              height="auto"
+              alt=""
+            >
+            {% if section.settings.block_title_1 != blank %}
+            <h3 style="color: {{ section.settings.block_title_1_color }};">{{ section.settings.block_title_1 }}</h3>
+            {% endif %}
+            <a
+              style="background-color: {{ section.settings.button_1_background_color }};color: {{ section.settings.button_1_color }};border: {{ section.settings.button_1_background_color }};"
+              href="{{ section.settings.collection_link_1 }}"
+              class="btn_heroHome one"
+            >
+              {{- section.settings['button1-text'] -}}
+            </a>
+          </div>
+        </a>
+      </div>
+
+      <div class="hero_boxes">
+        <a href="{{ section.settings.collection_link_2 }}">
+          <div class="hero_box">
+            <img class="hero_desktop_image" src="{{ section.settings.collection_image_2 | image_url }}" alt="" width="100%" height="auto">
+            <img
+              class="mobile_image"
+              style="display: none;"
+              src="{{ section.settings.collection_mobile_image_2 | image_url }}"
+              width="100%"
+              height="auto"
+              alt=""
+            >
+            {% if section.settings.block_title_2 != blank %}
+            <h3 style="color: {{ section.settings.block_title_2_color }};">{{ section.settings.block_title_2 }}</h3>
+            {% endif %}
+            <a
+              style="background-color: {{ section.settings.button_2_background_color }};color: {{ section.settings.button_2_color }};border: {{ section.settings.button_2_background_color }};"
+              href="{{ section.settings.collection_link_2 }}"
+              class="btn_heroHome two"
+            >
+              {{- section.settings['button2-text'] -}}
+            </a>
+          </div>
+        </a>
+      </div>
+
+      <div class="hero_boxes">
+        <a href="{{ section.settings.collection_link_3 }}">
+          <div class="hero_box">
+            <img class="hero_desktop_image" src="{{ section.settings.collection_image_3 | image_url }}" alt="" width="100%" height="auto">
+            <img
+              class="mobile_image"
+              style="display: none;"
+              src="{{ section.settings.collection_mobile_image_3 | image_url }}"
+              width="100%"
+              height="auto"
+              alt=""
+            >
+            {% if section.settings.block_title_3 != blank %}
+            <h3 style="color: {{ section.settings.block_title_3_color }};">{{ section.settings.block_title_3 }}</h3>
+            {% endif %}
+            <a
+              style="background-color: {{ section.settings.button_3_background_color }};color: {{ section.settings.button_3_color }};border: {{ section.settings.button_3_background_color }};"
+              href="{{ section.settings.collection_link_3 }}"
+              class="btn_heroHome three"
+            >
+              {{- section.settings['button3-text'] -}}
+            </a>
+          </div>
+        </a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Hero Earth",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner Settings"
+    },
+    {
+      "type": "select",
+      "id": "display_option",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes"
+        },
+        {
+          "value": "2",
+          "label": "No"
+        }
+      ],
+      "default": "1",
+      "label": "Display Banner?"
+    },
+    {
+      "type": "text",
+      "id": "slide_speed",
+      "label": "Slide Transition Speed",
+      "default": "5000",
+      "info": "Slide transition speed in milliseconds. Example: 5000 (5 seconds)"
+    },
+    {
+      "type": "header",
+      "content": "Block Two Settings"
+    },
+    {
+      "type": "select",
+      "id": "display_option_2",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes"
+        },
+        {
+          "value": "2",
+          "label": "No"
+        }
+      ],
+      "default": "1",
+      "label": "Display Block Two?"
+    },
+    {
+      "type": "image_picker",
+      "label": "Desktop Block Left Image",
+      "id": "collection_image_1"
+    },
+    {
+      "type": "image_picker",
+      "label": "Desktop Block Left Mobile Image",
+      "id": "collection_mobile_image_1"
+    },
+    {
+      "type": "text",
+      "label": "Desktop Block Left Title",
+      "id": "block_title_1"
+    },
+    {
+      "type": "color",
+      "label": "Desktop Block Left Title Color",
+      "id": "block_title_1_color",
+      "default" : "#ffffff"
+    },
+    {
+      "type": "url",
+      "label": "Collection Link - Left",
+      "id": "collection_link_1",
+      "default": "/collections"
+    },
+    {
+      "type": "text",
+      "label": "Button Text - Block Left",
+      "id": "button1-text"
+    },
+    {
+      "type": "color",
+      "label": "Button Left Color",
+      "id": "button_1_color",
+      "default" : "#26292B"
+    },
+    {
+      "type": "color",
+      "label": "Button Left Hover Color",
+      "id": "button_1_hover_color",
+      "default" : "#ffffff"
+    },
+    {
+      "type": "color",
+      "label": "Button Left Background Color",
+      "id": "button_1_background_color",
+      "default" : "#66B32E"
+    },
+    {
+      "type": "color",
+      "label": "Button Left Hover Background Color",
+      "id": "button_1_hover_bgcolor",
+      "default" : "#26292B"
+    },
+    {
+      "type": "image_picker",
+      "label": "Desktop Block Center Image",
+      "id": "collection_image_2"
+    },
+    {
+      "type": "image_picker",
+      "label": "Desktop Block Center Mobile Image",
+      "id": "collection_mobile_image_2"
+    },
+    {
+      "type": "text",
+      "label": "Desktop Block Center Title",
+      "id": "block_title_2"
+    },
+    {
+      "type": "color",
+      "label": "Desktop Block Center Title Color",
+      "id": "block_title_2_color",
+      "default" : "#ffffff"
+    },
+    {
+      "type": "url",
+      "label": "Collection Link - Center",
+      "id": "collection_link_2",
+      "default": "/collections"
+    },
+    {
+      "type": "text",
+      "label": "Button Text - Block Center",
+      "id": "button2-text"
+    },
+    {
+      "type": "color",
+      "label": "Button Center Color",
+      "id": "button_2_color",
+      "default" : "#26292B"
+    },
+    {
+      "type": "color",
+      "label": "Button Left Hover Color",
+      "id": "button_2_hover_color",
+      "default" : "#ffffff"
+    },
+    {
+      "type": "color",
+      "label": "Button Center Background Color",
+      "id": "button_2_background_color",
+      "default" : "#66B32E"
+    },
+    {
+      "type": "color",
+      "label": "Button Left Hover Background Color",
+      "id": "button_2_hover_bgcolor",
+      "default" : "#26292B"
+    },
+    {
+      "type": "image_picker",
+      "label": "Desktop Block Right Image",
+      "id": "collection_image_3"
+    },
+    {
+      "type": "image_picker",
+      "label": "Desktop Block Right Mobile Image",
+      "id": "collection_mobile_image_3"
+    },
+    {
+      "type": "text",
+      "label": "Desktop Block Right Title",
+      "id": "block_title_3"
+    },
+    {
+      "type": "color",
+      "label": "Desktop Block Right Title Color",
+      "id": "block_title_3_color",
+      "default" : "#ffffff"
+    },
+    {
+      "type": "url",
+      "label": "Collection Link - Right",
+      "id": "collection_link_3",
+      "default": "/collections"
+    },
+    {
+      "type": "text",
+      "label": "Button Text - Block Right",
+      "id": "button3-text"
+    },
+    {
+      "type": "color",
+      "label": "Button Right Color",
+      "id": "button_3_color",
+      "default" : "#26292B"
+    },
+    {
+      "type": "color",
+      "label": "Button Left Hover Color",
+      "id": "button_3_hover_color",
+      "default" : "#ffffff"
+    },
+    {
+      "type": "color",
+      "label": "Button Right Background Color",
+      "id": "button_3_background_color",
+      "default" : "#66B32E"
+    },
+    {
+      "type": "color",
+      "label": "Button Left Hover Background Color",
+      "id": "button_3_hover_bgcolor",
+      "default" : "#26292B"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "home_banner",
+      "name": "Home Hero Earth Banner",
+      "settings": [
+        {
+          "type": "text",
+          "label": "Desktop Block Heading",
+          "id": "collection_heading_1",
+          "default": "Celebrate Earth Day, Everyday."
+        },
+        {
+          "type": "text",
+          "label": "Heading Color",
+          "id": "heading_color",
+          "default": "#FFF"
+        },
+        {
+          "type": "richtext",
+          "label": "Desktop Description",
+          "id": "collection_description_1",
+          "default": "<p>Join us all month long to celebrate our planet with awareness, giveaways, and sweepstakes.</p>"
+        },
+        {
+          "type": "text",
+          "label": "Description Color",
+          "id": "description_color",
+          "default": "#FFF"
+        },
+        {
+          "type": "text",
+          "label": "Desktop Description Size",
+          "id": "desk_description_size",
+          "default": "18px"
+        },
+        {
+          "type": "text",
+          "label": "Mobile Description Size",
+          "id": "mob_description_size",
+          "default": "14px"
+        },
+        {
+          "type": "image_picker",
+          "label": "Desktop Block Image",
+          "id": "collection_image_1"
+        },
+        {
+          "type": "image_picker",
+          "label": "Desktop Block Mobile Image",
+          "id": "collection_image_1_mobile"
+        },
+        {
+          "type": "url",
+          "label": "Button Link",
+          "id": "button_link_1",
+          "default": "/collections"
+        },
+        {
+          "type": "text",
+          "label": "Button Text",
+          "id": "button1-text",
+          "default": "Learn More"
+        },
+        {
+          "type": "color",
+          "label": "Button Color",
+          "id": "button_1_color",
+          "default": "#26292B"
+        },
+        {
+          "type": "color",
+          "label": "Button Hover Color",
+          "id": "button_hover_color",
+          "default" : "#ffffff"
+        },
+        {
+          "type": "color",
+          "label": "Button Background Color",
+          "id": "button_1_background_color",
+          "default": "#66B32E"
+        },
+        {
+          "type": "color",
+          "label": "Button Hover Background Color",
+          "id": "button_hover_bgcolor",
+          "default" : "#26292B"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Hero Earth"
+    }
+  ]
+}
+{% endschema %}
+<script>
+document.addEventListener('DOMContentLoaded',  function() {
+  var swiperHomeBanner = new window.swiper(".swiperHomeBanner", {
+    loop: true,    
+    autoplay: {
+      delay: {{ section.settings.slide_speed }},
+    },
+    navigation: {
+      nextEl: ".swiperHomeBanner .swiper-button-next",
+      prevEl: ".swiperHomeBanner .swiper-button-prev",
+    },
+  });
+}); 
+</script>

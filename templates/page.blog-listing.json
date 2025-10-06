@@ -1,0 +1,112 @@
+{
+  "sections": {
+    "4a476aaf-2db1-4c65-abef-d488b99b93d6": {
+      "type": "gt-page-header",
+      "blocks": {
+        "c1d2a8a2-4bbb-41cd-9f4d-31def9eb79c5": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Garden calendar",
+            "anchor_link": "garden-calendar"
+          }
+        },
+        "56647aa6-9bf5-4324-936c-c0b6f73398a9": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Greenworks Blog",
+            "anchor_link": "greenworks-blog"
+          }
+        },
+        "f4be36e8-8890-4988-b812-b38b3f965a06": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "In the News",
+            "anchor_link": "in-the-news"
+          }
+        },
+        "bfa7c9b2-6d06-4881-b84e-5c84abc1f75b": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Our brand",
+            "anchor_link": "our-brand"
+          }
+        }
+      },
+      "block_order": [
+        "c1d2a8a2-4bbb-41cd-9f4d-31def9eb79c5",
+        "56647aa6-9bf5-4324-936c-c0b6f73398a9",
+        "f4be36e8-8890-4988-b812-b38b3f965a06",
+        "bfa7c9b2-6d06-4881-b84e-5c84abc1f75b"
+      ],
+      "settings": {
+        "heading_style": false,
+        "heading": "Blog",
+        "text": "Whether you are simply looking for some inspiration, helpful tips and tricks around the garden or additional content on our tools. Here on our blog we collected short articles and videos for all garden lovers.",
+        "background_color": "linear-gradient(180deg, rgba(238, 238, 238, 1), rgba(238, 238, 238, 1) 100%)",
+        "text_color": "#ffffff",
+        "image": "shopify:\/\/shop_images\/G24X2LM41-Pano-1-1202x443-157d6e6.jpg",
+        "overlay": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "overlay_opacity": 30,
+        "anchor_links_snippet": true
+      }
+    },
+    "ba53685c-8d01-4a28-9865-748329fcc084": {
+      "type": "gt-article-slider",
+      "settings": {
+        "dark": false,
+        "heading": "Garden Calendar",
+        "text": "<p>Get helpful tips and tricks for every month of the year<\/p>",
+        "blog": "garden-calendar",
+        "articles_to_show": 10,
+        "anchor_text": "garden-calendar"
+      }
+    },
+    "51f66e79-00c6-4a25-ae66-9b1ad874c026": {
+      "type": "gt-article-slider",
+      "settings": {
+        "dark": false,
+        "heading": "Greenworks Blog",
+        "text": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et<\/p>",
+        "blog": "greenworks-blog",
+        "articles_to_show": 10,
+        "anchor_text": "greenworks-blog"
+      }
+    },
+    "b25941fc-ca64-44d9-9079-157056ef6e03": {
+      "type": "gt-article-slider",
+      "settings": {
+        "dark": false,
+        "heading": "In the news",
+        "text": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et<\/p>",
+        "blog": "news",
+        "articles_to_show": 10,
+        "anchor_text": "in-the-news"
+      }
+    },
+    "80d3f875-5d69-48a1-86bc-09329401aedf": {
+      "type": "gt-article-slider",
+      "settings": {
+        "dark": false,
+        "heading": "Our Brand",
+        "text": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et<\/p>",
+        "blog": "our-brand",
+        "articles_to_show": 10,
+        "anchor_text": "our-brand"
+      }
+    },
+    "0b29970e-0abd-4735-9352-9b8b836cbcba": {
+      "type": "gt-recently-viewed",
+      "settings": {
+        "collection": "bestsellers"
+      }
+    }
+  },
+  "order": [
+    "4a476aaf-2db1-4c65-abef-d488b99b93d6",
+    "ba53685c-8d01-4a28-9865-748329fcc084",
+    "51f66e79-00c6-4a25-ae66-9b1ad874c026",
+    "b25941fc-ca64-44d9-9079-157056ef6e03",
+    "80d3f875-5d69-48a1-86bc-09329401aedf",
+    "0b29970e-0abd-4735-9352-9b8b836cbcba"
+  ]
+}

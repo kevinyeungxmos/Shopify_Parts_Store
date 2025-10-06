@@ -1,0 +1,64 @@
+<div class="page-width">
+  {% render 'gt-contact-form-snippet', form_type: section.settings.form_type, center_form: section.settings.center_form %}
+</div>
+
+{% schema %}
+{
+  "name": "GT Form",
+  "tag": "section",
+  "class": "contact-form padding--standard",
+  "settings": [
+    {
+      "type": "select",
+      "id": "form_type",
+      "label": "Form Type",
+      "options": [
+        {
+          "value": "general",
+          "label": "General"
+        },
+        {
+          "value": "order",
+          "label": "Order"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "invoice",
+          "label": "Invoice"
+        },
+        {
+          "value": "manual",
+          "label": "Manual"
+        },
+        {
+          "value": "spare-part",
+          "label": "Spare parts"
+        },
+        {
+          "value": "warranty",
+          "label": "Warranty"
+        },
+        {
+          "value": "product-questions",
+          "label": "Product questions"
+        }
+      ],
+      "default": "general"
+    },
+    {
+      "type": "checkbox",
+      "id": "center_form",
+      "label": "Centre Form",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "GT Form"
+    }
+  ]
+}
+{% endschema %}

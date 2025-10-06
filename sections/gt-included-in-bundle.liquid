@@ -1,0 +1,131 @@
+{%- liquid 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#    
+#   OVERVIEW: 
+#       *   This section was built to display a Hotspot Image and bundle products,
+#           the bundle metaobject and hotspot metaobject must contain the same 
+#           products in the same order as each other
+#       
+#       *   This section uses the 'gt-hotspot-image.liquid' snippet.
+#        
+#
+#   SECTION AUTHOR: jo@quickfiredigital.com
+#    
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#   Section Variables
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+#   Bundle Metaobject
+        assign bundle_metaobject = product.metafields.product_data.product_bundle.value
+        assign bundle_name = bundle_metaobject.bundle_name
+        assign bundle_contains = bundle_metaobject.bundle_contains.value
+        assign bundle_prod = bundle_metaobject.bundle_product.value
+        assign bundle_image = bundle_metaobject.bundle_image.value
+        assign hotspot_image = bundle_metaobject.hotspot_image.value
+
+#   Get total price of products included in bundle
+        assign total_bundle_price = 0 | plus: 0
+        for included_product in bundle_contains
+            assign total_bundle_price = total_bundle_price | plus: included_product.price
+        endfor
+
+#   Bundle Price
+        assign bundle_compare_at_price = bundle_prod.price
+
+    
+#   Percentage Saved 
+        assign percentage_difference = total_bundle_price | minus: bundle_compare_at_price
+        assign percentage_average = total_bundle_price | plus: bundle_compare_at_price | divided_by: 2.000000000
+        assign percentage_saved = percentage_difference | divided_by: percentage_average | times: 100 | round
+
+#   Section Translations
+        assign t_url_label = 'sections.multi-collection-accordion.blocks.url_label' | t
+        assign t_collection_prefix = 'sections.multi-collection-accordion.blocks.collection_prefix' | t
+
+#   Lazy
+        assign lazy = false
+        if section.index > 3 
+            assign lazy = true
+        endif
+-%}
+
+{% if bundle_metaobject != blank and bundle_prod != blank %}
+  
+    {{- 'section-gt-included-in-bundle.min.css' | asset_url | stylesheet_tag -}}
+
+    {% comment %} Background Image {% endcomment %}
+    {{- hotspot_image.image | image_url: width: 1200 | image_tag: loading: 'lazy', decoding: 'async', class: 'bg-image' -}}
+    
+    <div class="included-in-bundle">
+        
+        <div class="accordions accordion-category"> 
+            <div class="percentage-saved">{{ percentage_saved | append: "%" }}</div>
+            
+            <div class="bundle-info">
+                <div class="title heading-lg">{{- bundle_name -}}</div>
+                
+                
+                <div class="sku-reviews">
+                    <div class="sku">{{- bundle_prod.selected_or_first_available_variant.sku -}}</div>
+                    <div class="reviews">{% render 'bv-inline-ratings', product: bundle_prod %}</div>
+                </div>
+                
+                <div class="bundle-product-info">
+                    <div class="bundle-title heading-md body-font">{{- bundle_prod.title -}}</div>
+                    <div class="bundle-prices heading-sm body-font">
+                        <div class="bundle-total-price">{{ total_bundle_price | money }}</div>
+                        <div class="bundle-price">{{ bundle_compare_at_price | money }}</div>
+                    </div>
+                </div>
+            </div>
+            
+            {%- for included_product in bundle_contains -%}
+                {%- liquid  
+                    # Hotspot Accordion Variables
+                        assign hs_name = included_product.title
+                        assign attributes = forloop.index0 | prepend: ' data-hotspot-index="' | append: '"' 
+                -%}
+                {%- render 'v3-accordion', title: hs_name, attributes: attributes, active: forloop.first -%}
+            {% endfor %}
+            
+            {% comment %} <a class="button-1 bundle-url" href="{{- bundle_product.url -}}">View product</a> {% endcomment %}
+          {% unless request.host contains ".se" %}
+            <button class="button-1 bundle-url quick-add-cart" aria-label="{{ 'products.product.add_to_cart' | t }}" quick-add-qf data-id="{{ bundle_prod.selected_or_first_available_variant.id }}" data-quantity="1">{{ 'products.product.add_to_cart' | t }}</button>
+          {% endunless %}
+            <script>
+                console.log({{ bundle_prod  | json }})
+            </script>
+            {% comment %} BUNDLE IMAGE {% endcomment %}
+            {% if bundle_image != blank %}
+                <div class="bundle-image-wrapper">{{- bundle_image | image_url: width: 370 | image_tag:loading: 'lazy', decoding: 'async', class: 'bundle-image' -}}</div>
+            {% endif %}
+            
+        </div>
+        
+        <div class="hotspot-image-container">
+            {%- render 'gt-hotspot-image', hotspot_metaobject: hotspot_image, section: section, lazy: lazy -%}
+        </div>
+        
+    </div>
+
+{%- endif -%}
+
+<script src="{{ 'included-in-bundle.min.js' | asset_url }}" defer></script>
+
+{%- schema -%}
+    {
+        "name": "Included In Bundle",
+        "tag": "section",
+        "class": "included-in-bundle-section hotspots-section",
+        "settings": [],
+        "blocks": [],
+        "presets": [
+            {
+                "name": "Included In Bundle"
+            }
+        ], 
+        "templates": [
+            "product"
+        ]
+    }
+{%- endschema -%}

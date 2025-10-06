@@ -1,0 +1,76 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "ae12fe7f-def7-4f6e-bbcb-397a69f44289": {
+      "type": "gt-collection-header",
+      "settings": {
+      }
+    },
+    "product-grid": {
+      "type": "gt-collection-grid",
+      "settings": {
+        "show_selected_filters": true,
+        "show_filter_count": true,
+        "banner_bg_img_1": "shopify:\/\/shop_images\/7_68169a2c-1f20-42bf-9456-001ba77fe3e4.jpg",
+        "banner_heading_1": "Battery Guide",
+        "banner_text_1": "",
+        "banner_link_text_1": "Read more",
+        "banner_link_1": "shopify:\/\/pages\/battery-guide",
+        "button_style_1": "button-3",
+        "banner_bg_img_2": "shopify:\/\/shop_images\/bundlebanner.png",
+        "banner_heading_2": "Combo Kits",
+        "banner_text_2": "<strong>Bundle and Save – up to 30% off in a set!<\/strong>",
+        "banner_link_text_2": "Read more",
+        "banner_link_2": "https:\/\/greenworkstools.se\/collections\/kombosets",
+        "button_style_2": "button-3"
+      }
+    },
+    "0ff99e9e-9baf-4365-a9c1-cb10b0fae30e": {
+      "type": "gt-cta-banner",
+      "settings": {
+        "title": "Need some help?",
+        "body": "<p>Do you have any questions? We're here for you!<\/p>",
+        "url_one_text": "Support",
+        "url": "shopify:\/\/pages\/support",
+        "url_two_text": "Contact",
+        "url_two": "shopify:\/\/pages\/contact",
+        "title_type": true,
+        "colour": "#ffffff",
+        "button_one_style": "button-3",
+        "button_two_style": "button-1",
+        "background": "",
+        "image": "shopify:\/\/shop_images\/24V_14a58aea-cbff-4274-ab1b-d186a09c1bbe.jpg",
+        "overlay_opacity": 50
+      }
+    },
+    "e2c2ba04-e3ad-44f3-843d-359120a8d3c5": {
+      "type": "gt-collection-more-information",
+      "settings": {
+      }
+    },
+    "94571dc6-04a2-4ee0-b86c-70438c326e7b": {
+      "type": "gt-faqs",
+      "disabled": true,
+      "settings": {
+        "ref": "Coll test",
+        "heading": "",
+        "link": "shopify:\/\/pages\/support"
+      }
+    }
+  },
+  "order": [
+    "ae12fe7f-def7-4f6e-bbcb-397a69f44289",
+    "product-grid",
+    "0ff99e9e-9baf-4365-a9c1-cb10b0fae30e",
+    "e2c2ba04-e3ad-44f3-843d-359120a8d3c5",
+    "94571dc6-04a2-4ee0-b86c-70438c326e7b"
+  ]
+}

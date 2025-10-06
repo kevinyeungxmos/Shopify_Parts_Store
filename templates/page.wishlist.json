@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "gt-wishlist-page",
+      "settings": {
+        "title": "My Wishlist",
+        "fallback_text": "Your wishlist is empty.",
+        "link_text": "Continue shopping",
+        "link_url": "\/collections\/all"
+      }
+    },
+    "c2e09292-e9d2-4715-b2f7-63d00a9b9485": {
+      "type": "gt-recently-viewed",
+      "settings": {
+        "collection": "bestsellers"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "c2e09292-e9d2-4715-b2f7-63d00a9b9485"
+  ]
+}

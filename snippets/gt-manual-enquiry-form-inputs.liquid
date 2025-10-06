@@ -1,0 +1,39 @@
+{%- liquid
+  # Locales
+  assign name = "templates.contact.form.name" | t | default: "Full Name*"
+  assign name_placeholder = "templates.contact.form.name_placeholder" | t | default: "John Doe"
+  assign email = "templates.contact.form.email" | t | default: "Email*"
+  assign email_placeholder = "templates.contact.form.email_placeholder" | t | default: "example@email.com"
+  assign model = "templates.contact.form.model" | t | default: "Model Number*"
+  assign model_placeholder = "templates.contact.form.model_placeholder" | t | default: "Model Number"
+  assign question = "templates.contact.form.question" | t | default: "Question*"
+  assign question_placeholder = "templates.contact.form.question_placeholder" | t | default: "How can we help?"
+  assign upload = "templates.contact.form.upload" | t | default: "Upload"
+-%}
+
+<div id="manual-enquiry-form-inputs" class="enquiry-form-inputs" data-form-type="5">
+	<div class="full-name input-group">
+		<label for="full-name">{{ name }}</label>
+		<input type="text" name="contact[full_name]" id="full-name" placeholder="{{ name_placeholder }}" required>
+	</div>
+
+	<div class="email input-group">
+		<label for="email">{{ email }}</label>
+		<input type="email" name="contact[email]" id="email" placeholder="{{ email_placeholder }}" required>
+	</div>
+
+	<div class="model input-group">
+		<label for="model">{{ model }}</label>
+		<input type="text" name="contact[model]" id="model" placeholder="{{ model_placeholder }}" required>
+	</div>
+
+	<div class="question input-group">
+		<label for="question">{{ question }}</label>
+		<textarea name="contact[question]" rows="4" id="question" placeholder="{{ question_placeholder }}" required></textarea>
+	</div>
+
+	<div class="upload input-group">
+		<label for="upload">{{ upload }}</label>
+		<input type="file" id="upload" name="upload" multiple>
+	</div>
+</div>

@@ -1,0 +1,113 @@
+{% comment %}
+
+    * This snippet generates an enquiry form based on form type chosen.
+
+    * PARAMETER:
+        - FORM_TYPE: general, order, return, invoice, manual, spare_part, warranty, product_questions.
+
+{% endcomment %}
+
+{%- liquid
+  # Locales
+  assign required = "templates.contact.form.required" | t | default: "* Required fields"
+  assign nature = "templates.contact.form.nature" | t | default: "Nature of enquiry"
+  assign enquiry = "templates.contact.form.enquiry" | t | default: "enquiry"
+  assign error = "accessibility.error" | t | default: "Error, please try again"
+  assign success = "templates.contact.form.post_success" | t | default: "Thanks for contacting us. We'll get back to you as soon as possible."
+  assign agree = "general.checkboxes.marketing" | t | default: "Agree to receiving marketing material wording Lorem ipsum dolor sit amet"
+  assign send = "templates.contact.form.send" | t | default: "Send message"
+  assign terms = "general.checkboxes.tc" | t
+  assign privacy_policy = "general.checkboxes.pp" | t
+
+-%}
+
+{% assign form_types = 'templates.contact.form.form_types' | t | split: ", " %}
+
+{{ 'section-gt-form.min.css' | asset_url | stylesheet_tag }}
+
+<aside class="gt-contact-form-aside {% if center_form == true %}center-form{% endif %}">
+	<div class="gt-contact-form-wrapper">
+
+		<div class="form-type input-group">
+			<div class="required-label">
+				<label for="enquiry-type">{{ nature }}</label>
+				<span>{{ required }}</span>
+			</div>
+			<div class="select-input">
+				<select name="enquiry[type]" id="enquiry-type">
+					{% for type in form_types %}
+						<option value="{{ forloop.index }}" {% if form_type == type %}selected{% endif %}>
+							{{ type | replace: '-', ' ' | capitalize }} {{ enquiry }}
+						</option>
+					{% endfor %}
+				</select>
+				<svg xmlns="http://www.w3.org/2000/svg" class="arrow" width="15.403" height="8.806" viewBox="0 0 15.403 8.806">
+					<path id="Icon_ionic-ios-arrow-back" d="M6.152,7.7.323,1.876A1.1,1.1,0,0,1,1.882.322l6.6,6.6a1.1,1.1,0,0,1,.032,1.518L1.887,15.082A1.1,1.1,0,0,1,.328,13.528Z" transform="translate(15.403) rotate(90)"></path>
+				</svg>
+			</div>
+		</div>
+
+		{% form 'contact', class: 'contact--form main-contact-form' %}
+
+			<div id="main-contact-form-text" data-submit-success="{{ success }}" data-submit-failure="{{ error }}"></div>
+			{%- if form.posted_successfully? -%}
+                <div class="form-status form-success" autofocus>
+                    <svg width="50px" height="50px" aria-hidden="true" focusable="false" role="presentation" viewBox="0 0 13 13">
+                    <path d="M6.5 12.35C9.73087 12.35 12.35 9.73086 12.35 6.5C12.35 3.26913 9.73087 0.65 6.5 0.65C3.26913 0.65 0.65 3.26913 0.65 6.5C0.65 9.73086 3.26913 12.35 6.5 12.35Z" fill="#428445" stroke="white" stroke-width="0.7"/>
+                    <path d="M5.53271 8.66357L9.25213 4.68197" stroke="white"/>
+                    <path d="M4.10645 6.7688L6.13766 8.62553" stroke="white">
+                    </svg>
+                    <span class="form-success--text">
+                    {{ 'templates.contact.form.post_success' | t }}
+                    </span>
+                </div>
+            {%- endif -%}
+			{% liquid
+				render 'gt-general-enquiry-form-inputs'
+				render 'gt-order-enquiry-form-inputs'
+				render 'gt-return-enquiry-form-inputs'
+				render 'gt-invoice-enquiry-form-inputs'
+				render 'gt-manual-enquiry-form-inputs'
+				render 'gt-spare-part-enquiry-form-inputs'
+				render 'gt-warranty-enquiry-form-inputs'
+				render 'gt-product-questions-enquiry-form-inputs'
+			%}
+
+		<!--	<p>{{ terms }} <a href="/policies/privacy-policy">{{ privacy_policy }}</a></p>
+
+			{% render 'gt-custom-checkbox',
+				name: 'contact[marketing]',
+				label: agree,
+				required: false
+			%} -->
+
+			<div class="input-group">
+				<input type="submit" class="button-1" value="{{ send }}">
+			</div>
+<input type="hidden" name="store_domain" value="">
+		{% endform %}
+	</div>
+</aside>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  function getDomainTLD(url) {
+    // Extract the top-level domain (TLD) from the given URL
+    const matches = url.match(/:\/\/(www\.)?(.+?)\//);
+    if (matches && matches.length > 2) {
+      const domainParts = matches[2].split('.');
+      return domainParts.length > 1 ? domainParts[domainParts.length - 1] : 'default';
+    }
+    return 'default';
+  }
+
+  // Use the current page URL to determine the TLD
+  const tld = getDomainTLD(window.location.href);
+  
+  // Assuming your store structure uses TLD to differentiate regions/languages
+  document.querySelector('input[name="store_domain"]').value = `greenworkstools.${tld}`;
+});
+
+</script>
+                      
+<script src="{{ 'gt-enquiry-form.js' | asset_url }}" defer></script>

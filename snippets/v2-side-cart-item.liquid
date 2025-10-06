@@ -1,0 +1,99 @@
+<div 
+    class="item" 
+    data-variant-id="{{ item.variant_id }}" 
+    data-product-id="{{ item.product_id }}"
+    {% if item.variant.product.metafields.product_data.restricted_delivery == true or item.variant.metafields.variant_data.restricted_shipping == true %}
+        restricted-item
+    {% endif %}
+>
+
+    <div class="img-wrapper">
+
+        {%- if item.image -%}
+
+            {{ item | image_url: width: 94, height: 94 | image_tag: srcset: nil }}
+
+        {%- else -%}
+
+            {{ 'product-1' | placeholder_svg_tag }}
+
+        {%- endif -%}
+
+    </div> 
+
+    <div class="info-wrapper">
+
+        <div class="top">
+
+            <div>
+
+                <a href="{{ item.url }}" aria-label="Link to {{ item.product.title }}"><p>{{ item.product.title | capitalize }}</p></a>
+
+                {% render 'v2-cart-item-remove' item: item %}
+
+            </div>
+
+        </div>
+
+        {%- unless item.product.has_only_default_variant -%}
+
+            <div class="mid">
+
+                {{ item.variant.title }}
+
+            </div>
+
+        {%- endunless -%}
+
+        {%- if item.properties != blank -%}
+            <ul>
+            {%- for property in item.properties -%}
+                {% assign first_char = property[0] | slice: 0 %}
+                {%- unless first_char == "_" -%}
+                    <li
+                        line_item_property
+                        data-key="{{ property[0] }}"
+                        data-value="{{ property[1] }}"
+                    >
+                        <strong>{{ property[0] }}:</strong> {{ property[1] }}
+                    </li>
+                {%- else -%}
+                    <li
+                        class="visually-hidden"
+                        line_item_property
+                        data-key="{{ property[0] }}"
+                        data-value="{{ property[1] }}"
+                    >
+                        <strong>{{ property[0] }}:</strong> {{ property[1] }}
+                    </li>
+                {%- endunless -%}
+            {%- endfor -%}
+            </ul>
+        {%- endif -%}
+
+        <div class="quantity">
+
+            {% render 'v2-quantity-selector-cart' item: item %}
+
+        </div>
+
+        <div class="bottom">
+
+            <span class="total.title">{{ 'side_cart.side_cart_buttons_and_tabs.subtotal' | t }}</span>
+
+            <span>{{ item.final_line_price | money }}</span>
+
+        </div>  
+
+    </div>
+
+    {% if item.variant.product.metafields.product_data.restricted_delivery == true or item.variant.metafields.variant_data.restricted_shipping == true %}
+        <div class="restricted" restricted-cart-item-warning>
+            <img src="{{ 'package-x.svg' | asset_url }}" width="30" height="30" alt="Restricted warning icon">
+            <div>
+                This item has restricted shipping
+            </div>
+        </div>
+    {% endif %}
+
+</div>

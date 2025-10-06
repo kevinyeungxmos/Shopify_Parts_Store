@@ -1,0 +1,39 @@
+@import '../../../scss/breakpoints.scss';
+
+#predictive-search-results {
+    .result_amount {
+        text-align: center;
+    }
+    .search-wrapper {
+        display: grid;
+        grid-template-columns: 4fr 1fr;
+        gap: 30px;
+        @include to-sm() {
+            grid-template-columns: 1fr;
+            grid-auto-flow:dense;
+        }
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 10px;
+            @include to-sm() {
+                grid-template-columns: 1fr 1fr;
+            }
+            @include to-xs() {
+                grid-template-columns: 1fr;
+            }
+        }
+        .search-sidebar-container {
+            > div {
+                margin: 10px 0;
+                a {
+                    font-weight: 700;
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+    }
+}

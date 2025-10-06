@@ -1,0 +1,402 @@
+{{ 'section-sf-contact-us-form.min.css' | asset_url | stylesheet_tag }}
+
+<div class="page-width">
+<div class="dropdown-wrapper">
+<div class="dropdown" >
+        <div class="dropdown-select" data-default-locale="{{ request.locale.iso_code }}" data-value="">
+            <span class="select">{{ 'custom.sf_form.select_language' | t }}</span>
+            <i class="arrow">&#9660;</i>
+        </div>
+        <div class="dropdown-list">                         
+                    <div class="dropdown-option" data-value="English">English</div>
+                    <div class="dropdown-option" data-value="Français">Français</div>            
+                    <div class="dropdown-option" data-value="Deutsch">Deutsch</div>
+                    <div class="dropdown-option" data-value="Italiano">Italiano</div>
+        </div>
+</div>
+</div>
+</div>
+
+{%- if request.host == 'staging-gweu.myshopify.com' and section.settings.show_english -%}
+  <!doctype html>
+  <html lang="{{ request.locale.iso_code }}">
+    <head>
+      <meta charset="UTF-8">
+    </head>
+    <body>
+      <div class="page-width">
+        <div class="contact product-registration-form mt-12 mb-12" id="form-wrapper">
+          <!-- This div is where the component gets inserted to the DOM -->
+          <div id="embedder" data-locale="english"></div>  
+
+       <script src="https://greenworkstools123--full.sandbox.my.salesforce-sites.com/eucaseform/lightning/lightning.out.js"></script>
+       
+      </div>
+      </div>
+    </body>
+  </html>
+{%- endif -%}
+
+{%- if request.host == 'greenworkstools.eu' and section.settings.show_english -%}
+  <!doctype html>
+  <html lang="{{ request.locale.iso_code }}">
+    <head>
+      <meta charset="UTF-8">
+    </head>
+    <body>
+      <div class="page-width">
+        <div class="contact product-registration-form mt-12 mb-12" id="form-wrapper">
+          <!-- This div is where the component gets inserted to the DOM -->
+          <div id="embedder" data-locale="english"></div>
+       
+
+      <script src="https://greenworkstools123.my.salesforce-sites.com/eucaseform/lightning/lightning.out.js" id="esw-sf"></script>
+      <script id="light-sf">
+       
+      </script>
+        </div>
+      </div>
+    </body>
+  </html>
+{%- endif -%}
+
+{%- if request.host == 'greenworkstools.fr' and section.settings.show_french -%}
+  <!doctype html>
+  <html lang="{{ request.locale.iso_code }}">
+    <head>
+      <meta charset="UTF-8">
+    </head>
+    <body>
+      <div class="page-width">
+        <div class="contact product-registration-form mt-12 mb-12" id="form-wrapper">
+          <!-- This div is where the component gets inserted to the DOM -->
+          <div id="embedder" data-locale="french"></div>
+        
+      <script src="https://greenworkstools123.my.salesforce-sites.com/eucaseformfr/lightning/lightning.out.js" id="esw-sf"></script>
+    
+     </div>
+      </div>
+    </body>
+  </html>
+{%- endif -%}
+
+{%- if request.host == 'greenworkstools.de' and section.settings.show_german -%}
+  <!doctype html>
+  <html lang="{{ request.locale.iso_code }}">
+    <head>
+      <meta charset="UTF-8">
+    </head>
+    <body>
+      <div class="page-width">
+        <div class="contact product-registration-form mt-12 mb-12" id="form-wrapper">
+          <!-- This div is where the component gets inserted to the DOM -->
+          <div id="embedder" data-locale="german"></div>
+      <script src="https://greenworkstools123.my.salesforce-sites.com/eucaseformde/lightning/lightning.out.js" id="esw-sf"></script>
+    
+      </div>
+      </div>
+    </body>
+  </html>
+{%- endif -%}
+{%- if request.host == 'greenworkstools.it' and section.settings.show_italian -%}
+  <!doctype html>
+  <html lang="{{ request.locale.iso_code }}">
+    <head>
+      <meta charset="UTF-8">
+    </head>
+    <body>
+      <div class="page-width">
+        <div class="contact product-registration-form mt-12 mb-12" id="form-wrapper">
+          <!-- This div is where the component gets inserted to the DOM -->
+          <div id="embedder" data-locale="italian"></div>
+       
+      <script src="https://greenworkstools123.my.salesforce-sites.com/eucaseformit/lightning/lightning.out.js" id="esw-sf"></script>
+       </div>
+      </div>
+    </body>
+  </html>
+{%- endif -%}
+{%- if request.host == 'greenworkstools.se' and section.settings.show_swedish -%}
+  <!doctype html>
+  <html lang="{{ request.locale.iso_code }}">
+    <head>
+      <meta charset="UTF-8">
+    </head>
+    <body>
+      <div class="page-width">
+        <div class="contact product-registration-form mt-12 mb-12" id="form-wrapper">
+          <!-- This div is where the component gets inserted to the DOM -->
+          <div id="embedder" data-locale="swedish"></div>
+        
+      <script src="https://greenworkstools123.my.salesforce-sites.com/eucaseformse/lightning/lightning.out.js" id="esw-sf"></script>
+      
+       </div>
+      </div>
+    </body>
+  </html>
+{%- endif -%}
+
+  
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const select = document.querySelector('.dropdown-select');
+    const list = document.querySelector('.dropdown-list');
+    const arrow = document.querySelector('.arrow');
+    const displayText = document.querySelector('.select');
+    const scriptEl = document.querySelector('#esw-sf');
+    const formWrapper = document.querySelector('#form-wrapper');
+    const lightScript = document.querySelector('#light-sf');
+    const embedder = formWrapper.querySelector('#embedder');  
+    const cookieName = 'selected-sf-language';
+
+    select.addEventListener('click', function() {
+        list.classList.toggle('show');
+        arrow.classList.toggle('rotate');
+    });
+
+    function renderEnglish(){
+      return(
+        $Lightning.use("c:embeddedShopifyCaseForm",    // name of the Lightning app
+            function() {
+                $Lightning.createComponent(
+                    "c:embeddedCaseForm", // name of the LWC form
+                    { },
+                    "embedder",   // the id of the DOM location to insert the component
+                    function(cmp) {}
+                );
+            },
+            'https://greenworkstools123.my.salesforce-sites.com/eucaseform'  // Site endpoint
+        )
+      )
+    }
+
+    function renderFrench(){
+      return (
+         $Lightning.use("c:embeddedShopifyCaseFormFR",    // name of the Lightning app
+                function() {                
+                    $Lightning.createComponent(
+                        "c:embeddedCaseFormFR", // name of the LWC form
+                        { },             
+                        "embedder",   // the id of the DOM location to insert the component
+                        function(cmp) {}
+                    );
+                },
+                'https://greenworkstools123.my.salesforce-sites.com/eucaseformfr'  // Site endpoint
+          )
+      )
+    }
+
+  function renderItalian(){
+    return(
+       $Lightning.use("c:embeddedShopifyCaseFormIT",    // name of the Lightning app
+                function() {                
+                    $Lightning.createComponent(
+                        "c:embeddedCaseFormIT", // name of the LWC form
+                        { },             
+                        "embedder",   // the id of the DOM location to insert the component
+                        function(cmp) {}
+                    );
+                },
+                'https://greenworkstools123.my.salesforce-sites.com/eucaseformit'  // Site endpoint
+            )
+    )
+  }
+
+  function renderGerman(){
+    return(
+     $Lightning.use("c:embeddedShopifyCaseFormDE",    // name of the Lightning app
+                function() {                
+                    $Lightning.createComponent(
+                        "c:embeddedCaseFormDE", // name of the LWC form
+                        { },             
+                        "embedder",   // the id of the DOM location to insert the component
+                        function(cmp) {}
+                    );
+                },
+                'https://greenworkstools123.my.salesforce-sites.com/eucaseformde'  // Site endpoint
+            )
+    )
+  }
+
+  function renderSwedish(){
+    return(
+     $Lightning.use("c:embeddedShopifyCaseFormSE",    // name of the Lightning app
+                function() {                
+                    $Lightning.createComponent(
+                        "c:embeddedCaseFormSE", // name of the LWC form
+                        { },             
+                        "embedder",   // the id of the DOM location to insert the component
+                        function(cmp) {}
+                    );
+                },
+                'https://greenworkstools123.my.salesforce-sites.com/eucaseformse'  // Site endpoint
+            )
+    )
+  }
+
+/**
+ * Sets a cookie.
+ * @param {string} name - Name for the cookie.
+ * @param {string} value - Value for the cookie.
+ * @param {number} minutes - Number of days until the cookie should expire.
+ */
+function setCookie(name, value, minutes) {
+  let expires = '';
+
+  if (minutes) {
+    const date = new Date();
+    date.setTime(date.getTime() + (minutes * 15 * 60 * 1000));
+    expires = `; expires=${date.toUTCString()}`;
+  }
+
+  document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}${expires}; path=/; SameSite=None; Secure`;
+}
+
+ /**
+ * Gets the value of a cookie (if it exists).
+ * @param {string} name - Name of the cookie.
+ * @returns {?string}
+ */
+function getCookie(name) {
+  const cookieString = `; ${document.cookie}`;
+  const cookies = cookieString.split(`; ${name}=`);
+
+  if (cookies.length === 2) {
+    return cookies.pop().split(';').shift();
+  }
+
+  return null;
+}
+
+  if(select.dataset.defaultLocale === "en" && !getCookie(cookieName)){
+    console.log('default is english, no cookie set,  fire english code');
+    renderEnglish()
+  }else if(select.dataset.defaultLocale === "fr" && !getCookie(cookieName)){
+    console.log('french default and no cookie, fire french code by default');
+    renderFrench()
+  }else if(select.dataset.defaultLocale === "it" && !getCookie(cookieName)){
+    console.log('italian default and no cookie, fire italian code by default');
+    renderItalian()
+  }else if(select.dataset.defaultLocale === "sv" && !getCookie(cookieName)){
+    console.log('swedish default and no cookie, fire swedish by default');
+    renderSwedish()
+  }else if(select.dataset.defaultLocale === "de" && !getCookie(cookieName)){
+    console.log('german default and no cookie, fire german by default');
+    renderGerman()
+  }else if(getCookie(cookieName) === "Fran%C3%A7ais"){
+    console.log('french cookie found, render french code instead with function !!');
+    select.dataset.value = 'Français'
+    displayText.textContent = 'Français';
+    renderFrench()
+  }else if(getCookie(cookieName) === "Italiano"){
+    console.log('italian cookie found, render french code instead with function !!');
+    select.dataset.value = getCookie(cookieName)
+    displayText.textContent = getCookie(cookieName);
+    renderItalian()
+  }else if(getCookie(cookieName) === "Deutsch"){
+    console.log('german cookie found, render german code with function !!');
+    select.dataset.value = getCookie(cookieName)
+    displayText.textContent = getCookie(cookieName);
+    renderGerman()
+  }else if(getCookie(cookieName) === "Svenska"){
+    console.log('swedish cookie found, render swedish code with function !!');
+    select.dataset.value = getCookie(cookieName)
+    displayText.textContent = getCookie(cookieName);
+    renderSwedish()
+  }else if(getCookie(cookieName) === "English"){
+    console.log('english cookie found, render english with function !!');
+    select.dataset.value = getCookie(cookieName);
+    displayText.textContent = getCookie(cookieName);
+    renderEnglish()
+  }else{
+    console.log('this is not a case, something is wrong !! please inspect the code.')
+  }
+    
+
+    document.querySelectorAll('.dropdown-option').forEach(option => {
+        option.addEventListener('click', function() {
+            displayText.textContent = this.textContent;
+          
+          if(!getCookie(cookieName)){
+             setCookie(cookieName, this.dataset.value, 1);
+             console.log('cookie set, check log !!');
+            
+             window.location.reload();
+          }else if(getCookie(cookieName) !== this.dataset.value){
+            setCookie(cookieName, this.dataset.value, 1);
+            console.log('changed the cookie value cos it was not the same');
+            window.location.reload();
+          }else{
+            console.log('do nothing !');
+          }
+          
+          
+        });
+    });
+});
+</script>
+
+
+{% schema %}
+{
+  "name": "Multilingual SF Form",
+  "tag": "section",
+  "class": "test-form",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Salesforce Form",
+      "info": "The form will default show the english form and will show the other forms once the checkboxes here are checked as per the domain. It shows the form automatically based on domain."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Section Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_english",
+      "label": "Turn on English Language ?",
+      "info": "This will only turn on/off the form on english site.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_french",
+      "label": "Show French Language ?",
+      "info": "Enabling this will display the form on french domain.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_german",
+      "label": "Show German Language ?",
+      "info": "Enabling this will display the form on german domain.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_italian",
+      "label": "Show Italian Language ?",
+      "info": "Enabling this will display the form on italian domain.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_swedish",
+      "label": "Show Swedish Language ?",
+      "info": "Enabling this will display the form on swedish locale.",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Test Form SF",
+      "settings": {
+        "title": "Test Form SF"
+      }
+    }
+  ]
+}
+{% endschema %}

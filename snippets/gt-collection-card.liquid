@@ -1,0 +1,38 @@
+{%- assign coll_text = 'products.product.collection' | t -%}
+{%- assign alt = collection.title | append: coll_text -%}
+
+<div class="collection-card">
+    <a href="{{ collection.url }}" aria-label="Link to {{ collection.title }}">
+        <div class="img-wrap" {% if bg_color != '' or bg_color != 'rgba(0,0,0,0)' %}style="background-color:{{ bg_color }};"{% endif %}>
+            {% if collection.featured_image != blank %}
+                {% if above_fold == true %}
+                    {% if collection.metafields.collection_data.thumbnail_image != blank %}
+                        {{ collection.metafields.collection_data.thumbnail_image | image_url: width: 200 | image_tag: alt: alt, fetchpriority: "high", loading: "eager", preload: true }}
+                    {% else %}
+                        {{ collection.featured_image | image_url: width: 200 | image_tag: alt: alt, fetchpriority: "high", loading: "eager", preload: true }}
+                    {% endif %}
+                    
+                {% else %}
+                    {% if collection.metafields.collection_data.thumbnail_image != blank %}
+                        {{ collection.metafields.collection_data.thumbnail_image | image_url: width: 200 | image_tag: alt: alt, loading: "lazy", decoding: "async" }}
+                    {% else %}
+                        {{ collection.featured_image | image_url: width: 200 | image_tag: alt: alt, loading: "lazy", decoding: "async" }}
+                    {% endif %}
+                    
+                {% endif %}  
+            {% else %}
+                {% if settings.collection_fallback != blank %}
+                    {% if above_fold == true %}
+                        {{ settings.collection_fallback | image_url: width: 200 | image_tag: fetchpriority: "high", loading: "eager", alt: "Collection placeholder image" }}
+                    {% else %}
+                        {{ settings.collection_fallback | image_url: width: 200 | image_tag: loading: "lazy", decoding: "async", alt: "Collection placeholder image" }}
+                    {% endif %}
+                {% else %}
+                    {{ 'collection-6' | placeholder_svg_tag }}
+                {% endif %}
+                
+            {% endif %}
+        </div>
+        <div class="heading-sm body-font title" {% if text_color != '' or text_color != 'rgba(0,0,0,0)' %}style="color: {{ text_color }}"{% endif %}>{{ collection.title }}</div>
+    </a>
+</div>

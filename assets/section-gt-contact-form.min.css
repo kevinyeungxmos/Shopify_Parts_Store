@@ -1,0 +1,99 @@
+.contact-form .contact-form-wrapper {
+  display: flex;
+}
+@media only screen and (max-width: 767.98px) {
+  .contact-form .contact-form-wrapper {
+    flex-direction: column;
+  }
+}
+.contact-form .contact-form-wrapper > div {
+  box-sizing: border-box;
+  padding: 50px 0 50px 50px;
+  width: 50%;
+}
+@media only screen and (max-width: 767.98px) {
+  .contact-form .contact-form-wrapper > div {
+    width: 100%;
+    padding: 50px 0px;
+  }
+}
+.contact-form .contact-form-wrapper .contact-details {
+  padding: 50px 0 150px;
+  position: relative;
+}
+@media only screen and (min-width: 768px) {
+  .contact-form .contact-form-wrapper .contact-details {
+    padding-right: 75px;
+  }
+}
+@media only screen and (min-width: 992px) {
+  .contact-form .contact-form-wrapper .contact-details {
+    padding-right: 100px;
+  }
+}
+@media only screen and (min-width: 1200px) {
+  .contact-form .contact-form-wrapper .contact-details {
+    padding-right: 140px;
+  }
+}
+.contact-form .contact-form-wrapper .contact-details .contact-block {
+  margin-bottom: 20px;
+}
+.contact-form .contact-form-wrapper .contact-details .contact-block h1 {
+  margin-bottom: 10px;
+  font-size: 40px;
+}
+.contact-form .contact-form-wrapper .contact-details .contact-block div {
+  line-height: 1.4;
+}
+.contact-form .contact-form-wrapper .contact-details .contact-block a {
+  line-height: normal;
+}
+.contact-form .contact-form-wrapper .contact-details .contact-block.details ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-form .contact-form-wrapper .contact-details .contact-block.details ul li {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+.contact-form .contact-form-wrapper .contact-details .contact-block.details ul li:last-of-type {
+  margin-bottom: 0;
+}
+.contact-form .contact-form-wrapper .contact-details .contact-block.details ul li svg {
+  width: 20px;
+  margin-right: 15px;
+  fill: var(--primary-color);
+}
+.contact-form .contact-form-wrapper .contact-details .contact-block button {
+  font-weight: bold;
+}
+.contact-form .contact-form-wrapper .contact-details .contact-banner-image {
+  position: absolute;
+  bottom: 0;
+  width: 110%;
+  left: -5%;
+}
+@media only screen and (min-width: 768px) {
+  .contact-form .contact-form-wrapper .contact-details .contact-banner-image {
+    bottom: 50px;
+  }
+}
+.contact-form .contact-form-wrapper .contact-details .contact-banner-image img {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: auto;
+  max-height: 222px;
+}
+@media only screen and (min-width: 768px) {
+  .contact-form .contact-form-wrapper .contact-details .contact-banner-image img {
+    width: 100%;
+    max-height: none;
+  }
+}
+.contact-form .contact-form-wrapper .contact-details .contact-block-wrapper {
+  display: flex;
+  gap: 30px;
+}

@@ -1,0 +1,12 @@
+{% capture modalContent %}
+
+    <h1> Title</h1>
+    <p> This is and example popup</p>
+
+{% endcapture %}
+
+<button class="button-" data-modal-trigger="example-fab">
+    {% render 'v2-icon', icon: 'touch-app' %}
+</button>
+
+{% render 'v2-modal-generator', name: 'example-fab', content: modalContent %}

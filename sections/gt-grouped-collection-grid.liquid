@@ -1,0 +1,66 @@
+{{ 'section-gt-grouped-collection-grid.min.css' | asset_url | stylesheet_tag }}
+
+{% assign parent_coll_objects = shop.metaobjects.parent_collection_group.values %}
+
+
+{% for parent_coll_object in parent_coll_objects %}
+    {% assign parent_coll = parent_coll_object.parent_collection %}
+    {% assign children = parent_coll_object.child_collections %}
+    {% assign mod = forloop.index | modulo: 2 %}
+    <div class="collection-block {% if mod == 0 %}dark{% else %}light{% endif %}">
+        <div class="page-width">
+            <div class="parent-collection  {% if parent_coll.value.description.size > 200 %} read-more-qf {% endif %}">
+                <div class="heading-lg">{{ parent_coll.value.title }}</div>
+                {% if parent_coll.value.description != blank %}
+                    {% if parent_coll.value.description.size > 200 %}
+                        <div class="description excerpt">{{ parent_coll.value.description | slice: 0, 200 | append: '...' }}</div>
+                        <div class="description full hidden">{{ parent_coll.value.description }}</div>
+                    {% else %}
+                        <div class="description">{{ parent_coll.value.description }}</div>
+                    {% endif %}
+                    {% if parent_coll.value.description.size > 200 %}
+                        <div class="coll-read-more" aria-label="Read more">{{ 'sections.collection_list.read_more' | t }}</div>
+                    {% endif %}
+                {% endif %}
+                <a href="{{ parent_coll.value.url }}" class="button-1">{{ 'sections.collection_list.shop' | t }} {{ parent_coll.value.title }}</a>
+            </div>
+            <div class="children-container">
+                {%- if forloop.first -%}
+                    {% for child in children.value %}
+                        <div class="child-collection">
+                            {% render 'gt-collection-card', collection: child, swiper: false, above_fold: true %}
+                        </div>
+                    {% endfor %}
+                {%- else -%}
+                    {% for child in children.value %}
+                        <div class="child-collection">
+                            {% render 'gt-collection-card', collection: child, swiper: false, above_fold: false %}
+                        </div>
+                    {% endfor %}
+                {%- endif -%}
+            </div>
+        </div>
+    </div>
+    
+{% endfor %}
+
+
+<script src="{{ 'gt-grouped-collection-grid.min.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+    "name": "GT Collection Grid",
+    "tag": "section",
+    "class": "grouped-collection-grid",
+    "settings": [
+    ],
+    "presets": [
+        {
+            "name": "GT Collection Grid"
+        }
+    ],
+    "enabled_on": {
+      "templates": ["list-collections"]
+    }
+}
+{% endschema %}

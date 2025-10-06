@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "gt-page",
+      "settings": {
+        "hide_breadcrumbs": false,
+        "hide_title": false
+      }
+    },
+    "srklr_battery_form_aTkVzG": {
+      "type": "srklr-battery-form",
+      "settings": {
+        "srklr-form-url": "https:\/\/srklr.greenworkstools.com\/robot\/form?title={{ page.title }}",
+        "srklr-form-id": "robot-form"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "srklr_battery_form_aTkVzG"
+  ]
+}

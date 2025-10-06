@@ -1,0 +1,156 @@
+{% comment %} 
+    Description: 
+    - Stores all css variables
+{% endcomment %}
+
+
+{% style %}
+        
+    :root {
+        /* FONTS - START */
+        --font-body-family: {{ settings.body_font.family }}, {{ settings.body_font.fallback_families }};
+        --font-body-style: {{ settings.body_font.style }};
+        --font-body-weight: {{ settings.body_font.weight }};
+        --font-body-weight-bold: {{ settings.body_font.weight | plus: 300 | at_most: 1000 }};
+
+        --font-heading-family: {{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families }};
+        --font-heading-style: {{ settings.heading_font.style }};
+        --font-heading-weight: {{ settings.heading_font.weight }};
+
+
+        --font-subheading-family: {{ settings.subheading_font.family }}, {{ settings.subheading_font.fallback_families }};
+        --font-subheading-style: {{ settings.subheading_font.style }};
+        --font-subheading-weight: {{ settings.subheading_font.weight }};
+        /* FONTS - END */
+
+        /* TYPOGRAPHY - START */
+
+        --heading-color: {{ settings.heading_color }};
+
+
+        --heading-sm: {{ settings.heading_sm_size }}px;
+        --heading-md: {{ settings.heading_md_size }}px;
+        --heading-lg: {{ settings.heading_lg_size }}px;
+
+        --heading-md-tablet: {{ settings.heading_md_size_tablet }}px;
+        --heading-lg-tablet: {{ settings.heading_lg_size_tablet }}px;
+
+        --heading-md-mobile: {{ settings.heading_md_size_mobile }}px;
+        --heading-lg-mobile: {{ settings.heading_lg_size_mobile }}px;
+
+        /* TYPOGRAPHY - END */
+
+
+
+        /* LAYOUT - START */
+        --page-width: {{ settings.page_width }}px;
+
+        --spacing-sections-desktop: {{ settings.spacing_sections }}px;
+        --spacing-sections-mobile: {% if settings.spacing_sections < 24 %}{{ settings.spacing_sections }}{% else %}{{ settings.spacing_sections | times: 0.7 | round | at_least: 20 }}{% endif %}px;
+        /* LAYOUT - END */
+
+        /* COLORS - START */
+        --primary-color: {{ settings.theme_primary_color }};
+        --secondary-color: {{ settings.theme_secondary_color }};
+        --accent-1-color: {{ settings.theme_accent_1_color }};
+        --accent-2-color: {{ settings.theme_accent_2_color }};
+
+        --text-primary-color: {{ settings.text_main_color }};
+        --text-alternate-color: {{ settings.text_alternate_color }};
+        /* COLORS - END */
+
+
+        /* BUTTONS - START */
+        --button-h-padding: {{ settings.button_h_padding }}px;
+        --button-v-padding: {{ settings.button_v_padding }}px;
+
+        --button-font-size: {{ settings.button_font_size }}px;
+        --button-transition: {{ settings.button_transition }}s ease;
+
+        --button-1-color: {{ settings.button_1_color }};
+        --button-1-text-color: {{ settings.button_1_text_color }};
+        --button-1-radius: {{ settings.button_1_radius }}px;
+        --button-1-border-color: {{ settings.button_1_border_color }};
+
+        --button-1-hover-color: {{ settings.button_1_hover_color }};
+        --button-1-hover-text-color: {{ settings.button_1_hover_text_color }};
+        --button-1-hover-radius: {{ settings.button_1_hover_radius }}px;
+        --button-1-hover-border-color: {{ settings.button_1_hover_border_color }};
+
+
+        --button-2-color: {{ settings.button_2_color }};
+        --button-2-text-color: {{ settings.button_2_text_color }};
+        --button-2-radius: {{ settings.button_2_radius }}px;
+        --button-2-border-color: {{ settings.button_2_border_color }};
+
+
+        --button-2-hover-color: {{ settings.button_2_hover_color }};
+        --button-2-hover-text-color: {{ settings.button_2_hover_text_color }};
+        --button-2-hover-radius: {{ settings.button_2_hover_radius }}px;
+        --button-2-hover-border-color: {{ settings.button_2_hover_border_color }};
+
+        --button-3-color: {{ settings.button_3_color }};
+        --button-3-text-color: {{ settings.button_3_text_color }};
+        --button-3-radius: {{ settings.button_3_radius }}px;
+        --button-3-border-color: {{ settings.button_3_border_color }};
+
+
+        --button-3-hover-color: {{ settings.button_3_hover_color }};
+        --button-3-hover-text-color: {{ settings.button_3_hover_text_color }};
+        --button-3-hover-radius: {{ settings.button_3_hover_radius }}px;
+        --button-3-hover-border-color: {{ settings.button_3_hover_border_color }};
+
+        --button-4-color: {{ settings.button_4_color }};
+        --button-4-text-color: {{ settings.button_4_text_color }};
+        --button-4-radius: {{ settings.button_4_radius }}px;
+        --button-4-border-color: {{ settings.button_4_border_color }};
+
+
+        --button-4-hover-color: {{ settings.button_4_hover_color }};
+        --button-4-hover-text-color: {{ settings.button_4_hover_text_color }};
+        --button-4-hover-radius: {{ settings.button_4_hover_radius }}px;
+        --button-4-hover-border-color: {{ settings.button_4_hover_border_color }};
+
+        --button-5-color: {{ settings.button_5_color }};
+        --button-5-text-color: {{ settings.button_5_text_color }};
+        --button-5-radius: {{ settings.button_5_radius }}px;
+        --button-5-border-color: {{ settings.button_5_border_color }};
+
+
+        --button-5-hover-color: {{ settings.button_5_hover_color }};
+        --button-5-hover-text-color: {{ settings.button_5_hover_text_color }};
+        --button-5-hover-radius: {{ settings.button_5_hover_radius }}px;
+        --button-5-hover-border-color: {{ settings.button_5_hover_border_color }};
+
+        --button-6-color: {{ settings.button_6_color }};
+        --button-6-text-color: {{ settings.button_6_text_color }};
+        --button-6-radius: {{ settings.button_6_radius }}px;
+        --button-6-border-color: {{ settings.button_6_border_color }};
+
+
+        --button-6-hover-color: {{ settings.button_6_hover_color }};
+        --button-6-hover-text-color: {{ settings.button_6_hover_text_color }};
+        --button-6-hover-radius: {{ settings.button_6_hover_radius }}px;
+        --button-6-hover-border-color: {{ settings.button_6_hover_border_color }};
+
+        /* BUTTONS - END */
+
+
+        /* MOBILE MENU BREAK POINT */
+        --mobile-menu-break-point: {{ settings.mobile_menu_break_point }}px;
+
+
+        /* GLOBAL SECTION PADDING  */
+        --section-padding-s: {{ settings.section_padding_s }}px; 
+        --section-padding-m: {{ settings.section_padding_m }}px; 
+        --section-padding-l: {{ settings.section_padding_l }}px; 
+        /* GLOBAL SECTION PADDING END */
+
+        /* GLOBAL SECTION MARGIN  */
+        --section-margin-s: {{ settings.section_margin_s }}px; 
+        --section-margin-m: {{ settings.section_margin_m }}px; 
+        --section-margin-l: {{ settings.section_margin_l }}px; 
+        /* GLOBAL SECTION MARGIN END */
+    }
+
+{% endstyle %}

@@ -1,0 +1,44 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "gt-main-article",
+      "settings": {}
+    },
+    "2b366ae7-b513-4cb3-b499-1380cac28094": {
+      "type": "gt-article-slider",
+      "settings": {
+        "dark": false,
+        "heading": "Related Articles",
+        "text": "<p>Also browse through our different gardening- and DYI-Blog articles. Discover general tipps that improve your gardening skills and learn helpful things about our tools and how to use them the most efficient way!</p>",
+        "blog": "",
+        "articles_to_show": 10,
+        "anchor_text": ""
+      }
+    },
+    "9e943f21-28f9-41ce-81c8-d5306a48f036": {
+      "type": "gt-featured-products",
+      "disabled": true,
+      "settings": {
+        "collection": "24v",
+        "product_list": [
+          "24v-brad-nailer-tool-only"
+        ],
+        "btn_text": "View Collection"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "2b366ae7-b513-4cb3-b499-1380cac28094",
+    "9e943f21-28f9-41ce-81c8-d5306a48f036"
+  ]
+}

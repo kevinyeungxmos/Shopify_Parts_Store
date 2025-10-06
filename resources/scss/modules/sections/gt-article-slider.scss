@@ -1,0 +1,63 @@
+@import '../../breakpoints.scss';
+
+.article-slider {
+    .light {
+        .article-card-content {
+            background-color: var(--accent-1-color);
+        }
+    }
+    .dark {
+        background-color: var(--accent-1-color);
+        padding-top: var(--spacing-sections-desktop);
+        padding-bottom: var(--spacing-sections-desktop);
+        .article-card-content {
+            background-color: #fff;
+        }
+    }
+    .page-width {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        scroll-margin-top: 100px;
+        .text-content {
+            max-width: 725px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .swiper-container {
+            position: relative;
+            .article--slider {
+                @include to-sm() {
+                    margin-right: -1.5rem;
+                    margin-left: -1.5rem;
+                    padding-left: 1.5rem;
+                    padding-right: 1.5rem;
+                }
+            }
+            .swiper-button-next, .swiper-button-prev {
+                border-radius: 50%;
+                background-color: var(--primary-color);
+                width: 32px;
+                height: 32px;
+                &::after {
+                    color: white;
+                    font-size: 10px !important;
+                }
+                @include to-sm() {
+                    display: none;
+                }
+            }
+            .swiper-button-next {
+                right: -16px;
+            }
+            .swiper-button-prev {
+                left: -16px;
+            }
+        }
+
+        .article-slider-button {
+            margin: 0 auto;
+        }
+    }
+    
+}

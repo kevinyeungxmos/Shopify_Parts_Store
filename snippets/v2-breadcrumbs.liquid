@@ -1,0 +1,72 @@
+{% assign t = template | split: '.' | first %}
+<nav class="breadcrumbs {{ class }}" role="navigation" aria-label="breadcrumbs">
+    <ul>
+        <li>
+            <a href="/" title="Home" aria-label="Link to Home">Home</a>
+        </li>
+
+        {% case t %}
+            {% when 'page' %}
+                <li>
+                    <a href="{{ page.url }}" aria-current="page" aria-label="Link to {{ page.title }}">{{ page.title }}</a>
+                </li>
+
+            {% when 'product' %}
+              {% if product.metafields.custom.product_breadcrumb_title.value != blank %}
+                    <li>
+                        <a href="https://greenworkstools.eu/collections/{{ product.metafields.custom.product_breadcrumb_url.value }}">{{ product.metafields.custom.product_breadcrumb_title.value }}</a>
+                    </li>
+                {% else %}
+                  <li>
+                      <a href="" id="collection-link" aria-label="Link to Collection"></a>
+                  </li>
+                {% endif %}
+                <li>
+                    <a href="{{ product.url }}" aria-current="page" aria-label="Link to {{ product.title }}">{{ product.title }}</a>
+                </li>
+
+            {% when 'collection' %}
+                <li>
+                    <a href="{{ collection.url }}" aria-current="page" aria-label="Link to {{ collection.title }}">{{ collection.title }}</a>
+                </li>
+
+            {% when 'blog' %}
+                {% if current_tags %}
+                    <li>{{ blog.title | link_to: blog.url }}</li>
+                    <li>
+                        {% capture tag_url %}{{ blog.url }}/tagged/{{ current_tags | join: "+" }}{% endcapture %}
+                        <a href="{{ tag_url }}" aria-current="page" aria-label="Link to {{ blog.title }}">{{ current_tags | join: " + " }}</a>
+                    </li> 
+                {% else %}
+                    <li>
+                        <a href="{{ blog.url }}" aria-current="page" aria-label="Link to {{ blog.title }}">{{ blog.title }}</a>
+                    </li>
+                {% endif %}
+
+            {% when 'article' %}
+                <li>{{ blog.title | link_to: blog.url }}</li>
+                <li>
+                    <a href="{{ article.url }}" aria-current="page" aria-label="Link to {{ article.title }}">{{ article.title }}</a>
+                </li>
+
+            {% else %}
+                <li aria-current="page">
+                    <a href="{{ request.path }}" aria-current="page" aria-label="Link to {{ page_title }}">{{ page_title }}</a>
+                </li>
+        {% endcase %}
+    </ul>
+</nav>
+
+<script>
+    window.addEventListener('DOMContentLoaded', function() {
+        var collectionLink = document.getElementById('collection-link');
+        if (collectionLink) {
+            var collectionName = '';
+            {% for collection in product.collections %}
+                collectionName = '{{ collection.title }}';
+            {% endfor %}
+            collectionLink.textContent = collectionName;
+            collectionLink.href = '{{ product.collections.last.url }}';
+        }
+    });
+</script>

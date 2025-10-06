@@ -1,0 +1,8 @@
+{
+  "parent": "collection.shop-by-voltages.json",
+  "context": {
+    "market": "eu"
+  },
+  "sections": {
+  }
+}

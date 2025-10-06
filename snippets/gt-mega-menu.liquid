@@ -1,0 +1,182 @@
+{% comment %} Get market metafield to hide collections in navigation per market {% endcomment %}
+{%- liquid
+    assign hidden_collections = localization.market.metafields.custom.hidden_collections.value
+    if hidden_collections != blank
+        for c in hidden_collections
+            assign col = c.id
+            assign hidden_colls = hidden_colls | append: ', ' | append: col
+        endfor
+    endif
+-%}
+<div class="top-level-links-wrapper">
+    <div class="page-width">
+        <div class="top-level-links">
+            {% for block in section.blocks %}
+                {% case block.type %}
+                    {% when 'mega_menu' %}
+                
+                    <div class="link-group">
+                        
+                        {% if block.settings.menu.links.size > 1 %}
+                            
+                            <a class="top-level-link" {{ menu_item_width }} href="{{ block.settings.link_url }}" aria-label="{% if block.settings.link_title != blank %}{{ block.settings.link_title }}{% else %}{{ block.settings.menu.title }}{% endif %}">
+                                {% if block.settings.link_title != blank %}
+                                    {{ block.settings.link_title }}
+                                {% else %}
+                                    {{ block.settings.menu.title }}
+                                {% endif %}
+                            </a>
+                            
+                            <div class="mega-menu-dropdown_outer-wrapper">
+                            <div class="mega-menu-dropdown page-width {% if block.settings.block_link != blank and block.settings.block_link_two != blank %}two-block{% endif %}">
+                                    
+                                    <nav class="sublinks-container">
+                                        {% for sublink in block.settings.menu.links limit: 9 %}
+                                            {%- assign sub_handle = sublink.object.id | strip -%}
+                                            {%- unless hidden_colls contains sub_handle -%}
+                                                {%- liquid
+                                                    # Reset 
+                                                    assign thumbnail_image = blank
+                                                    
+                                                    # Get Metafield path based on type to access thumbnail
+                                                    assign thumbnail_meta_path = sublink.type | replace: '_link', '_data'
+                                                    assign thumbnail_image = sublink.object.metafields[thumbnail_meta_path].thumbnail_image | image_url: width: 200 | image_tag: loading: 'lazy', decoding: 'async'
+                                                -%}
+                                                <a class="sublink" href="{{ sublink.url }}" aria-label="Link to {{ sublink.title }}">
+                                                    {%- if thumbnail_image != blank -%}
+                                                        <div class="thumb-image">{{- thumbnail_image -}}</div>
+                                                    {%- endif -%}
+                                                    
+                                                {% if block.settings.sub_title == false %}<div class="sublink-text">{{- sublink.title -}}</div>{% endif %}
+                                                </a>
+                                              
+                                                {% if request.host == 'greenworkstools.fr' and forloop.last %}
+                                                  <a class="sublink nav-fr" href="/collections/48v-batteries-chargeurs" aria-label="Link to Batterie Gratuite">
+                                                  <div class="thumb-image">
+                                                    <img src="https://cdn.shopify.com/s/files/1/0767/7070/5736/files/4824-BLK_4x-855x352-61e0b64.png" alt="" width="200" height="200" loading="lazy" decoding="async">
+                                                  </div>
+                                                  </a> 
+                                                  <a class="sublink locater" href="/pages/localisateur-de-magasin" aria-label="Link to Localisateur de magasin">
+                                                  <div class="thumb-image">
+                                                    <img src="https://cdn.shopify.com/s/files/1/0767/7070/5736/files/store_locator_alt_2x_ca14f852-d68f-4f78-a9f8-b89375db027e.png" alt="" width="200" height="200" loading="lazy" decoding="async">
+                                                  </div>
+                                                      <div class="sublink-text">{{ 'sections.header.store_locator' | t }}</div>
+                                                  </a> 
+                                                  <a class="sublink" href="/pages/battery-promotion" aria-label="Link to Batterie Gratuite">
+                                                  <div class="thumb-image">
+                                                    <img src="https://cdn.shopify.com/s/files/1/0767/7070/5736/files/Interchangeable_battery.png" alt="" width="200" height="200" loading="lazy" decoding="async">
+                                                  </div>
+                                                      <div class="sublink-text">{{ 'sections.header.free_battery' | t }}</div>
+                                                  </a> 
+                                                  {% elsif request.host == 'greenworkstools.it' and forloop.last %}
+                                                  <a class="sublink locater" href="/pages/localizzatore-dei-punti-vendita" aria-label="Link to Localizzatore dei punti vendita">
+                                                  <div class="thumb-image">
+                                                    <img src="https://cdn.shopify.com/s/files/1/0767/7070/5736/files/store_locator_alt_2x_ca14f852-d68f-4f78-a9f8-b89375db027e.png" alt="" width="200" height="200" loading="lazy" decoding="async">
+                                                  </div>
+                                                      <div class="sublink-text">{{ 'sections.header.store_locator' | t }}</div>
+                                                  </a> 
+                                                  <a class="sublink" href="/pages/promozione-della-batteria" aria-label="Link to Batterie Gratuite">
+                                                  <div class="thumb-image">
+                                                    <img src="https://cdn.shopify.com/s/files/1/0767/7070/5736/files/Interchangeable_battery.png" alt="" width="200" height="200" loading="lazy" decoding="async">
+                                                  </div>
+                                                      <div class="sublink-text">{{ 'sections.header.free_battery' | t }}</div>
+                                                  </a> 
+                                                {% endif %}
+                                              
+                                            {%- endunless -%}
+                                        {% endfor %}
+                                    </nav>
+                                    
+                                    <div class="block-links-wrapper">
+                                        {%- liquid 
+                                            assign block_link = block.settings.block_link
+                                            assign block_url = block_link.url
+                                            assign block_title = block.settings.block_title | default: block.settings.block_link.title
+                                            assign block_link_text = block.settings.block_link_text
+                                            assign block_description = block.settings.block_description
+                                            assign block_img = block.settings.block_img | image_url: width: 300 | image_tag: loading: 'lazy', decoding: "async"
+
+                                            assign block_link_two = block.settings.block_link_two
+                                            assign block_url_two = block_link.url_two
+                                            assign block_title_two = block.settings.block_title_two | default: block.settings.block_link_two.title
+                                            assign block_link_text_two = block.settings.block_link_text_two
+                                            assign block_description_two = block.settings.block_description_two
+                                            assign block_img_two = block.settings.block_img_two | image_url: width: 300 | image_tag: loading: 'lazy', decoding: "async"
+                                        -%}
+                                        {%- if block_link != blank -%}
+                                            <a class="block-link" href="{{ block_url }}" aria-label="Link to {{ block_title }}">
+                                                {% if block_img != blank %}
+                                                    {{- block_img -}}
+                                                {% endif %}
+                                                
+                                                <div class="block-content">
+                                                    {%- if block_title != blank -%}
+                                                        <div class="block-title">{{- block_title -}}</div>
+                                                    {%- endif -%}
+                                                    
+                                                    {% if block_description != blank %}
+                                                        <div class="block-description">{{- block_description -}}</div>
+                                                    {%- endif -%}
+
+                                                    {% if block_link_text != blank %}
+                                                        <div class="button-1">{{ block_link_text }}</div>
+                                                    {% endif %}
+                                                </div>
+                                            </a>
+                                        {%- endif -%}
+
+                                        {%- if block_link_two != blank -%}
+                                            <a class="block-link block-link-two" href="{{ block_url_two }}" aria-label="Link to {{ block_title_two }}">
+                                                {% if block_img_two != blank %}
+                                                    {{- block_img_two -}}
+                                                {% endif %}
+                                                
+                                                <div class="block-content">
+                                                    {%- if block_title_two != blank -%}
+                                                        <div class="block-title">{{- block_title_two -}}</div>
+                                                    {%- endif -%}
+                                                    
+                                                    {% if block_description_two != blank %}
+                                                        <div class="block-description">{{- block_description_two -}}</div>
+                                                    {%- endif -%}
+
+                                                    {% if block_link_text_two != blank %}
+                                                        <div class="button-1">{{ block_link_text_two }}</div>
+                                                    {% endif %}
+                                                </div>
+                                            </a>
+                                        {%- endif -%}
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                            
+                        {% else %}
+                        
+                        {% comment %} NO SUBLINKS, DO NOT CREATE DROPDOWN {% endcomment %}
+                        <a class="top-level-links" href="{{ block.settings.link_url }}" aria-label="Link to {{ block.settings.link_title }}" {{ menu_item_width }}>
+                            {% if block.settings.link_title != blank %}
+                                {{ block.settings.link_title }}
+                            {% else %}
+                                {{ block.settings.menu.title }}
+                            {% endif %}
+                        </a>
+
+                        {% endif %}
+                    </div>
+
+                {% when 'menu_link' %}
+                    <div class="link-group">
+                        <div class="top-level-link" {{ menu_item_width }}>
+                            <a href="{{ block.settings.link_url }}" aria-label="Link to {{ block.settings.link_title }}">{{ block.settings.link_title }}</a>
+                        </div>
+                    </div>
+
+                {% when 'seperator' %}
+                    <div class="seperator">|</div>
+                {% endcase %}
+                
+            {% endfor %}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,162 @@
+{% comment %}
+    
+    === FUNCTIONALITY ===
+    
+    Section notes:
+        - Featured Collection card links to collection
+        - Products from Collection or selected individually.
+        - Carousel of products or limited to 10
+    
+    Section Author: jo@quickfiredigital
+    
+{% endcomment %}
+
+{%- liquid 
+    assign id = section.id
+    
+    assign btn_text = section.settings.btn_text
+    
+    assign collection = section.settings.collection
+    assign product_list = section.settings.product_list
+    
+    if product_list != blank
+        assign products = product_list
+    else
+        assign products = collections[collection].products
+    endif
+
+    # Collection Thumbnail
+    assign thumbnail_image = blank
+    
+    # Get Metafield path based on type to access thumbnail
+    assign collection_thumbnail = collection.metafields.collection_data.thumbnail_image 
+    if collection_thumbnail == blank 
+        assign collection_thumbnail = settings.collection_fallback
+    endif
+-%}
+
+{{- 'section-gt-featured-products.min.css' | asset_url | stylesheet_tag -}}
+
+<div class="content-wrapper page-width">
+    {%- if collection != blank -%}
+        <div class="featured-collection-card">
+            
+            {%- if collection_thumbnail != blank -%}
+                {{- collection_thumbnail | image_url: width: 300 | image_tag: loading: 'lazy', decoding: "async", class: 'image' -}}
+            {%- endif -%}
+            
+            <div class="content">
+                <div class="title heading-md">{{- collection.title -}}</div>
+                {% comment %} <div class="description">{{- collection.description | truncate: 90 -}}</div> {% endcomment %}
+                <a class="button-5" href="{{- collection.url -}}">{{- btn_text -}}</a>
+            </div>
+            
+        </div>
+    {%- endif -%}
+    
+    <div class="swiper-outer-wrapper">
+        <div class="swiper featured-products-slider {{ id | prepend: "featured-products-slider-" -}}">
+            <div class="swiper-wrapper">
+                {%- for product in products limit: 10 -%}
+                    
+                    <div class="swiper-slide">
+                        {%- render 'gt-product-card', product: product, swiper: true, lazy: true -%}
+                    </div>
+                    
+                {%- endfor -%}
+            </div>
+        </div>
+        
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+    </div>
+    
+    {% comment %} <div class="swiper-pagination swiper-featured-products-pagination--{{- id -}}"></div> {% endcomment %}
+    
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded',  function() {
+        var {{ id | prepend: "featuredProductsSwiper_" | replace: "-", "" }} = new window.swiper("{{- section.id | prepend: "#shopify-section-" | append: " .swiper.featured-products-slider" -}}", {
+            {% comment %} slidesPerView: 1.4, {% endcomment %}
+            slidesPerView: 1.2,
+            spaceBetween: 15,
+            {% comment %} centeredSlides: true,  {% endcomment %}
+            
+            lazy: true,
+            
+            navigation: {
+                nextEl: '{{- section.id | prepend: "#shopify-section-" | append: " .swiper-outer-wrapper .swiper-button-next" -}}',
+                prevEl: '{{- section.id | prepend: "#shopify-section-" | append: " .swiper-outer-wrapper .swiper-button-prev" -}}',
+            },            
+            
+            {% comment %}
+                pagination: {
+                    el: '.swiper-pagination.swiper-featured-products-pagination--{{- id -}}',
+                    clickable: true,
+                },
+            {% endcomment %}
+            
+            breakpoints: {
+                370: {
+                    spaceBetween: 15,
+                    slidesPerView: 1.5,
+                },
+                767: {
+                    slidesPerView: 2.5,
+                    spaceBetween: 20,
+                },
+                950: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                },
+                1280: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                },
+            },
+            
+            on: {
+                afterInit: function () {
+                    const featuredSwiper = this.el.closest('.featured-products-section');
+                    {% comment %} console.log('swiper initialized', featuredSwiper); {% endcomment %}
+                    featuredSwiper.classList.remove('loading');
+                },
+            },
+        });
+    }); 
+</script>
+
+{%- schema -%}
+    {
+        "name": "Featured products",
+        "tag": "section",
+        "class": "featured-products-section vertical-margin loading",
+        "settings": [
+            {
+                "type": "collection",
+                "id": "collection",
+                "label": "Collection",
+                "info": "A maximum of 10 products from the collection will show."
+            },
+            {
+                "type": "product_list",
+                "id": "product_list",
+                "label": "Products",
+                "limit": 10,
+                "info": "This will override the displayed products from the collection set."
+            }, 
+            {
+                "type": "text",
+                "id": "btn_text",
+                "label": "Button Text",
+                "default": "View Collection"
+            }
+        ],
+        "presets": [
+            {
+                "name": "Featured Products"
+            }
+        ]
+    }
+{%- endschema -%}

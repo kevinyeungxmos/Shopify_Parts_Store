@@ -1,0 +1,79 @@
+
+    
+    <div class="item cart-item d-flex justify-content-start">
+    
+        <a class="img-wrap" href="{{ item.variant.url }}" aria-label="Link to {{ item.product.title }}">
+            {% if item.image %}
+                {{ item.image | image_url: width: 150 | image_tag }}
+            {% elsif item.product.featured_image %}
+                {{ item.product.featured_image | image_url: width: 150 | image_tag }}
+            {% else %}
+                {{ 'product-2' | placeholder_svg_tag }}
+            {% endif %}
+            {% comment %} <img src="{{ item.image | image_url: width: 80, height: 80 }}" alt="{{ item.featured_image.alt }}"> {% endcomment %}
+        </a>
+    
+        <div class="content-wrapper">
+            <div class="product-info">
+                <a class="p-title" href="{{ item.variant.url }}" aria-label="Link to {{ item.product.title }}">
+                    {% if item.product.metafields.brands.collection_handle != blank %} <span class="p-brand">{{ item.product.metafields.brands.collection_handle }} -</span> {% endif %}
+                    <span>{{ item.product.title }}</span>
+                </a>
+
+                <div class="remove-control">
+                    {% render 'v2-cart-item-remove' item: item %}
+                </div>
+            </div>
+
+            <div class="product-info">
+                {% unless item.product.has_only_default_variant %}
+                    <p class="p-var" href="{{ item.variant.url }}">
+                        {%- for option in item.variant.options -%}
+                            {{ option }}{% if forloop.last != true %},{% endif %}
+                        {%- endfor -%}
+                    </p>
+                {% endunless %}
+
+                <div class="policy-link">
+                    <a href="#" class="policy" aria-label="Link to Return Policy">Return Policy</a>
+                </div>
+            </div>
+        
+            <div class="cart-info">
+        
+                <div class="p-price">
+                    <p class="label">Price</p>
+                    <p>{{ item.variant.price | money }}</p>
+                </div>
+        
+                <div class="p-quantity">
+                    <p class="label">Quantity</p>
+                    {% render 'v2-quantity-selector-cart' item: item %}
+                </div>
+        
+                {% unless item.product.has_only_default_variant %}
+                    {%- for option in item.variant.options -%}
+                        <div class="p-variant">
+                            <p class="label">{{ item.product.options[ forloop.index0 ] }}</p>
+                            <p>{{ option }}</p>
+                        </div>
+                    {%- endfor -%}
+                {% endunless %}
+
+                <div class="p-subtotal">
+                    <p class="label">Subtotal</p>
+                    <p>{{ item.final_line_price | money }}</p>
+                </div>
+                {% if item.variant.product.metafields.product_data.restricted_delivery == true or item.variant.metafields.variant_data.restricted_shipping == true %}
+                    <div class="restricted" restricted-cart-item-warning>
+                        <img src="{{ 'package-x.svg' | asset_url }}" width="30" height="30" alt="Restricted warning icon">
+                        <div>
+                            This item has restricted shipping
+                        </div>
+                    </div>
+                {% endif %}
+                
+            </div>
+        </div>
+    
+    </div>

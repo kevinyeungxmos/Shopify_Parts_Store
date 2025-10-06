@@ -1,0 +1,179 @@
+@import '../../breakpoints.scss';
+
+.multi-collection-accordion-section {
+    isolation: isolate;
+    position: relative;
+    
+    .multi-collection-accordion {
+        overflow: hidden;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        flex-direction: row;
+        @include to-mdl { flex-direction: column-reverse; }
+        
+        width: 100%;
+        margin: 0 auto;
+        max-width: var(--page-width);
+        
+        color: var(--text-color-var);
+        
+        background: var(--primary-color);
+        background: var( --bg-color-var );
+        
+        // Accordions
+        .accordions {
+            z-index: 10;
+            position: relative; 
+            isolation: isolate;
+            
+            flex: 1;
+            max-width: 570px;
+            
+            display: flex; 
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            
+            background: inherit; 
+            background-color: var( --bg-color-var );
+            
+            padding: 45px 20px 45px 45px;
+            // Page Width Left Padding 
+            padding-left: 1.5rem; 
+            @include from-md { padding-left: 5rem; }
+
+            
+            @include to-mdl { 
+                max-width: 100%; 
+                padding: 30px 1.5rem 45px;
+            }
+            
+            // Title
+            .title {
+                width: 100%; 
+                text-align: left;
+                font-size: 40px;
+                font-weight: normal;
+                padding-bottom: 8.5px;
+                border-bottom: solid 1px #fff; 
+                color: currentColor;
+
+                @include to-md {
+                    font-size: 32px;
+                }
+            }
+            
+            // Custom Accordion Styles
+            .accordion-wrapper {
+                border-color: var(--accent-1-color);
+                border-bottom: solid 1px #fff;
+                color: currentColor;
+                color: var(--text-color-var);
+
+
+                // .accordion-title, .accordion-content {
+                    // pointer-events: none;
+                // }
+                
+                
+                // Accordion Title
+                .accordion-title {
+                    font-size: 20px;
+                    font-stretch: condensed;
+                    font-weight: normal; 
+                    transition: .2s ease-in;
+                    border-bottom: none;
+                    padding: 13px 0;
+                    color: currentColor;
+                    
+                    svg { display: none; }
+                }
+                
+                // Accordion Content
+                .accordion-content {
+                    
+                    display: flex; 
+                    flex-direction: column;
+                    align-items: flex-start;
+                    justify-content: flex-start;
+                    gap: 10px;
+                    padding: 0;
+                    color: currentColor;
+                    
+                    .description {
+                        font-size: 14px; 
+                        line-height: 1.6; 
+                        
+                        // max-height: 150px; 
+                        // overflow-y: auto;
+                    }
+
+                    &:empty { display: none; }
+                }
+                
+                
+                // Active Styles
+                &.active {
+                    .accordion-title { 
+                        font-size: 26px; 
+                        font-weight: bold;
+                        padding: 13px 0 8px;
+                    }
+
+                    .accordion-content {
+                        padding: 0 0 20px 0;
+                    }
+                }
+            }
+            
+            // Triangle 
+            &::before {
+                content: "";
+                z-index: -1;
+                position: absolute;
+                inset: 0 0 auto auto;
+                translate: calc(100% - 2px ) 0;
+                height: 0;
+                width: 0;
+                border-top: 1000px solid var( --bg-color-var );
+                border-right: 80px solid transparent;
+                pointer-events: none; 
+                user-select: none;
+                
+                @include to-mdl { 
+                    inset: 0 auto auto 0;
+                    translate: 0 calc(-100% + 1px);
+                    border-right: none;
+                    border-bottom: none;
+                    border-top: 60px solid transparent;
+                    border-left: 1025px solid var( --bg-color-var );
+                }
+                @include to-sm {
+                    border-right: none;
+                    border-bottom: none;
+                    border-top: 50px solid transparent;
+                    border-left: 769px solid var( --bg-color-var );
+                }
+                @include to-xs {
+                    border-right: none;
+                    border-bottom: none;
+                    border-top: 35px solid transparent;
+                    border-left: 590px solid var( --bg-color-var );
+                }
+                @media only screen and (max-width: 500px) {
+                    content: none;
+                }
+            }
+        }
+        
+        // Hostpot Image Container
+        .hotspot-image-container {
+            flex: 2; 
+            @include to-mdl { 
+                flex: 1;
+                width: 100%; 
+            }
+        }
+    }
+}

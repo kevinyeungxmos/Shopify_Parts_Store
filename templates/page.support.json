@@ -1,0 +1,264 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "ae5ccd06-8d86-4df7-9988-ab8af5033d12": {
+      "type": "gt-page-header",
+      "disabled": true,
+      "settings": {
+        "heading_style": false,
+        "heading": "",
+        "text": "We want you to be completely satisfied with us and our products. We have therefore put together useful information about our products and services on this page.",
+        "background_color": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "text_color": "#000000",
+        "min_height": false,
+        "min_height_value": 300,
+        "overlay": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "overlay_opacity": 30,
+        "anchor_links_snippet": false
+      }
+    },
+    "cd4ec12f-4b14-447e-b81e-5bcd13806fa0": {
+      "type": "gt-usp-banner",
+      "blocks": {
+        "2782ba71-9a7c-48fe-bc4f-9085edb205ec": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/9_59749a7b-24f2-4053-8e08-860de69c262f.jpg",
+            "title": "Product Manuals",
+            "text": "",
+            "link_text": "Download Manuals",
+            "link_url": "shopify:\/\/pages\/manuals"
+          }
+        },
+        "cf0b81f9-941e-43fa-99ae-bfdb22b73aed": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/8_6cf45c93-aa4e-4ce8-b0de-16247ce23ad4.jpg",
+            "title": "Accessories",
+            "text": "",
+            "link_text": "Find Accessories",
+            "link_url": "shopify:\/\/collections\/accessories"
+          }
+        },
+        "689515a5-8a1e-4e6d-a036-3cfb36b5b6f6": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/4_7cb84262-cea9-42a6-b851-a792f1bf7cf1.jpg",
+            "title": "Garden inspiration",
+            "text": "",
+            "link_text": "View our blog",
+            "link_url": "shopify:\/\/blogs\/garden-calendar"
+          }
+        },
+        "100db8a8-bf7a-4e86-81bc-3250d659d46c": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/11_fa7cbbd3-39af-4e37-91b2-d83d6647e793.jpg",
+            "title": "Still need help?",
+            "text": "",
+            "link_text": "Get in touch",
+            "link_url": "shopify:\/\/pages\/contact"
+          }
+        }
+      },
+      "block_order": [
+        "2782ba71-9a7c-48fe-bc4f-9085edb205ec",
+        "cf0b81f9-941e-43fa-99ae-bfdb22b73aed",
+        "689515a5-8a1e-4e6d-a036-3cfb36b5b6f6",
+        "100db8a8-bf7a-4e86-81bc-3250d659d46c"
+      ],
+      "disabled": true,
+      "settings": {
+        "merge": true,
+        "background_color": "#f5f5f5",
+        "lazy": false,
+        "loop": false
+      }
+    },
+    "a997ebbe-8cad-4d30-a94b-6050001a69ab": {
+      "type": "gt-text",
+      "blocks": {
+        "78c30cca-6c92-403c-aaa5-5a80448642db": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Orders",
+            "anchor_link": "orders"
+          }
+        },
+        "ec261b27-2fd1-4cf4-bdd8-30beaefe6fbb": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Payments",
+            "anchor_link": "payments"
+          }
+        },
+        "e2318fd2-f785-4303-a028-d43df42c0dcd": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Delivery & Shipping",
+            "anchor_link": "delivery"
+          }
+        },
+        "6d2b0e8d-cb06-4352-9806-79b43b2e4733": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Returns",
+            "anchor_link": "returns"
+          }
+        },
+        "244cb2e1-ab19-4e20-8c09-e5626fdd4c09": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Warranty & Repair",
+            "anchor_link": "warranty-repair"
+          }
+        },
+        "a22486eb-5cae-41b4-b128-c05a9e32ed2d": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "General",
+            "anchor_link": "general"
+          }
+        }
+      },
+      "block_order": [
+        "78c30cca-6c92-403c-aaa5-5a80448642db",
+        "ec261b27-2fd1-4cf4-bdd8-30beaefe6fbb",
+        "e2318fd2-f785-4303-a028-d43df42c0dcd",
+        "6d2b0e8d-cb06-4352-9806-79b43b2e4733",
+        "244cb2e1-ab19-4e20-8c09-e5626fdd4c09",
+        "a22486eb-5cae-41b4-b128-c05a9e32ed2d"
+      ],
+      "settings": {
+        "heading_tag": "h2",
+        "h_size": "medium",
+        "heading": "Frequently asked questions",
+        "heading_style": false,
+        "text": "<p>We want you to be completely satisfied with your Greenworks product.Therefore, we collected frequently asked questions to make sure you have all the information you need.<\/p>",
+        "text_alignment": "center",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": true
+      }
+    },
+    "69ae2eb2-5944-43d2-b214-cb0d5e938d67": {
+      "type": "gt-faq-group-accordions",
+      "blocks": {
+        "47909686-ae4d-49a6-bd1f-7401e48e4aab": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "order",
+            "heading": "Orders",
+            "image": "shopify:\/\/shop_images\/Optimow_4-5-7_IPX5_Water_2513207_2513307_2513107_02_a0cf5f34-abd3-4389-a48a-c206401f4e38.jpg",
+            "above_fold": false,
+            "anchor": true,
+            "anchor_id": "orders"
+          }
+        },
+        "b9168a3b-9976-4208-bfb4-53587b52a44f": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "payment",
+            "heading": "Payments",
+            "image": "shopify:\/\/shop_images\/8_6cf45c93-aa4e-4ce8-b0de-16247ce23ad4.jpg",
+            "above_fold": true,
+            "anchor": true,
+            "anchor_id": "payments"
+          }
+        },
+        "dede6437-0ad2-488b-becf-d45f63875a4e": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "delivery-shipping",
+            "heading": "Delivery & Shipping",
+            "image": "shopify:\/\/shop_images\/5_802bbc25-12a2-4bb2-913d-a58f1d9fecce.jpg",
+            "above_fold": false,
+            "anchor": true,
+            "anchor_id": "delivery"
+          }
+        },
+        "912cbec4-f8d5-4647-9b43-a714ac68a4c1": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "returns",
+            "heading": "Returns",
+            "image": "shopify:\/\/shop_images\/24IW1-IU-11.jpg",
+            "above_fold": false,
+            "anchor": true,
+            "anchor_id": "returns"
+          }
+        },
+        "6981ce91-bc21-41ac-8ef0-1e713f32883c": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "warranty-repair",
+            "heading": "Warranty & Repair",
+            "image": "shopify:\/\/shop_images\/10_ceaa28d5-06ab-44cb-810c-a3c582b3bb21.jpg",
+            "above_fold": false,
+            "anchor": true,
+            "anchor_id": "warranty-repair"
+          }
+        },
+        "e2cf40a9-dea5-47ad-ab3a-66650c405a0b": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "general",
+            "heading": "General",
+            "image": "shopify:\/\/shop_images\/GD24X2LT-4.jpg",
+            "above_fold": false,
+            "anchor": true,
+            "anchor_id": "general"
+          }
+        }
+      },
+      "block_order": [
+        "47909686-ae4d-49a6-bd1f-7401e48e4aab",
+        "b9168a3b-9976-4208-bfb4-53587b52a44f",
+        "dede6437-0ad2-488b-becf-d45f63875a4e",
+        "912cbec4-f8d5-4647-9b43-a714ac68a4c1",
+        "6981ce91-bc21-41ac-8ef0-1e713f32883c",
+        "e2cf40a9-dea5-47ad-ab3a-66650c405a0b"
+      ],
+      "settings": {
+      }
+    },
+    "1d0d6a35-e39e-438e-a61b-d51e50c982ff": {
+      "type": "gt-cta-banner",
+      "settings": {
+        "title": "Still got questions? Get in touch with us!",
+        "body": "<p>Fill in the contact form by clicking on the button below and we will make sure to get back to you as soon as we can!<\/p>",
+        "url_one_text": "Contact us",
+        "url": "shopify:\/\/pages\/contact",
+        "url_two_text": "",
+        "url_two": "",
+        "title_type": true,
+        "colour": "#ffffff",
+        "button_one_style": "button-3",
+        "button_two_style": "button-1",
+        "background": "",
+        "image": "shopify:\/\/shop_images\/2_37e59c0b-10e3-4615-92c8-c6f0f3b3ca5a.jpg",
+        "overlay_opacity": 70
+      }
+    }
+  },
+  "order": [
+    "ae5ccd06-8d86-4df7-9988-ab8af5033d12",
+    "cd4ec12f-4b14-447e-b81e-5bcd13806fa0",
+    "a997ebbe-8cad-4d30-a94b-6050001a69ab",
+    "69ae2eb2-5944-43d2-b214-cb0d5e938d67",
+    "1d0d6a35-e39e-438e-a61b-d51e50c982ff"
+  ]
+}

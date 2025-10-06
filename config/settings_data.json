@@ -1,0 +1,555 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "theme_primary_color": "#66b32e",
+    "theme_secondary_color": "#26292b",
+    "theme_accent_1_color": "#f5f5f5",
+    "theme_accent_2_color": "#505254",
+    "text_main_color": "#26292b",
+    "text_alternate_color": "#ffffff",
+    "heading_color": "#393939",
+    "heading_md_size": 26,
+    "heading_lg_size": 40,
+    "heading_md_size_tablet": 26,
+    "heading_lg_size_tablet": 40,
+    "heading_md_size_mobile": 26,
+    "heading_lg_size_mobile": 32,
+    "page_width": 1400,
+    "spacing_sections": 80,
+    "button_h_padding": 30,
+    "button_1_color": "#66b32e",
+    "button_1_text_color": "#26292b",
+    "button_1_radius": 5,
+    "button_1_border_color": "#66b32e",
+    "button_1_hover_color": "#26292b",
+    "button_1_hover_text_color": "#ffffff",
+    "button_1_hover_radius": 5,
+    "button_1_hover_border_color": "#26292b",
+    "button_2_color": "#26292b",
+    "button_2_text_color": "#ffffff",
+    "button_2_radius": 5,
+    "button_2_border_color": "#26292b",
+    "button_2_hover_color": "#66b32e",
+    "button_2_hover_text_color": "#26292b",
+    "button_2_hover_radius": 5,
+    "button_2_hover_border_color": "#66b32e",
+    "button_3_color": "#f5f5f5",
+    "button_3_text_color": "#26292b",
+    "button_3_radius": 5,
+    "button_3_border_color": "#f5f5f5",
+    "button_3_hover_color": "#26292b",
+    "button_3_hover_text_color": "#ffffff",
+    "button_3_hover_radius": 5,
+    "button_3_hover_border_color": "#26292b",
+    "button_4_color": "#26292b",
+    "button_4_radius": 5,
+    "button_4_border_color": "#26292b",
+    "button_4_hover_color": "#FFFFFF",
+    "button_4_hover_text_color": "#26292b",
+    "button_4_hover_radius": 5,
+    "button_5_color": "#66b32e",
+    "button_5_text_color": "#26292b",
+    "button_5_radius": 5,
+    "button_5_border_color": "#66b32e",
+    "button_5_hover_text_color": "#26292b",
+    "button_5_hover_radius": 5,
+    "button_6_radius": 5,
+    "button_6_hover_radius": 5,
+    "product_fallback": "shopify://shop_images/logo-for-digital-wog.png",
+    "collection_fallback": "shopify://shop_images/randy-fath-680749-unsplash_1e449301-126a-4654-ac09-c955f9495733.jpg",
+    "collection_banner_fallback": "shopify://shop_images/imgpsh_fullsize_anim_2.jpg",
+    "article_fallback": "shopify://shop_images/ezgif.com-resize_1.jpg",
+    "klaviyo_key": "Mv234m",
+    "company_trade_number": "",
+    "social_twitter_link": "",
+    "social_facebook_link": "https://www.facebook.com/GreenworksTools/",
+    "social_instagram_link": "https://www.instagram.com/greenworkseurope/",
+    "social_tiktok_link": "",
+    "social_youtube_link": "https://www.youtube.com/user/greenworkstools",
+    "social_linkedin_link": "",
+    "add_to_cart_open_side_cart": true,
+    "include_quick_view": true,
+    "enable_predictive_search": true,
+    "pred_block_show": true,
+    "pred_block_link": "shopify://collections/accessories",
+    "pred_block_title": "Accessories",
+    "pred_block_description": "Looking for the right accessories or spare parts?",
+    "pred_block_link_text": "Discover now",
+    "pred_block_img": "shopify://shop_images/spools-3_1_1.png",
+    "side_cart": true,
+    "recommended_product_list": [
+      "a-missing-variant"
+    ],
+    "recommended_collection": "bestsellers",
+    "section_padding_m": 40,
+    "section_padding_l": 60,
+    "section_margin_m": 40,
+    "section_margin_l": 60,
+    "company_phone_number": "999-999-9999",
+    "sections": {
+      "v2-announcement-bar": {
+        "type": "v2-announcement-bar",
+        "blocks": {
+          "f0c202a8-0f0b-495b-95fd-4c413db01f96": {
+            "type": "slide",
+            "settings": {
+              "text": "Text here",
+              "link": ""
+            }
+          },
+          "710ba661-71f6-4b0e-a148-9374c1d64cc6": {
+            "type": "slide",
+            "settings": {
+              "text": "Text here",
+              "link": ""
+            }
+          }
+        },
+        "block_order": [
+          "f0c202a8-0f0b-495b-95fd-4c413db01f96",
+          "710ba661-71f6-4b0e-a148-9374c1d64cc6"
+        ],
+        "settings": {
+          "background_color": "",
+          "text_color": "",
+          "autoplay": 3,
+          "slides_per_view": 1
+        }
+      },
+      "v2-header": {
+        "type": "v2-header",
+        "blocks": {
+          "13d4e6f5-4a71-4168-a770-588f5dba09d0": {
+            "type": "menu_link",
+            "settings": {
+              "link_title": "About",
+              "link_url": "shopify://pages/about-us"
+            }
+          },
+          "7f9a1eb6-b3b4-4414-a4b3-3bcf4b1ac062": {
+            "type": "mega_menu",
+            "settings": {
+              "menu": "",
+              "link_title": "",
+              "block_link_1": "shopify://collections/bestsellers",
+              "block_link_1_title": "Bestsellers",
+              "block_link_2": "shopify://collections/products-that-start-with-a",
+              "block_link_2_title": "Products",
+              "block_link_3": "shopify://products/ancient-smoke",
+              "block_link_3_title": "Ancient Smoke"
+            }
+          },
+          "efc472aa-683f-41a6-8b48-87298411e7c9": {
+            "type": "mega_menu",
+            "settings": {
+              "menu": "",
+              "link_title": "",
+              "block_link_1": "",
+              "block_link_1_title": "",
+              "block_link_2": "",
+              "block_link_2_title": "",
+              "block_link_3": "",
+              "block_link_3_title": ""
+            }
+          }
+        },
+        "block_order": [
+          "13d4e6f5-4a71-4168-a770-588f5dba09d0",
+          "7f9a1eb6-b3b4-4414-a4b3-3bcf4b1ac062",
+          "efc472aa-683f-41a6-8b48-87298411e7c9"
+        ],
+        "settings": {
+          "title": "",
+          "mobile_menu": "main-menu"
+        }
+      },
+      "gt-footer": {
+        "type": "gt-footer",
+        "blocks": {
+          "d83c80db-1e1f-4fd6-8e41-a5d90c69b89e": {
+            "type": "footer_item",
+            "settings": {
+              "title": "Shopping",
+              "site_domain": "Any",
+              "footer_links": "shopping"
+            }
+          },
+          "aa94cf1c-0af8-46bd-a1a1-3027a922109a": {
+            "type": "footer_item",
+            "settings": {
+              "title": "Customer Service",
+              "site_domain": "Any",
+              "footer_links": "customer-service"
+            }
+          },
+          "67705d6e-88f9-4b2f-a91d-83eba287ef0c": {
+            "type": "footer_item",
+            "settings": {
+              "title": "Information",
+              "site_domain": "Any",
+              "footer_links": "information"
+            }
+          }
+        },
+        "block_order": [
+          "d83c80db-1e1f-4fd6-8e41-a5d90c69b89e",
+          "aa94cf1c-0af8-46bd-a1a1-3027a922109a",
+          "67705d6e-88f9-4b2f-a91d-83eba287ef0c"
+        ],
+        "settings": {
+          "logo": "shopify://shop_images/greenworks-logotype_4x_e0c834ef-0acf-4583-af3f-bf5adae6a7f9.png",
+          "description": "",
+          "sign_up": true
+        }
+      },
+      "gt-side-cart-recommendations": {
+        "type": "gt-side-cart-recommendations",
+        "settings": {
+          "heading": "You may also like"
+        }
+      },
+      "gt-header": {
+        "type": "gt-header",
+        "blocks": {
+          "4b0bccf7-d828-4488-9d87-089c2d3481d0": {
+            "type": "mega_menu",
+            "settings": {
+              "menu": "voltages",
+              "link_title": "Shop by Voltages",
+              "link_url": "shopify://collections/all-voltages",
+              "sub_title": true,
+              "block_link": "shopify://pages/battery-guide",
+              "block_title": "Battery guide",
+              "block_description": "Find the right Voltage",
+              "block_link_text": "Learn more",
+              "block_img": "shopify://shop_images/6_16a48769-d72e-4ec8-80bd-308c62a275b4.jpg",
+              "block_link_two": "",
+              "block_title_two": "",
+              "block_description_two": "",
+              "block_link_text_two": ""
+            }
+          },
+          "b9e849ae-c75c-4ddf-b62a-d63fd550590c": {
+            "type": "mega_menu",
+            "settings": {
+              "menu": "header-test",
+              "link_title": "Lawn & Garden",
+              "link_url": "shopify://collections/lawn-garden-1",
+              "sub_title": false,
+              "block_link": "shopify://collections/combo-kits",
+              "block_title": "Combo Kits",
+              "block_description": "Save up to 20%",
+              "block_link_text": "Shop All",
+              "block_img": "shopify://shop_images/setbanner_5edb9fac-e802-4e4a-9c3e-6d5566c728e6.png",
+              "block_link_two": "",
+              "block_title_two": "",
+              "block_description_two": "",
+              "block_link_text_two": ""
+            }
+          },
+          "9a32cfa8-a9da-449c-ba69-2b5c0a9ab1d0": {
+            "type": "mega_menu",
+            "settings": {
+              "menu": "home-garage",
+              "link_title": "Home & Garage",
+              "link_url": "shopify://collections/home-garden",
+              "sub_title": false,
+              "block_link": "shopify://collections/combo-kits",
+              "block_title": "Combo Kits",
+              "block_description": "Save up to 20%",
+              "block_link_text": "Learn more",
+              "block_img": "shopify://shop_images/setbanner_5edb9fac-e802-4e4a-9c3e-6d5566c728e6.png",
+              "block_link_two": "",
+              "block_title_two": "",
+              "block_description_two": "",
+              "block_link_text_two": ""
+            }
+          },
+          "b7efe3bb-e9ee-4159-8f81-dce3feb082b8": {
+            "type": "mega_menu",
+            "settings": {
+              "menu": "batteries-chargers",
+              "link_title": "Batteries & Chargers",
+              "link_url": "shopify://collections/batteries-chargers",
+              "sub_title": true,
+              "block_link": "shopify://pages/battery-guide",
+              "block_title": "Battery Guide",
+              "block_description": "Which Battery Series is the right one for me?",
+              "block_link_text": "Click here",
+              "block_img": "shopify://shop_images/G40B4-PH_png.webp",
+              "block_link_two": "",
+              "block_title_two": "",
+              "block_description_two": "",
+              "block_link_text_two": ""
+            }
+          },
+          "c98d73e5-0904-4e01-91f3-fc54658bc289": {
+            "type": "mega_menu",
+            "settings": {
+              "menu": "accessories",
+              "link_title": "Accessories",
+              "link_url": "shopify://collections/accessories",
+              "sub_title": false,
+              "block_link": "shopify://collections/accessories",
+              "block_title": "Accessories",
+              "block_description": "Looking for the right accessories or spare parts?",
+              "block_link_text": "Discover now",
+              "block_img": "shopify://shop_images/spools-3_1_1.png",
+              "block_link_two": "",
+              "block_title_two": "",
+              "block_description_two": "",
+              "block_link_text_two": ""
+            }
+          },
+          "339a659e-df1e-4327-9abc-91637d7eb9fe": {
+            "type": "mega_menu",
+            "settings": {
+              "menu": "customer-service",
+              "link_title": "",
+              "link_url": "shopify://pages/about-us",
+              "sub_title": false,
+              "block_link": "shopify://pages/about-us",
+              "block_title": "Our Story",
+              "block_description": "Click here to get to know us",
+              "block_link_text": "Our Story",
+              "block_img": "shopify://shop_images/B0006907_Final_d4efed3c-eaa2-4808-859a-5cc58b93014c.jpg",
+              "block_link_two": "",
+              "block_title_two": "",
+              "block_description_two": "",
+              "block_link_text_two": ""
+            }
+          }
+        },
+        "block_order": [
+          "4b0bccf7-d828-4488-9d87-089c2d3481d0",
+          "b9e849ae-c75c-4ddf-b62a-d63fd550590c",
+          "9a32cfa8-a9da-449c-ba69-2b5c0a9ab1d0",
+          "b7efe3bb-e9ee-4159-8f81-dce3feb082b8",
+          "c98d73e5-0904-4e01-91f3-fc54658bc289",
+          "339a659e-df1e-4327-9abc-91637d7eb9fe"
+        ],
+        "settings": {
+          "title": "",
+          "logo": "shopify://shop_images/Greenworks_Tools_Logo.svg",
+          "mobile_menu": "mobile-menu"
+        }
+      },
+      "gt-announcement-bar": {
+        "type": "gt-announcement-bar",
+        "blocks": {
+          "0ce52aae-6719-46b0-8819-a0238585a5aa": {
+            "type": "slide",
+            "settings": {
+              "text": "Shipping available to DE, FR, and IT only",
+              "link": "shopify://collections/lawn-garden-1",
+              "market": ""
+            }
+          },
+          "slide_XqC6Xr": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "text": "Note: Temporary delivery delays during the holidays",
+              "link": "",
+              "market": ""
+            }
+          },
+          "slide_WGqgA4": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "text": "Note: Temporary delivery delays during the holidays",
+              "link": "",
+              "market": ""
+            }
+          },
+          "slide_EaXFFE": {
+            "type": "slide",
+            "settings": {
+              "text": "Shipping available to DE, FR, and IT only",
+              "link": "shopify://collections/lawn-garden-1",
+              "market": ""
+            }
+          },
+          "083c52e8-eb68-4d93-acad-96e060d9c66c": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "text": "Free Standard delivery on all orders",
+              "link": "",
+              "market": ""
+            }
+          },
+          "a7e777c9-076e-477c-801c-517de31f1b8c": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "text": "Free Standard delivery on all orders",
+              "link": "",
+              "market": ""
+            }
+          },
+          "slide_qbXifH": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "text": "Free grass trimmer promotion! Click here.",
+              "link": "shopify://collections/freetrimmer",
+              "market": ""
+            }
+          },
+          "6fa27f25-1a5f-408e-913f-c78e0845a4b2": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "text": "Free grass trimmer promotion! Click here.",
+              "link": "shopify://collections/freetrimmer",
+              "market": ""
+            }
+          }
+        },
+        "block_order": [
+          "0ce52aae-6719-46b0-8819-a0238585a5aa",
+          "slide_XqC6Xr",
+          "slide_WGqgA4",
+          "slide_EaXFFE",
+          "083c52e8-eb68-4d93-acad-96e060d9c66c",
+          "a7e777c9-076e-477c-801c-517de31f1b8c",
+          "slide_qbXifH",
+          "6fa27f25-1a5f-408e-913f-c78e0845a4b2"
+        ],
+        "settings": {
+          "background_color": "#26292b",
+          "text_color": "#ffffff",
+          "autoplay": 0,
+          "slides_per_view": 1
+        }
+      },
+      "gt-special-offer-modal": {
+        "type": "gt-special-offer-modal",
+        "settings": {
+          "show_special_offer_banner": false,
+          "heading_text_en": "Introducing...",
+          "heading_text_de": "Wir stellen vor...",
+          "heading_text_fr": "Présentation...",
+          "heading_text_it": "Presentazione...",
+          "heading_color": "#000000",
+          "featured_product": "wheel-change-set-car-jack-impact-wrench",
+          "featured_image": "shopify://shop_images/24V-Power_Tools--220830-1910n_3c38b37a-6693-4e6d-a806-2af156b8fe30.jpg",
+          "product_title_color": "#000000",
+          "product_price_color": "#000000",
+          "product_description_color": "#000000",
+          "button_text_en": "View product",
+          "button_text_de": "Produkt anzeigen",
+          "button_text_fr": "Voir le produit",
+          "button_text_it": "Visualizza prodotto",
+          "button_bg_color": "#66b32e",
+          "button_bg_color_hover": "#26292b",
+          "button_text_color": "#26292b",
+          "button_text_color_hover": "#ffffff",
+          "roundel_bg_color": "#e41a39",
+          "roundel_text_en": "NEW",
+          "roundel_text_de": "NEU",
+          "roundel_text_fr": "NOUVEAU",
+          "roundel_text_it": "NUOVO",
+          "roundel_text_color": "#ffffff",
+          "bottom_text_en": "Not right now, continue to main site",
+          "bottom_text_de": "Nicht jetzt, weiter zur Homepage",
+          "bottom_text_fr": "Pas pour le moment, continuez vers le site principal",
+          "bottom_text_it": "Non adesso, continua al sito principale",
+          "bottom_text_color": "#26292b"
+        }
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "15683396631634586217": {
+        "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
+        "disabled": true,
+        "settings": {
+          "button_color": "#5ea32c",
+          "button_icon": "chat_bubble",
+          "button_text": "no_text",
+          "button_horizontal_position": "bottom_right",
+          "button_vertical_position": "lowest",
+          "greeting_message": "👋 Hi, message us with any questions. We're happy to help!"
+        }
+      },
+      "4526402582171286672": {
+        "type": "shopify://apps/selly-promotion-pricing/blocks/app-embed-block/351afe80-738d-4417-9b66-e345ff249052",
+        "disabled": false,
+        "settings": {}
+      },
+      "855628211100114053": {
+        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": false,
+        "settings": {}
+      },
+      "15599951759576395258": {
+        "type": "shopify://apps/mida-replay-heatmaps/blocks/mida_recorder/e4c350c5-eabf-426d-8014-47ef50412bd0",
+        "disabled": false,
+        "settings": {}
+      },
+      "8765772171712610185": {
+        "type": "shopify://apps/t-lab-ai-translate/blocks/language_switcher/b5b83690-efd4-434d-8c6a-a5cef4019faf",
+        "disabled": true,
+        "settings": {
+          "enable_language_switcher": true,
+          "enable_country_region_switcher": false,
+          "use_currency_for_region": true,
+          "switcher_position": "header",
+          "show_flags": true,
+          "switcher_appearance": "language-name",
+          "invert_switcher_icon_colors": false,
+          "dropdown_appearance": "language-name",
+          "use_modal_dialog": true,
+          "language_country_mapping": "en:EU,fr:FR,de:DE,se:SE,it:IT,en:AD,en:AT,de:AT,en:BY,en:BE,de:BE,fr:BE,en:BA,en:BG,en:HR,en:CZ,en:DK,en:EE,en:FO,en:FI,se:FI,en:GI,en:GR,en:GG,en:HU,en:IS,en:IE,en:IM,en:JE,en:XK,en:LV,en:LI,de:LI,en:LT,en:LU,de:LU,fr:LU,en:MK,en:MT,en:MD,en:MC,fr:MC,en:ME,en:NL,en:NO,en:PL,en:PT,en:RO,en:RU,en:SM,it:SM,en:SRB,en:SK,en:SI,en:ES,en:SJ,en:CH,de:CH,it:CH,fr:CH,en:UA,en:VA,it:VA",
+          "countries_filter": "EU,FR,DE,SE,IT,AD,AT,BY,BE,BA,BG,HR,CZ,DK,EE,FOFI,GI,GR,GG,HU,IS,IE,IM,JE,XK,LV,LI,LT,LU,MK,MT,MD,MC,ME,NL,NO,PL,PT,RO,RU,SM,SRB,SK,SI,ES,SJ,CH,UA,VA",
+          "custom_css": ".tl-select {\n    background: #FFF !important;\n    padding: 3px 10px !important;\n}",
+          "header_switcher_reference_element": ".localisation-wrapper",
+          "header_switcher_relative_position": "in-element",
+          "mobile_menu_switcher_reference_element": ".localisation-wrapper-mobile",
+          "mobile_switcher_relative_position": "in-element-prepend",
+          "header_switcher_border_width": 0,
+          "switcher_viewport_position": "top-right",
+          "custom_position_spacing": "55,20,20,20",
+          "custom_switcher_font_size": "14px",
+          "custom_switcher_border_width": 1,
+          "custom_switcher_text_color": "#5c5c5c",
+          "custom_switcher_background_color": "#ffffff",
+          "custom_switcher_border_color": "#000000"
+        }
+      },
+      "12793297677437526120": {
+        "type": "shopify://apps/t-lab-ai-translate/blocks/custom_translations/b5b83690-efd4-434d-8c6a-a5cef4019faf",
+        "disabled": true,
+        "settings": {}
+      },
+      "2140405073069974119": {
+        "type": "shopify://apps/t-lab-ai-translate/blocks/language_detection/b5b83690-efd4-434d-8c6a-a5cef4019faf",
+        "disabled": true,
+        "settings": {}
+      },
+      "7079518687644006178": {
+        "type": "shopify://apps/checkout-blocks/blocks/app-embed/b0024ca5-9de8-4bf0-a92f-cd0783877ae2",
+        "disabled": true,
+        "settings": {
+          "utm_id": true,
+          "utm_source": true,
+          "utm_medium": true,
+          "utm_campaign": true,
+          "utm_term": true,
+          "ref": true
+        }
+      }
+    }
+  }
+}

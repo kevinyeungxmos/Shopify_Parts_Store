@@ -1,0 +1,234 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ba83f562-1a27-4b2f-87e3-5ef91c53a04e": {
+      "type": "gt-page-header",
+      "settings": {
+        "heading_style": false,
+        "heading": "About us",
+        "text": "Globe, a leader in new energy gardening machinery, has been driving innovation in lithium battery technology, advanced brushless motors, and electronic control systems since 2007. Actively shaping the industry, the company has contributed to seven industry standards. Committed to building its proprietary brands, Greenworks boasts a stellar reputation in North America and Europe, with its lawn mowers, blowers, and other products consistently ranking as top sellers on platforms like Amazon throughout the year. In 2022, Globe achieved 5.2 billion RMB in revenue, with 21% of its workforce in R&D. This focus on innovation has led to 1,000+patents, including 366 for inventions. The company also employs 1,000+ R&D professionals and utilizes 300+ intelligent manufacturing robots and manipulators, driving efficiency and technological advancement.",
+        "background_color": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "text_color": "#26292b",
+        "min_height": false,
+        "min_height_value": 300,
+        "overlay": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "overlay_opacity": 0,
+        "anchor_links_snippet": false
+      }
+    },
+    "faaf2cb0-52bc-464c-a42b-07e8456e8a22": {
+      "type": "gt-usp-banner",
+      "blocks": {
+        "f4e166f8-41fd-42f2-8279-19dc75cad93b": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify://shop_images/Greenworks_6.jpg",
+            "title": "OUR BRAND",
+            "text": "As a leading authority in the global garden machinery industry, Globe is dedicated to building a lithium battery-based ecosystem, creatively developing multiple battery platforms including 24V, 48V, 60V, 80V, and 82V, and consistently delivering high-performance rechargeable products. A single battery can support multiple tools, thus forming an ecosystem centered on the battery pack that significantly reduces costs while enhancing brand loyalty and repurchase rates. This unwavering commitment improves the living spaces, garages, gardens, and environments of individuals. This transformation has made the task of home maintenance and environmental enhancement a truly enjoyable endeavor. Our brands include Greenworks and Greenworks Commercial, offering power tools, garden equipment, vehicles, and household cleaning appliances.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "0fbe262f-172c-49e9-9aa5-38f370a1b7fc": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify://shop_images/Greenworks_4.jpg",
+            "title": "R&D",
+            "text": "Globe employs an advanced global collaborative R&D system, focusing on the integration of emerging technologies such as IoT, artificial intelligence, and unmanned driving with the garden machinery industry. In areas such as electronic control, system control, battery packs, battery chargers, and intelligence, the company has accumulated a series of core technologies. The Zero Turn Mower received the 2018 Pro Tool Innovation Awards (PTIA), and the Lithium-ion All-Terrain Vehicle received the 2019 Pro Tool Innovation Awards (PTIA). The company has established specialized R&D centers in China, the United States, and Sweden. In 2020 and 2021, R&D expenses reached 186.8097 million yuan and 208.2506 million yuan, accounting for 4.35% and 4.16% of the operating income, respectively. The company has over 1,000 R&D and technical personnel, holding a total of 1,241 domestic and international patents.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "9342bab8-105c-41d9-b2ad-55d818dbfc76": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify://shop_images/Greenworks_1.jpg",
+            "title": "INTELLIGENT MANUFACTURING",
+            "text": "The vertically integrated intelligent manufacturing system is a core competitiveness. Globe has established product manufacturing systems in China, Vietnam and USA, encompassing over 80% of core components. 300 robots and automated tools have been deployed in Chinese and Vietnamese factories. We utilize automated inspection instruments like CCD and AOI, and our MES system sends real-time updates on quality, maintenance, and material shortages to management via smartphones. All process parameters are monitored and recorded online. Over 90% of greenworks production operates on a Make to Order (MTO) basis. Our production orders are meticulously planned using an Advanced Scheduling System (APS). The entire production process is closely monitored and tracked through our Manufacturing Execution System (MES). Furthermore, our Product Packing System effectively manages the delivery of finished products, closing the loop by providing order information back to the customer.",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "f345582b-6ff6-4522-8ad4-8fd1c1dc7b2d": {
+          "type": "usp",
+          "settings": {
+            "image": "shopify://shop_images/Greenworks_3.jpg",
+            "title": "RELEVANT TO OUR CUSTOMERS",
+            "text": "Greenworks, a manufacturer and brand owner specializing in new energy garden machinery, has cultivated a substantial customer base through its omni-channel marketing approach. The company has established enduring partnerships with renowned customers in North America and Europe, including Amazon, Walmart, CTC, Costco, The Home Depot, Harbor Freight Tools, Bauhaus, Leroy Merlin, Lowe’s and numerous other retail stores and e-commerce partners. Greenworks also collaborates with well-known brands such as Stihl, Toro, B&S, Stiga, and more. To adapt to consumer purchasing habits, enhance product sales efficiency, and ensure stability, the company has leveraged years of operational experience to establish a robust \"online + offline\" omni-channel marketing system. This system includes independent brand websites for greenworks (greenworkstools.com and greenworkstools.eu), ensuring comprehensive coverage of potential target consumers.",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "f4e166f8-41fd-42f2-8279-19dc75cad93b",
+        "0fbe262f-172c-49e9-9aa5-38f370a1b7fc",
+        "9342bab8-105c-41d9-b2ad-55d818dbfc76",
+        "f345582b-6ff6-4522-8ad4-8fd1c1dc7b2d"
+      ],
+      "settings": {
+        "merge": true,
+        "background_color": "#f5f5f5",
+        "lazy": false,
+        "loop": false
+      }
+    },
+    "9f1746d0-69e4-4b85-b00b-ebd27bab68d6": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "e574a45e-33fc-4571-8ca7-ac7870d9de1c": {
+          "type": "image_picker",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Greenworks_About_Us_2_e468f4e5-28a0-4406-b581-79a08430b160.jpg",
+            "above_fold": false
+          }
+        },
+        "01819486-4301-491e-aaf3-b642f94e01bc": {
+          "type": "video_picker",
+          "settings": {
+            "video": "shopify://files/videos/Greenworks 20221027 Brand Film 24V 30 Sec_Web_720.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "e574a45e-33fc-4571-8ca7-ac7870d9de1c",
+        "01819486-4301-491e-aaf3-b642f94e01bc"
+      ],
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "Making a difference",
+        "title_type": true,
+        "subheading": "",
+        "body": "<p>Greenworks is a young company with high ambitions for change. We want to change an industry that has already taken a step in the right direction and knows that the future is battery-powered. But how do you change an industry that is already changing? For us it's simple.It's not enough to follow industry and demand. We need to create the industry. Lead it. </p>",
+        "url_text": "Learn More",
+        "url": "",
+        "button_alignment": "left",
+        "button_style": "button-1",
+        "section_type": "full-width",
+        "reverse": false,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "banner_height": false
+      }
+    },
+    "3d130855-b142-46bd-96fa-1e5a18d30453": {
+      "type": "gt-text",
+      "blocks": {
+        "638ede00-774a-4488-81f8-578b4ac585b7": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "",
+            "anchor_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "638ede00-774a-4488-81f8-578b4ac585b7"
+      ],
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "‘Something smarter, more user-friendly, agile and sustainable.’",
+        "heading_style": true,
+        "text": "",
+        "text_alignment": "center",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "66aef050-d312-40be-a0f9-792663fffcef": {
+      "type": "gt-multi-collection-accordion",
+      "disabled": true,
+      "settings": {
+        "metaobject_handle": "test",
+        "title": "Sustainable solutions for you",
+        "text_colour": "#26292b",
+        "bg_color": "grey"
+      }
+    },
+    "a0029545-75d8-496f-8495-0ccc9cdd9f38": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "Power your Vision",
+        "heading_style": true,
+        "text": "",
+        "text_alignment": "center",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "2c7b4560-fe8b-4335-bfb6-74ad51ae98a0": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "ff71689b-1b3f-44a0-881f-b8708dff391a": {
+          "type": "image_picker",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/9_59749a7b-24f2-4053-8e08-860de69c262f.jpg",
+            "above_fold": false
+          }
+        },
+        "baae1e70-faee-434b-bc5a-ce779ce4cf4e": {
+          "type": "video_picker",
+          "settings": {
+            "video": "shopify://files/videos/Greenworks_24V Range.mp4-1280x720-ed63718.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "ff71689b-1b3f-44a0-881f-b8708dff391a",
+        "baae1e70-faee-434b-bc5a-ce779ce4cf4e"
+      ],
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "Your vision, <strong>our power</strong>",
+        "title_type": true,
+        "subheading": "",
+        "body": "<p>If there's anything we know how to do at Greenworks, it's innovation. And that's not in spite of our youth. It's because of it. Our youth makes us innovative, adaptable, and quick on our feet. Without destructive traditions, products or approaches, there's nothing to change. The distance between idea and action is non-existent. We know where we want to go – forward – and we know how to get there – powered by our modern, high-performance batteries and with a responsive, smart,sustainable and agile approach to the market. Above all, we know when – now. Greenworks needs to make a difference now. And it's not a day too soon. </p>",
+        "url_text": "Learn More",
+        "url": "",
+        "button_alignment": "left",
+        "button_style": "button-1",
+        "section_type": "full-width",
+        "reverse": false,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "banner_height": false
+      }
+    }
+  },
+  "order": [
+    "ba83f562-1a27-4b2f-87e3-5ef91c53a04e",
+    "faaf2cb0-52bc-464c-a42b-07e8456e8a22",
+    "9f1746d0-69e4-4b85-b00b-ebd27bab68d6",
+    "3d130855-b142-46bd-96fa-1e5a18d30453",
+    "66aef050-d312-40be-a0f9-792663fffcef",
+    "a0029545-75d8-496f-8495-0ccc9cdd9f38",
+    "2c7b4560-fe8b-4335-bfb6-74ad51ae98a0"
+  ]
+}

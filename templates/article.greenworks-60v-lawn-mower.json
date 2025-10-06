@@ -1,0 +1,101 @@
+{
+  "sections": {
+    "main": {
+      "type": "gt-main-article",
+      "settings": {
+      }
+    },
+    "8304d8b9-7bf1-4b31-add0-f32069d7e6cf": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "Greenworks 60V Lawn Mower",
+        "heading_style": true,
+        "text": "<p>In this video Tommy presents Greenworks GD60LM46SP. A versatile and smart 60V self-propelled lawn mower has variable speed designed for increased user experience and convenience for your demanding tasks. It has a progressive brushless motor, which dramatically reduces vibrations and requires minimal maintenance. The GD60LM46SP has a cutting width of 46 cm – wide enough to tackle an area up to 650m2 on one charge, and small enough to easily store vertically to save space. It is adaptable with a 3-in-1 function for mulching, rear collection and side discharge. The GD60LM46SP offers total convenience, with no petrol or electric cables to deal with. As part of the Greenworks 60V family, the battery can be used in a range of different tools, from grass trimmers, hedge trimmers to chainsaws.<a href=\"https:\/\/www.youtube.com\/hashtag\/embraceyouroutdoorspace\">#embraceyouroutdoorspace<\/a><a href=\"https:\/\/www.youtube.com\/hashtag\/greenworkstv\">#greenworkstv<\/a><\/p>",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#26292b",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "9e943f21-28f9-41ce-81c8-d5306a48f036": {
+      "type": "gt-featured-products",
+      "settings": {
+        "collection": "lawn-mowers",
+        "product_list": [
+          "60v-lawn-mower-46cm",
+          "60v-lawn-mower-46-cm-sp",
+          "60v-lawn-mower-51-cm-self-propelled"
+        ],
+        "btn_text": "View all Chainsaws"
+      }
+    },
+    "c45ad9f3-b86a-423c-a5df-f2cf5b590c11": {
+      "type": "gt-cta-banner",
+      "settings": {
+        "title": "View all our Lawn Mowers",
+        "body": "",
+        "url_one_text": "Click here",
+        "url": "shopify:\/\/collections\/lawn-mowers",
+        "url_two_text": "",
+        "url_two": "",
+        "title_type": true,
+        "colour": "#66b32e",
+        "button_one_style": "button-1",
+        "button_two_style": "button-1",
+        "background": "#ffffff",
+        "overlay_opacity": 100
+      }
+    },
+    "ba6e2794-4ce3-4266-a5a3-ccc6620ebd28": {
+      "type": "gt-text-image-slider",
+      "blocks": {
+        "3579c261-55b9-48b7-8d6b-ba6316a07973": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/Greenworks_180417_9985_warm_697547d7-6743-4b7e-a116-0f41deeefd8a.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "3579c261-55b9-48b7-8d6b-ba6316a07973"
+      ],
+      "settings": {
+        "title": "<strong>Blade Speed & Cut Quality<\/strong>",
+        "title_type": true,
+        "body": "<p>Blade speed and cut quality are more accurate indicators of lawn mower performance. After all, the end goal is to get the job done well and with energy to spare.<\/p><p>Brushless motors can maintain a high blade speed when needed. For example, a Greenworks lawn mower with SmartCut technology maintains a constant blade tip speed to ensure a clean cut. Many electric lawn mower models also have a turbo button for tricky grass sections that need an extra power boost.<\/p>",
+        "colour": "#26292b",
+        "background": "#f5f5f5",
+        "collection": "",
+        "product": "",
+        "btn_text": "View Collection",
+        "anchor_text": "link"
+      }
+    },
+    "2b366ae7-b513-4cb3-b499-1380cac28094": {
+      "type": "gt-article-slider",
+      "settings": {
+        "dark": false,
+        "heading": "Related Articles",
+        "text": "<p>Also browse through our different gardening- and DYI-Blog articles. Discover general tipps that improve your gardening skills and learn helpful things about our tools and how to use them the most efficient way!<\/p>",
+        "blog": "",
+        "articles_to_show": 10,
+        "anchor_text": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "8304d8b9-7bf1-4b31-add0-f32069d7e6cf",
+    "9e943f21-28f9-41ce-81c8-d5306a48f036",
+    "c45ad9f3-b86a-423c-a5df-f2cf5b590c11",
+    "ba6e2794-4ce3-4266-a5a3-ccc6620ebd28",
+    "2b366ae7-b513-4cb3-b499-1380cac28094"
+  ]
+}

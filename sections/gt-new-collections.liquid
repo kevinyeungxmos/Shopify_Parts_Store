@@ -1,0 +1,43 @@
+{% for block in section.blocks %}
+  <div class="collection-card">
+    {% if block.type == 'collection_item' and block.settings.collection_list != blank %}
+      <a href="{{ block.settings.collection_list.url }}" aria-label="Link to {{ block.settings.collection_list.title }}">
+        {% if block.settings.collection_list.featured_image != blank %}
+          <img src="{{ block.settings.collection_list.featured_image | img_url: '500x500' }}" alt="{{ block.settings.collection_list.title }}" loading="lazy" decoding="async">
+        {% endif %}
+        <h2>{{ block.settings.collection_list.title }}</h2>
+      </a>
+    {% endif %}
+  </div>
+{% endfor %}
+
+
+{% schema %}
+{
+  "name": "GT New Collections",
+  "tag": "section",
+  "class": "collection-item",
+  "settings": [
+
+    
+  ],
+  "blocks": [
+        {
+      "name": "Collections Item",
+      "type": "collection_item",
+      "settings": [
+        {
+            "type": "collection",
+            "id": "collection_list",
+            "label": "Collections"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GT New Collections"
+    }
+  ]
+}
+{% endschema %}

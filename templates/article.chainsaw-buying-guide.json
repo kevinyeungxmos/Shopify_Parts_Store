@@ -1,0 +1,538 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "2b366ae7-b513-4cb3-b499-1380cac28094": {
+      "type": "gt-article-slider",
+      "disabled": true,
+      "settings": {
+        "dark": false,
+        "heading": "Related Articles",
+        "text": "<p>Also browse through our different gardening- and DYI-Blog articles. Discover general tipps that improve your gardening skills and learn helpful things about our tools and how to use them the most efficient way!<\/p>",
+        "blog": "",
+        "articles_to_show": 10,
+        "anchor_text": ""
+      }
+    },
+    "gt_main_article_M7tCYT": {
+      "type": "gt-main-article",
+      "disabled": true,
+      "settings": {
+      }
+    },
+    "gt_page_header_6THhXy": {
+      "type": "gt-page-header",
+      "settings": {
+        "heading_style": false,
+        "heading": "<strong>Chainsaw Buying Guide<\/strong>",
+        "text": "Are you in search of a new battery-powered chainsaw? Let's take a closer look at some essential factors before the purchase and figure out how to find the perfect chainsaw for your needs, in the right size.",
+        "background_color": "linear-gradient(180deg, rgba(238, 238, 238, 1), rgba(238, 238, 238, 1) 100%)",
+        "text_color": "#26292b",
+        "min_height": false,
+        "min_height_value": 500,
+        "overlay": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "overlay_opacity": 30,
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_pkJ7MR": {
+      "type": "gt-text",
+      "blocks": {
+        "anchor_links_4Tg4h4": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "",
+            "anchor_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "anchor_links_4Tg4h4"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "",
+        "heading_style": false,
+        "text": "<p>Are you in the market for a new battery-powered chainsaw? Choosing a chainsaw can be a little daunting at first glance – but once you take a closer look, you’ll be able to pick the best chainsaw to fit your needs. Before you purchase, let’s dive into a few factors to consider – and learn how to find the perfect-sized chainsaw to add to your tool lineup.<\/p>",
+        "text_alignment": "center",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_fYGXz9": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "… What Bar Length Do I Need?",
+        "heading_style": false,
+        "text": "<p>The Bar length is one of the most important factors when purchasing a chainsaw. Here at <strong>Greenworks<\/strong>, our bar lengths vary from 10 cm to 40 cm – we truly have a chainsaw for every task.<\/p><p>Shorter chainsaws give you less cutting capacity, while longer chainsaws provide a larger available cutting capacity in one pass. It’s important to note that larger chainsaws with longer bar lengths can also be more difficult to handle – so it’s a good idea to always match your task to your chainsaw size.<\/p><p>Landscapers follow the rule of inches, meaning your residential chainsaw bar length should be 5 cm longer than the active cutting area. For example, if you’re cutting a 25 cm log in one pass, you'll need a chainsaw with a 30 cm bar length. Of course, you can cut large branches\/logs with a smaller chainsaw – just be prepared that it will take multiple passes.<\/p><p><strong>30 cm - 36 cm | <\/strong>Trimming, pruning, limbing, felling small trees<\/p><p><strong>40 cm - 46 cm |<\/strong> Felling medium trees, firewood cutting<\/p>",
+        "text_alignment": "left",
+        "text_full_width": false,
+        "change_text_color": true,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_video_image_ce4wqC": {
+      "type": "gt-text-video-image",
+      "disabled": true,
+      "settings": {
+        "colour": "#000000",
+        "background": "#ffffff",
+        "title": "",
+        "title_type": false,
+        "subheading": "",
+        "body": "<p>Bar length is one of the most important factors when purchasing a chainsaw. Here at <strong>Greenworks<\/strong>, our bar lengths vary from 10 cm to 40 cm – we truly have a chainsaw for every task.<\/p><p>Shorter chainsaw bars give you less cutting capacity, while longer chainsaw bars provide a larger available cutting capacity in one pass. It’s important to note that larger chainsaws with longer bar lengths can also be more difficult to handle – so it’s a good idea to always match your task to your chainsaw size.<\/p><p>Landscapers follow the rule of inches, meaning your residential chainsaw bar length should be 5 cm longer than the active cutting area. For example, if you’re cutting a 25 cm log in one pass, you'll need a chainsaw with a 30 cm bar length. Of course, you can cut large branches\/logs with a smaller bar – just be prepared that it will take multiple passes.<\/p>",
+        "url_text": "Learn More",
+        "url": "",
+        "button_alignment": "left",
+        "button_style": "button-1",
+        "section_type": "full-width",
+        "reverse": false,
+        "layout": "right",
+        "mobile_layout": "bottom",
+        "banner_height": false
+      }
+    },
+    "gt_text_GYzTkV": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "Factors to Consider Before You Buy",
+        "heading_style": false,
+        "text": "<p>In addition to the all-important bar length decision, here are a few other factors to consider before buying a new chainsaw:<\/p><p><strong>Usage:<\/strong> How often will you use your chainsaw? Based on the frequency and purpose of use, you can determine which chainsaw size best suits your needs.<\/p><p><strong>Project size: <\/strong>How big are the branches and limbs that you’ll be cutting down? Matching chainsaw size to project size helps to set you up for success.<\/p><p><strong>Comfort level: <\/strong>How familiar are you with chainsaws? A smaller chainsaw provides beginners with maximum control and comfort. Experienced users looking to upgrade their equipment will feel right at home with a longer bar length.<\/p><p><strong>Platform:<\/strong> Are you already on a voltage series? Here at Greenworks, we offer a variety of chainsaw voltage options, including <a href=\"https:\/\/www.greenworkstools.com\/collections\/chainsaws?sort_by=manual&filter.p.m.attribute.voltage=24V\" target=\"_blank\" title=\"Greenworks 24V chainsaws\">24V<\/a>, <a href=\"https:\/\/www.greenworkstools.com\/collections\/chainsaws?sort_by=manual&filter.p.m.attribute.voltage=40V\" target=\"_blank\" title=\"Greenworks 40V chainsaws\">40V<\/a> and <a href=\"https:\/\/www.greenworkstools.com\/collections\/chainsaws?sort_by=manual&filter.p.m.attribute.voltage=60V\" target=\"_blank\" title=\"Greenworks 60V chainsaws\">60V<\/a> <strong>.<\/strong><\/p>",
+        "text_alignment": "center",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#66b32e",
+        "background_color": false,
+        "background": "",
+        "overlay_opacity": 45,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_cta_banner_zTTC9n": {
+      "type": "gt-cta-banner",
+      "settings": {
+        "title": "How to Choose a Battery-Powered Chainsaw",
+        "body": "",
+        "url_one_text": "",
+        "url": "",
+        "url_two_text": "",
+        "url_two": "",
+        "title_type": true,
+        "colour": "#66b32e",
+        "button_one_style": "button-1",
+        "button_two_style": "button-1",
+        "background": "#f5f5f5",
+        "overlay_opacity": 95
+      }
+    },
+    "gt_text_rqJzTf": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h2",
+        "h_size": "large",
+        "heading": "<strong>Cut Limbs & Branches | 30 - 36 cm Bar Length Chainsaws<\/strong>",
+        "heading_style": true,
+        "text": "<ul><li>Project: yard work, limb thinning, trimming, pruning, limb<br\/>removal, felling small trees<\/li><li>Bar lengths: 30 - 36 cm<\/li><li>Ideal Limb Size: 25 - 31 cm<\/li><li>Comfort\/experience level: Beginner<\/li><\/ul>",
+        "text_alignment": "center",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#66b32e",
+        "background_color": false,
+        "background": "",
+        "overlay_opacity": 0,
+        "overlay_background": "",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_cta_banner_8f9qWp": {
+      "type": "gt-cta-banner",
+      "disabled": true,
+      "settings": {
+        "title": "Cut Limbs & Branches | 30 - 36 cm Bar Length Chainsaws",
+        "body": "<ul><li><strong>Project: yard work, limb thinning, trimming, pruning, limb<br\/>removal, felling small trees<\/strong><\/li><li><strong>Bar lengths: 30 - 36 cm<\/strong><\/li><li><strong>Ideal Limb Size: 25 - 31 cm<\/strong><\/li><li><strong>Comfort\/experience level: Beginner<\/strong><\/li><\/ul>",
+        "url_one_text": "",
+        "url": "",
+        "url_two_text": "",
+        "url_two": "",
+        "title_type": true,
+        "colour": "#66b32e",
+        "button_one_style": "button-1",
+        "button_two_style": "button-1",
+        "background": "#ffffff",
+        "overlay_opacity": 0
+      }
+    },
+    "gt_text_video_image_YJ369z": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "image_picker_D6mfna": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/4824V_GD24CS30_2006807_Chainsaw_02.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_D6mfna"
+      ],
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "30 cm Bar Length",
+        "title_type": true,
+        "subheading": "<p>Greenworks 24V 30cm Battery-Powered Chainsaw<\/p>",
+        "body": "<p>If you’re looking for an amazing beginner chainsaw – or the perfect compliment to your workhouse chainsaw – you’ve met your match. With the Greenworks 24V 30cm Chainsaw, you’ll be trimming limbs up to 25cm in one pass. And with the included 24V 4.0 Ah USB battery, you have plenty of power to spare.<\/p><ul><li>Bar length: 30 cm<\/li><li>Cuts per charge: 85+<\/li><li>Ideal limb size: 25 cm<\/li><li>Push button start: No prime, no choke, no pull™<\/li><\/ul><p><\/p>",
+        "url_text": "View Product",
+        "url": "shopify:\/\/products\/24v-chainsaw-30-cm",
+        "button_alignment": "left",
+        "button_style": "button-1",
+        "section_type": "inner",
+        "reverse": false,
+        "layout": "right",
+        "mobile_layout": "bottom",
+        "banner_height": false
+      }
+    },
+    "gt_spacer_rydWb4": {
+      "type": "gt-spacer",
+      "disabled": true,
+      "settings": {
+        "height": 60,
+        "bg_color": "#ffffff"
+      }
+    },
+    "gt_text_video_image_Yx9w3t": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "image_picker_YKn7Da": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/40V_GD40CS15_2005707_Chainsaw_1.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_YKn7Da"
+      ],
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "35 cm Bar Length",
+        "title_type": true,
+        "subheading": "<p>Greenworks 40V 35cm Battery-Powered Chainsaw<\/p>",
+        "body": "<p>If you’d like to add a 35 cm chainsaw to your tool arsenal, the Greenworks 40V 35cm Battery-Powered Chainsaw with a 2.5 Ah battery is a gold-star winner. And with 50+ cuts per charge, you’ll knock out any home trimming projects in no time.<\/p><ul><li>Bar length: 35 cm<\/li><li>Cuts per charge: 50+<\/li><li>Ideal limb size: 30 cm<\/li><li>Push button start: No prime, no choke, no pull™<\/li><\/ul><p><\/p>",
+        "url_text": "View Product",
+        "url": "shopify:\/\/products\/40v-chainsaw-1-5-kw-35-cm",
+        "button_alignment": "left",
+        "button_style": "button-1",
+        "section_type": "inner",
+        "reverse": false,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "banner_height": false
+      }
+    },
+    "gt_spacer_PmWXcn": {
+      "type": "gt-spacer",
+      "disabled": true,
+      "settings": {
+        "height": 60,
+        "bg_color": "#ffffff"
+      }
+    },
+    "gt_text_video_image_9ex9UB": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "image_picker_DxxiNK": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/GD24X2CS36_20230627_03.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_DxxiNK"
+      ],
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "36 cm Bar Length",
+        "title_type": true,
+        "subheading": "<p>Greenworks 24V+24V 36cm Battery-Powered Chainsaw<\/p>",
+        "body": "<p>When you’re in the market for maximum power and cut time, the Greenworks 2x24V 36cm Battery-Powered Chainsaw checks every box – and with up to 150 cuts per charge, what’s not to love? Harness the power of two 24V batteries for 48V of cutting power.<\/p><ul><li>Bar length: 36 cm<\/li><li>Cuts per charge: 150+<\/li><li>Ideal limb size: 31 cm<\/li><li>Push button start: No prime, no choke, no pull™<\/li><\/ul>",
+        "url_text": "View Product",
+        "url": "shopify:\/\/products\/24v-24v-chainsaw-36-cm",
+        "button_alignment": "left",
+        "button_style": "button-1",
+        "section_type": "inner",
+        "reverse": false,
+        "layout": "right",
+        "mobile_layout": "bottom",
+        "banner_height": false
+      }
+    },
+    "gt_text_ne8hMY": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "<strong>Cut Larger Limbs & Trees | 40 - 46 cm Bar Length Chainsaws<\/strong>",
+        "heading_style": true,
+        "text": "<ul><li>Project: Firewood cutting, felling 38 - 48 cm medium-diameter<br\/>trees<\/li><li>Bar lengths: 40 - 46 cm<\/li><li>Limb\/trunk size: 35 - 41 cm<\/li><li>Gas equivalence: 42 - 45 ml<\/li><li>Comfort\/experience level: Baseline skills\/familiarity<\/li><\/ul>",
+        "text_alignment": "center",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_video_image_BqTiBB": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "image_picker_QDmWe7": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/GD60CS40-1.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_QDmWe7"
+      ],
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "40cm Bar Length hello test for extra title",
+        "title_type": true,
+        "subheading": "<p>Greenworks 60V 40cm Battery-Powered Chainsaw<\/p>",
+        "body": "<p>If you're considering upgrading to a 40 cm chainsaw, the Greenworks 60V 40cm Battery-Powered Chainsaw is faster than a 42 ml gas-powered chainsaw – and all without the usual hassle. With over 140 cuts per charge, this powerful tool surely has enough power to tackle any task.<\/p><ul><li>Bar length: 40 cm<\/li><li>Cuts per charge: 140+<\/li><li>Limb\/trunk size: 35 cm<\/li><li>Push button start: No prime, no choke, no pull™<\/li><\/ul>",
+        "url_text": "View Product",
+        "url": "shopify:\/\/products\/60v-chainsaw-40cm",
+        "button_alignment": "left",
+        "button_style": "button-1",
+        "section_type": "inner",
+        "reverse": false,
+        "layout": "right",
+        "mobile_layout": "bottom",
+        "banner_height": false
+      }
+    },
+    "gt_spacer_LMWDaQ": {
+      "type": "gt-spacer",
+      "disabled": true,
+      "settings": {
+        "height": 60,
+        "bg_color": "#ffffff"
+      }
+    },
+    "gt_text_video_image_6BYBGe": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "image_picker_jAaDqN": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/GD40CS18-1.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_jAaDqN"
+      ],
+      "disabled": true,
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "40 cm Bar Length Honorable Mention",
+        "title_type": true,
+        "subheading": "<p>Greenworks 48V (2x24V) 40cm Battery-Powered Chainsaw<\/p>",
+        "body": "<p>If you’re on the 48V platform, the Greenworks 48V (2x24V) 16” Battery-Powered Chainsaw combines two 24V batteries for 48 volts of pure<br\/>power. And with more than 150+ cuts per charge and an easy push-button start, this chainsaw workhorse is ready to get it done – anytime.<\/p><ul><li>Bar length: 16\"<\/li><li>Cuts per charge: 150+ on 4x4 lumber<\/li><li>Limb\/trunk size: 14 inches<\/li><li>Push button start: No prime, no choke, no pull™<\/li><li>What's included: Two (2) 4.0 Ah batteries and one (1) dual charger<\/li><li>Powers up: 125+ tools with any Greenworks 24V battery<\/li><\/ul>",
+        "url_text": "View Product",
+        "url": "",
+        "button_alignment": "left",
+        "button_style": "button-1",
+        "section_type": "full-width",
+        "reverse": false,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "banner_height": false
+      }
+    },
+    "gt_spacer_CPUJPk": {
+      "type": "gt-spacer",
+      "disabled": true,
+      "settings": {
+        "height": 60,
+        "bg_color": "#ffffff"
+      }
+    },
+    "gt_text_rxkYaM": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "Greenworks Chainsaw Features: Best in Class",
+        "heading_style": false,
+        "text": "<p>Greenworks battery-powered chainsaws come standard with some pretty handy benefits. Some of our favorite features include:<\/p><p><strong>Easy start - every time<\/strong>: No more fighting the pull cord to start up a gas chainsaw. With Greenworks, our push-button start makes the cord hassle a thing of the past.<\/p><p><strong>Auto-oiler mechanism<\/strong>: No more messing with oil – our auto-oiler mechanism keeps the chain lubricated for maximum performance.<\/p><p><strong>Side-mounted chain tension<\/strong>: Gives you easy access for bar and chain maintenance.<\/p><p><strong>Lightweight<\/strong>: Our ergonomic design is easy to use and at least 20% lighter than comparable gas models – giving you more control and less fatigue.<\/p><p><strong>Less vibration<\/strong>: In addition to being more comfortable, less vibration in Greenworks chainsaws mean you can work for longer with more accuracy.<\/p><p><strong>Quiet<\/strong>: Say goodbye to the ear-splitting buzz of gas chainsaws. Electric chainsaws are quieter to use because electric motors produce less noise than gas motors, making for more content eardrums (and neighbors!).<\/p>",
+        "text_alignment": "right",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 75,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_cta_banner_hM4jWc": {
+      "type": "gt-cta-banner",
+      "settings": {
+        "title": "Ready to take a look at our chainsaw lineup? Check out our arsenal of chainsaws – we have a bar length and voltages to fit every need.",
+        "body": "",
+        "url_one_text": "",
+        "url": "",
+        "url_two_text": "",
+        "url_two": "",
+        "title_type": true,
+        "colour": "#000000",
+        "button_one_style": "button-1",
+        "button_two_style": "button-1",
+        "background": "#f5f5f5",
+        "overlay_opacity": 0
+      }
+    },
+    "9e943f21-28f9-41ce-81c8-d5306a48f036": {
+      "type": "gt-featured-products",
+      "settings": {
+        "collection": "chainsaws",
+        "product_list": [
+          "24v-chainsaw-30-cm",
+          "40v-chainsaw-1-8-kw-40-cm",
+          "60v-chainsaw-40cm"
+        ],
+        "btn_text": "View Collection"
+      }
+    },
+    "gt_multi_text_y3pNQd": {
+      "type": "gt-multi-text",
+      "blocks": {
+        "text_kVirdH": {
+          "type": "text",
+          "settings": {
+            "heading_tag": "h1",
+            "h_size": "large",
+            "heading": "Heading",
+            "heading_style": false,
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<\/p>",
+            "text_full_width": false,
+            "change_text_color": true,
+            "text_color": "#000000"
+          }
+        },
+        "links_MQQymf": {
+          "type": "links",
+          "settings": {
+            "link_text_1": "Test 1",
+            "link_url_1": "shopify:\/\/collections\/24v",
+            "link_style_1": "button-1",
+            "link_text_2": "Test 2",
+            "link_url_2": "shopify:\/\/collections\/60v",
+            "link_style_2": "button-2"
+          }
+        },
+        "image_xyHMtk": {
+          "type": "image",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/2banner_f20bfb5d-16c8-4916-81d1-d2bd6f5f7a39.jpg",
+            "image_full_width": false
+          }
+        },
+        "text_z43XJY": {
+          "type": "text",
+          "settings": {
+            "heading_tag": "h1",
+            "h_size": "large",
+            "heading": "Heading",
+            "heading_style": false,
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<\/p>",
+            "text_full_width": true,
+            "change_text_color": true,
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "text_kVirdH",
+        "links_MQQymf",
+        "image_xyHMtk",
+        "text_z43XJY"
+      ],
+      "settings": {
+        "alignment": "center",
+        "background": "#ffffff",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)"
+      }
+    }
+  },
+  "order": [
+    "2b366ae7-b513-4cb3-b499-1380cac28094",
+    "gt_main_article_M7tCYT",
+    "gt_page_header_6THhXy",
+    "gt_text_pkJ7MR",
+    "gt_text_fYGXz9",
+    "gt_text_video_image_ce4wqC",
+    "gt_text_GYzTkV",
+    "gt_cta_banner_zTTC9n",
+    "gt_text_rqJzTf",
+    "gt_cta_banner_8f9qWp",
+    "gt_text_video_image_YJ369z",
+    "gt_spacer_rydWb4",
+    "gt_text_video_image_Yx9w3t",
+    "gt_spacer_PmWXcn",
+    "gt_text_video_image_9ex9UB",
+    "gt_text_ne8hMY",
+    "gt_text_video_image_BqTiBB",
+    "gt_spacer_LMWDaQ",
+    "gt_text_video_image_6BYBGe",
+    "gt_spacer_CPUJPk",
+    "gt_text_rxkYaM",
+    "gt_cta_banner_hM4jWc",
+    "9e943f21-28f9-41ce-81c8-d5306a48f036",
+    "gt_multi_text_y3pNQd"
+  ]
+}

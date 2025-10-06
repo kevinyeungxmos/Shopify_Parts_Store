@@ -1,0 +1,255 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "gt-page",
+      "disabled": true,
+      "settings": {
+        "hide_breadcrumbs": false,
+        "hide_title": false
+      }
+    },
+    "gt_page_header_9xYVeA": {
+      "type": "gt-page-header",
+      "blocks": {
+        "anchor_links_XRjain": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Lawn Mowers",
+            "anchor_link": "lawn-mowers"
+          }
+        },
+        "anchor_links_ippLiY": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Robotic Mowers",
+            "anchor_link": "robotics"
+          }
+        },
+        "anchor_links_p4Pgha": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Chainsaws",
+            "anchor_link": "chainsaws"
+          }
+        },
+        "anchor_links_fNGcXg": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Grass Trimmers",
+            "anchor_link": "grass-trimmers"
+          }
+        },
+        "anchor_links_eEfbiG": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Leaf Blowers",
+            "anchor_link": "blowers"
+          }
+        },
+        "anchor_links_kH9QtD": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Batteries & Chargers",
+            "anchor_link": "batteries"
+          }
+        },
+        "anchor_links_qjBRnY": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Hedge Trimmers",
+            "anchor_link": "hedge-trimmers"
+          }
+        },
+        "anchor_links_KJ98zH": {
+          "type": "anchor_links",
+          "settings": {
+            "link_text": "Pressure Washers",
+            "anchor_link": "pressure-washers"
+          }
+        }
+      },
+      "block_order": [
+        "anchor_links_XRjain",
+        "anchor_links_ippLiY",
+        "anchor_links_p4Pgha",
+        "anchor_links_fNGcXg",
+        "anchor_links_eEfbiG",
+        "anchor_links_kH9QtD",
+        "anchor_links_qjBRnY",
+        "anchor_links_KJ98zH"
+      ],
+      "name": "GT Page Header",
+      "settings": {
+        "heading_style": true,
+        "heading": "Product - FAQs",
+        "text": "We want you to be completely satisfied with your Greenworks product. That's why we've collected frequently asked questions to make sure you get all the information you need.",
+        "background_color": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(238, 238, 238, 1) 100%)",
+        "text_color": "#000000",
+        "min_height": false,
+        "min_height_value": 300,
+        "overlay": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "overlay_opacity": 30,
+        "anchor_links_snippet": true
+      }
+    },
+    "48f4dcfa-19b1-47c3-ad70-6179097babf3": {
+      "type": "gt-faq-group-accordions",
+      "blocks": {
+        "1b9cea62-cb29-4eab-a707-d6676aa5f2d5": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "lawn-mower-support",
+            "heading": "Lawn Mower Support",
+            "image": "shopify://shop_images/G40LM41-PLPH__38799.png",
+            "above_fold": false,
+            "anchor": true,
+            "anchor_id": "lawn-mowers"
+          }
+        },
+        "7675e1a2-0f16-4b4a-9659-0b27db9cc3ce": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "robotic-mower-support",
+            "heading": "Robotic Mower Support",
+            "image": "shopify://shop_images/Optimow-S-M-PLP-1000x1000-a006145.png",
+            "above_fold": false,
+            "anchor": true,
+            "anchor_id": "robotics"
+          }
+        },
+        "36d5d3a5-6759-44a2-9eab-269946e8950e": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "chainsaws-support",
+            "heading": "Chainsaws Support",
+            "image": "shopify://shop_images/GD24CS30-PH__47166.png",
+            "above_fold": false,
+            "anchor": true,
+            "anchor_id": "chainsaws"
+          }
+        },
+        "8b920be6-5a4f-42f8-ad57-b718c4e20eb2": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "grass-trimers-support",
+            "heading": "Grass Trimmers Support",
+            "image": "shopify://shop_images/G24LT33II-2113007-1000x1000-a006145.png",
+            "above_fold": false,
+            "anchor": true,
+            "anchor_id": "grass-trimmers"
+          }
+        },
+        "11493a46-0bb8-4ab4-9fe8-850aa320f541": {
+          "type": "faq_selector",
+          "disabled": true,
+          "settings": {
+            "ref": "cordless-tools-support",
+            "heading": "Cordless Tools Support",
+            "image": "shopify://shop_images/G24DD-PL-1_png.webp",
+            "above_fold": false,
+            "anchor": false,
+            "anchor_id": ""
+          }
+        },
+        "d8d97335-9948-4f6a-a85b-5bd8610ea5e8": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "leaf-blowers-support",
+            "heading": "Leaf Blowers Support",
+            "image": "shopify://shop_images/G40AB-NEW_1__71339.png",
+            "above_fold": false,
+            "anchor": true,
+            "anchor_id": "blowers"
+          }
+        },
+        "c3296630-5c2f-49c3-a803-211c5e10362f": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "batteries-chargers-support",
+            "heading": "Batteries & Chargers Support",
+            "image": "shopify://shop_images/GSK24B4-PH__50264.png",
+            "above_fold": false,
+            "anchor": true,
+            "anchor_id": "batteries"
+          }
+        },
+        "624839bf-5943-4f69-b252-530ec861b5fb": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "hedge-trimmers-support",
+            "heading": "Hedge Trimmers Support",
+            "image": "shopify://shop_images/G24HT56II-1000x1000-a006145.png",
+            "above_fold": false,
+            "anchor": true,
+            "anchor_id": "hesge-trimmers"
+          }
+        },
+        "faq_selector_Bjgirq": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "pressure-washer-support",
+            "heading": "Pressure Washer Support",
+            "image": "shopify://shop_images/G24PW__78800.png",
+            "above_fold": false,
+            "anchor": true,
+            "anchor_id": "pressure-washers"
+          }
+        }
+      },
+      "block_order": [
+        "1b9cea62-cb29-4eab-a707-d6676aa5f2d5",
+        "7675e1a2-0f16-4b4a-9659-0b27db9cc3ce",
+        "36d5d3a5-6759-44a2-9eab-269946e8950e",
+        "8b920be6-5a4f-42f8-ad57-b718c4e20eb2",
+        "11493a46-0bb8-4ab4-9fe8-850aa320f541",
+        "d8d97335-9948-4f6a-a85b-5bd8610ea5e8",
+        "c3296630-5c2f-49c3-a803-211c5e10362f",
+        "624839bf-5943-4f69-b252-530ec861b5fb",
+        "faq_selector_Bjgirq"
+      ],
+      "settings": {}
+    },
+    "480aa9c2-55c4-4255-8cf0-5448d8519838": {
+      "type": "gt-faqs",
+      "disabled": true,
+      "settings": {
+        "ref": "lawn-mower-support",
+        "heading": "",
+        "link": ""
+      }
+    },
+    "340fa0a7-8458-43e8-9506-d01608a46161": {
+      "type": "gt-contact-page",
+      "blocks": {
+        "ab2851dc-4198-4fb7-a3a3-84deb56da790": {
+          "type": "text",
+          "settings": {
+            "heading": "We didn't answer your question?",
+            "text": "No problem, just fill out the contact form below and we will get back to you as soon as possible."
+          }
+        }
+      },
+      "block_order": [
+        "ab2851dc-4198-4fb7-a3a3-84deb56da790"
+      ],
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "gt_page_header_9xYVeA",
+    "48f4dcfa-19b1-47c3-ad70-6179097babf3",
+    "480aa9c2-55c4-4255-8cf0-5448d8519838",
+    "340fa0a7-8458-43e8-9506-d01608a46161"
+  ]
+}

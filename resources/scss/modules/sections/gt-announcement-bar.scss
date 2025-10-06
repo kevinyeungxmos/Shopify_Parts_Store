@@ -1,0 +1,49 @@
+.announcement-bar {
+    overflow: hidden;
+    position: relative;
+    z-index: 70;
+    height: 30px;
+
+    // Loading Styles
+    &.loading {
+        height: 30px; 
+        max-height: 30px; 
+        .announcement-bar-slider .swiper-slide { opacity: 0; }
+    }
+
+    .announcement-bar-slider {
+        min-height: 30px;
+        overflow: visible;
+        align-items: stretch;
+        color: #fff;
+        
+        .swiper-slide {
+            height: auto;
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            
+            white-space: nowrap;
+            text-align: center;
+            padding: 5px 0;
+            
+            font-size: 14px; 
+            // font-weight: bold;
+            
+            // Loaded styles
+            opacity: 1; 
+            transition: opacity .15s ease-in .3s;
+            
+            a {
+                color: var(--text-alternate-color);
+            }
+            
+            .icon {
+                width: auto;
+                height: 16px; 
+                object-fit: contain;
+            }
+        }
+    }
+}

@@ -1,0 +1,104 @@
+@import '../../breakpoints.scss';
+
+.gt-usp-banner-section {
+    padding-top: 69px;
+    overflow: hidden;
+}
+.usp-banner-section {
+    //overflow: hidden;
+
+    .usp-banner.page-width {
+        padding: 0 1.5rem;
+        @include from-sm {
+            padding: 0 5rem;
+        }
+        
+        .swiper-wrapper {
+            width: 100%;  
+        }
+    }
+    &.merge {
+        .usp-banner {
+            overflow: unset;
+            transform: translatey(-68.5px);
+        }
+    }
+    
+    
+    // USP Card
+    .usp-card {
+        height: auto;
+        display: flex; 
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        
+        // Image 
+        .image {
+            overflow: hidden;
+            isolation: isolate; 
+            position: relative; 
+            border-radius: 50%;
+            height: 0;
+            max-height: 0;
+            width: 137px;
+            padding-bottom: 137px;
+            margin: 0 auto;
+            
+            img, svg {
+                width: 100%; 
+                height: 100%; 
+                object-fit: contain;
+                position: absolute; 
+                inset: 0; 
+            }
+            
+            &::before {
+                content: "";
+                width: 130px; 
+                height: 130px; 
+                border-radius: 50%;
+                background: var(--accent-1-color);
+                
+                position: absolute; 
+                inset: 50% auto auto 50%; 
+                translate: -50% -50%;
+                pointer-events: none;
+
+                @include to-xs {
+                    width: 110px;
+                    height: 110px;
+                }
+            }
+        }
+
+        // Shared Content Styles
+        .title, .text, .link {
+            width: 100%; 
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: center;
+            color: var(--text-primary-color);
+            max-width: 288px;
+        }
+        
+        // Title 
+        .title {
+            font-size: 20px; 
+            font-weight: bold;
+            font-stretch: condensed; 
+        }
+        
+        // Text 
+        .text { flex: 1; }
+        
+        .link {
+            font-size: 14px; 
+            font-weight: bold;
+            text-decoration: underline; 
+            text-underline-offset: 2px;
+        }
+    }
+    
+}

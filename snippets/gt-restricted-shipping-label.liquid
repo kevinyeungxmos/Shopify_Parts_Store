@@ -1,0 +1,43 @@
+{% comment %} 
+    Accepts
+    Type - product, variant or cart_item
+{% endcomment %}
+
+{%- liquid
+    assign check_zip_code = "restricted_shipping.product_warnings.check_zip_code" | t | default: "Check ZIP code" 
+    assign variant_has_restricted_shipping = "restricted_shipping.product_warnings.variant_has_restricted_shipping" | t | default: "This variant has restricted shipping"
+    assign product_has_restricted_shipping = "restricted_shipping.product_warnings.product_has_restricted_shipping" | t | default: "This product has restricted shipping"
+    assign cart_item_has_restricted_shipping = "restricted_shipping.product_warnings.cart_item_has_restricted_shipping" | t | default: "This item has restricted shipping"
+-%}
+{% case type %}
+    {% when "variant" %}
+        <div class="restricted-warning" restricted-{{- type -}}-warning>
+            <button class="button-1" restricted-shipping-open data-type="variant">
+                <div class="icon">
+                    <img src="{{ 'package-x.svg' | asset_url }}" width="20px" height="20px" alt="Warning icon" loading="lazy" decoding="async" />
+                </div>
+                {{ check_zip_code }}
+            </button>
+            <div>{{ variant_has_restricted_shipping }}</div>
+        </div>
+    {% when "product" %}
+        <div class="restricted-warning" restricted-{{- type -}}-warning>
+            <button class="button-1" restricted-shipping-open data-type="product">
+                <div class="icon">
+                    <img src="{{ 'package-x.svg' | asset_url }}" width="20px" height="20px" alt="Warning icon" loading="lazy" decoding="async" />
+                </div>
+                {{ check_zip_code }}
+            </button>
+            <div>{{ product_has_restricted_shipping }}</div>
+        </div>
+        {% when "cart_item" %}
+            <div class="restricted-warning" restricted-{{- type -}}-warning>
+                <button class="button-1" restricted-shipping-open data-type="">
+                    <div class="icon">
+                        <img src="{{ 'package-x.svg' | asset_url }}" width="20px" height="20px" alt="Warning icon" loading="lazy" decoding="async" />
+                    </div>
+                    {{ check_zip_code }}
+                </button>
+                <div>{{ cart_item_has_restricted_shipping }}</div>
+            </div>
+{% endcase %} 

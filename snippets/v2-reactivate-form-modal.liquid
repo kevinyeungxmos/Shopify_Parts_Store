@@ -1,0 +1,21 @@
+{% capture reactivate_form %}
+    <div class="heading-lg">
+        Re-activate your account
+    </div>
+    <p>Please enter the email address associated with your account. You will then receive as email to re-activate your account.</p>
+    <form>
+        <div class="field">
+            <label>Email<br>
+                <input type="email" name="email" placeholder="example@email.com" required>
+            </label>
+        </div>
+        <button type="submit" class="button-1">Re-activate</button>
+    </form>
+
+{% endcapture %}
+
+{% comment %} <button class="button-" data-modal-trigger="child-profile">
+    {% render 'v2-icon', icon: 'touch-app' %}
+</button> {% endcomment %}
+
+{% render 'v2-modal-generator', name: 'reactivate-form', content: reactivate_form %}

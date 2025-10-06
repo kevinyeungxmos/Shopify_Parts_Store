@@ -1,0 +1,30 @@
+{% comment %}
+
+    This is the v3-accordion structure. 
+
+    Parameters: 
+        * Title:        [Content]   The title or question for your Accordion.
+        * Content:      [Content]   The content of your Accordion.
+
+        * Active:       [Boolean]   Enables/Disables your Accordion by default.
+
+    NOTES: 
+    * JS is found in: global_listeners.js
+    * Styles are found in: v3-accordion.scss
+    * All accordions need to have a parent wrapper of 'accordion-category'. 
+        - This groups accordions together and allows them to close before the next is opened. 
+
+    Section Author: jo@quickfiredigital.com
+
+{% endcomment %}
+
+<div    
+    class="accordion-wrapper {{ name -}} {%- if active == true %} active{%- endif -%}" {{- attributes -}}>
+    <div class="accordion-title">
+        {{- title -}}
+        {%- render 'gt-icons', icon: 'arrow-down' -%}
+    </div>
+    <div class="accordion-content">
+        {{- content -}}
+    </div>
+</div>

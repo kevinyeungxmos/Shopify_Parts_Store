@@ -1,0 +1,110 @@
+{
+  "sections": {
+    "713050cc-8b50-47f8-b248-187036ee9b72": {
+      "type": "gt-page-header",
+      "settings": {
+        "heading_style": false,
+        "heading": "Heading <em>to go<\/em> <strong>here<\/strong>",
+        "text": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea",
+        "background_color": "linear-gradient(180deg, rgba(238, 238, 238, 1), rgba(238, 238, 238, 1) 100%)",
+        "text_color": "#000000",
+        "overlay": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "overlay_opacity": 30,
+        "anchor_links_snippet": false
+      }
+    },
+    "ee933d00-9f88-4414-9a54-e04c35a8fc3c": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "da4e2aa6-5746-4f36-b394-0609d92a0bee": {
+          "type": "video_picker",
+          "settings": {
+            "video": "shopify:\/\/files\/videos\/G24LT25_Web_720.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "da4e2aa6-5746-4f36-b394-0609d92a0bee"
+      ],
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#000000",
+        "title": "Subtitle Here",
+        "title_type": true,
+        "subheading": "",
+        "body": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy<\/p>",
+        "url_text": "Learn More",
+        "url": "shopify:\/\/products\/24v-battery-4ah",
+        "section_type": "full-width",
+        "reverse": false,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "button_style": "button-1"
+      }
+    },
+    "ebab8d80-e7eb-4407-8cd3-710595ce8043": {
+      "type": "gt-featured-products",
+      "settings": {
+        "collection": "batteries-chargers",
+        "product_list": [
+
+        ],
+        "btn_text": "View Collection"
+      }
+    },
+    "5125ee0a-d4fb-4bbd-8f80-f6dedc50cdf6": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "a3f8da19-a8c3-4f30-9816-6b61b1c79602": {
+          "type": "video_picker",
+          "settings": {
+            "video": "shopify:\/\/files\/videos\/G24LT25_Web_720.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "a3f8da19-a8c3-4f30-9816-6b61b1c79602"
+      ],
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#000000",
+        "title": "Subtitle Here",
+        "title_type": true,
+        "subheading": "",
+        "body": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy<\/p>",
+        "url_text": "Learn More",
+        "url": "shopify:\/\/products\/24v-battery-4ah",
+        "section_type": "full-width",
+        "reverse": false,
+        "layout": "right",
+        "mobile_layout": "bottom",
+        "button_style": "button-1"
+      }
+    },
+    "eb386340-ae07-4957-b4b5-0aa6fd1736ba": {
+      "type": "gt-cta-banner",
+      "settings": {
+        "title": "Title",
+        "body": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero<\/p>",
+        "url_one_text": "Learn more",
+        "url": "shopify:\/\/pages\/about-us",
+        "url_two_text": "",
+        "url_two": "",
+        "title_type": true,
+        "colour": "#FFFFFF",
+        "button_one_style": "button-1",
+        "button_two_style": "button-1",
+        "background": "",
+        "image": "shopify:\/\/shop_images\/4_7cb84262-cea9-42a6-b851-a792f1bf7cf1.jpg",
+        "overlay_opacity": 50
+      }
+    }
+  },
+  "order": [
+    "713050cc-8b50-47f8-b248-187036ee9b72",
+    "ee933d00-9f88-4414-9a54-e04c35a8fc3c",
+    "ebab8d80-e7eb-4407-8cd3-710595ce8043",
+    "5125ee0a-d4fb-4bbd-8f80-f6dedc50cdf6",
+    "eb386340-ae07-4957-b4b5-0aa6fd1736ba"
+  ]
+}

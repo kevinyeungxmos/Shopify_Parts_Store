@@ -1,0 +1,343 @@
+{% comment %}
+
+  === FUNCTIONALITY ===
+
+  Section notes:
+
+  - Title, Text (max width 700px)
+  - Alignment (Left/Central/Right)
+  - Background image
+  - Overlay opacity and colour
+  - Background colour editable
+  - Text colour editable
+  - Heading tag select
+  - Heading size
+
+  Section Author: Dan Hall
+
+{% endcomment %}
+
+{{ 'section-gt-text.min.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+    if section.settings.h_size == 'medium'
+        assign h_size = 'heading-md'
+    elsif section.settings.h_size == 'small'
+        assign h_size = 'heading-sm'
+    else
+        assign h_size = 'heading-lg'
+    endif
+
+    
+    assign background_color = section.settings.background
+
+
+    if section.settings.overlay_opacity == "5"
+        assign opacity = '05'
+    else
+        assign opacity = section.settings.overlay_opacity
+    endif
+-%}
+
+
+<div class="text-section-container multi-text alignment-{{ section.settings.alignment }} {% if background_color != '' and background_color != '#ffffff' %}vertical-padding{% else %}vertical-margin{% endif %}" style="background:{{ background_color }};">
+
+    {%- if section.settings.background_image != blank -%}
+
+        <div class="text-section-background">
+            {{ section.settings.background_image | image_url: width: 1400 | image_tag: loading: 'lazy', decoding: "async" }}
+        </div>
+
+        <div class="text-section-overlay" style="opacity:0.{{ opacity }};background:{{ section.settings.overlay_background }};"></div>
+
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+        {%- case block.type -%}
+            {%- when 'text' -%}
+
+              <div class="page-width">
+                  <{{ block.settings.heading_tag }} class="{{ h_size }} {% if block.settings.heading_style == false %}body-font{% endif %}">{{ block.settings.heading }}</{{ block.settings.heading_tag }}>
+
+                  <div class="text {% if block.settings.text_full_width %}full-width{% endif %}" {% if block.settings.change_text_color %}style="color: {{ block.settings.text_color }};"{% endif %}>
+                    {{ block.settings.text }}
+                  </div>
+              </div>
+
+              {%- when 'links' -%}
+                <div class="page-width">
+                    <div class="anchor-links-container">
+                        {%- if block.settings.link_url_1 != blank and block.settings.link_text_1 != blank -%}
+                            <a href="#{{ block.settings.link_url_1 }}" class="anchor-link {{ block.settings.link_style_1 }}">
+                                <span class="anchor-link__text">{{ block.settings.link_text_1 }}</span>
+                            </a>
+                        {%- endif -%}
+                        {%- if block.settings.link_url_2 != blank and block.settings.link_text_2 != blank -%}
+                            <a href="#{{ block.settings.link_url_2 }}" class="anchor-link {{ block.settings.link_style_2 }}">
+                                <span class="anchor-link__text">{{ block.settings.link_text_2 }}</span>
+                            </a>
+                        {%- endif -%}
+                    </div>
+                </div>
+
+                {%- when 'image' -%}
+                    <div class="page-width image {% if block.settings.image_full_width %}full-width{% endif %}">
+                        {{- block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', decoding: "async" -}}
+                    </div>
+
+        {%- endcase -%}
+    {%- endfor -%}
+</div>
+
+
+{% schema %}
+{
+  "name": "GT Multi Text",
+  "tag": "section",
+  "class": "text-section",
+  "settings": [
+    {
+        "type": "header",
+        "content": "Alignment"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 95,
+      "step": 5,
+      "label": "Overlay opacity",
+      "default": 0
+    },
+    {
+      "type": "color_background",
+      "id": "overlay_background",
+      "label": "Overlay colour",
+      "default": "linear-gradient(#000000, #000000)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Text",
+      "type": "text",
+      "settings": [
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Heading type",
+          "options": [
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            }
+          ],
+          "default": "h1"
+        },
+        {
+          "type": "select",
+          "id": "h_size",
+          "label": "Heading size",
+          "options": [
+            {
+              "value": "large",
+              "label": "Large"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "small",
+              "label": "Small"
+            }
+          ],
+          "default": "large"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Heading"
+        },
+        {
+            "type": "checkbox",
+            "id": "heading_style",
+            "label": "Cursive heading",
+            "default": false
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Paragraph",
+          "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "text_full_width",
+          "label": "Full width text",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "change_text_color",
+          "label": "Text colour",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text colour",
+          "default": "#000000"
+        }
+      ]
+    },
+    {
+      "name": "Links",
+      "type": "links",
+      "settings": [
+        {
+            "type": "header",
+            "content": "Link 1"
+        },
+        {
+            "type": "text",
+            "id": "link_text_1",
+            "label": "Link text"
+        },
+        {
+            "type": "url",
+            "id": "link_url_1",
+            "label": "Link URL"
+        },
+        {
+            "type": "select",
+            "id": "link_style_1",
+            "label": "Link style",
+            "options": [
+              {
+                "value": "button-1",
+                "label": "Style 1"
+              },
+              {
+                "value": "button-2",
+                "label": "Style 2"
+              },
+              {
+                "value": "button-3",
+                "label": "Style 3"
+              },
+              {
+                "value": "button-4",
+                "label": "Style 4"
+              }
+            ],
+            "default": "button-2"
+        },
+        {
+            "type": "header",
+            "content": "Link 2"
+        },
+        {
+            "type": "text",
+            "id": "link_text_2",
+            "label": "Link text"
+        },
+        {
+            "type": "url",
+            "id": "link_url_2",
+            "label": "Link URL"
+        },
+        {
+            "type": "select",
+            "id": "link_style_2",
+            "label": "Link style",
+            "options": [
+              {
+                "value": "button-1",
+                "label": "Style 1"
+              },
+              {
+                "value": "button-2",
+                "label": "Style 2"
+              },
+              {
+                "value": "button-3",
+                "label": "Style 3"
+              },
+              {
+                "value": "button-4",
+                "label": "Style 4"
+              }
+            ],
+            "default": "button-2"
+        }
+      ]
+    },
+    {
+      "name": "Image",
+      "type": "image",
+      "settings": [
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+        },
+        {
+            "type": "checkbox",
+            "id": "image_full_width",
+            "label": "Full width",
+            "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GT Multi Text"
+    }
+  ]
+}
+{% endschema %}

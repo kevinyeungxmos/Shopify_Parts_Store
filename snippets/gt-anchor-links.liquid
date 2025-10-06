@@ -1,0 +1,10 @@
+<div class="page-width">
+    <div class="anchor-links-container {% if image_bg == true %}gray{% endif %}">
+        <div class="anchor-link skip heading-sm body-font">{{ 'general.anchor_links.skip' | t }}</div>
+        {% for block in section.blocks %}
+            <a href="#{{ block.settings.anchor_link }}" class="anchor-link button-2">
+                <span class="anchor-link__text">{{ block.settings.link_text }}</span>
+            </a>
+        {% endfor %}
+    </div>
+</div>

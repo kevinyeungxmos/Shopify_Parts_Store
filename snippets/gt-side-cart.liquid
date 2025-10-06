@@ -1,0 +1,110 @@
+<div class="cart" data-items-count="{{ cart.item_count }}" style="height: 100%; display: flex; flex-direction: column;">
+
+
+    <div class="items-wrapper">
+
+        {% capture additional_items %}
+            {% for item in cart.items %}
+                {% if forloop.first %}
+                    {% continue %}
+                {% else %}
+                    {% render 'gt-side-cart-item', item: item %}
+                {% endif %}
+            {% endfor %}
+        {% endcapture %}
+
+        {% if cart.item_count == 0 %}
+            <div class="empty-cart">
+                <svg data-name="Group 27239" xmlns="http://www.w3.org/2000/svg" width="76.997" height="63.059" viewBox="0 0 76.997 63.059">
+                    <path id="Icon_awesome-shopping-cart" data-name="Icon awesome-shopping-cart" d="M54.521,31.107,59.4,9.634a2.478,2.478,0,0,0-2.416-3.027H16.436L15.49,1.981A2.478,2.478,0,0,0,13.062,0H2.478A2.478,2.478,0,0,0,0,2.478V4.129A2.478,2.478,0,0,0,2.478,6.607H9.692l7.252,35.455a5.782,5.782,0,1,0,6.921.884H45.509a5.78,5.78,0,1,0,6.566-1.074l.57-2.506a2.478,2.478,0,0,0-2.416-3.027H22.518l-.676-3.3H52.105A2.478,2.478,0,0,0,54.521,31.107Z" transform="translate(0 10.202)" fill="#0090df"/>
+                    <g id="Group_26272" data-name="Group 26272" transform="translate(43.841)">
+                        <circle id="Ellipse_134" data-name="Ellipse 134" cx="16.578" cy="16.578" r="16.578" fill="#d8006b"/>
+                        <g id="Group_26273" data-name="Group 26273" transform="translate(8.298 8.299)">
+                        <line id="Line_83" data-name="Line 83" y2="16.563" transform="translate(8.282)" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3"/>
+                        <line id="Line_84" data-name="Line 84" y2="16.563" transform="translate(16.563 8.282) rotate(90)" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3"/>
+                        </g>
+                    </g>
+                </svg>
+                <p class="heading-md">{{ 'side_cart.side_cart_messages.empty_cart' | t }}</p>
+                <button class="button-2 closeSideCart">{{ 'side_cart.side_cart_messages.empty_cart_button' | t }}</button>
+            </div>
+        {% elsif cart.item_count >= 1 %}
+            <div class="items">
+                {% render 'gt-side-cart-item', item: cart.items.first %}
+
+                {% if cart.items.size > 1 %}
+                    <div class="additional-items-wrapper">
+                        <div class="additional-items-title active">
+                        <p>
+                            {{ 'side_cart.side_cart_messages.view_full_basket' | t }}
+                            
+                            <span class="counter">
+                                {% if cart.items.size >= 101 %}
+                                    99+
+                                {% else %}
+                                    {{ cart.items.size | minus: 1 }}
+                                {% endif %}
+                            </span>
+                        </p> 
+                            {% render 'v2-icon', icon: 'chevron-down' %}
+                        </div>
+                        <div class="additional-items">
+                            <div class="additional-items-inner">
+                                {{ additional_items }}
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+
+            </div>
+        {% endif %}
+
+    </div>
+
+    {%- if cart.item_count > 0 %}
+
+        <div class="cart-recommendations" data-section-id="{{ section.id }}">
+
+            <div class="heading heading-sm">{{ 'side_cart.side_cart_buttons_and_tabs.recommended_products' | t }}</div>
+
+            {%- if recommendations.performed and recommendations.products_count > 0 -%} 
+
+                <div class="swiper side-cart-recommendations-slider">
+
+                    <div class="swiper-wrapper">
+                    
+                        {%- for product in recommendations.products -%} 
+
+                            <div class="product swiper-slide">
+
+                                {% render 'gt-product-card' product: product, swiper: true %}
+
+                            </div>
+
+                        {%- endfor -%}
+                    
+                    </div>
+
+                </div>
+
+            {%- endif -%}
+
+        </div>
+
+    {%- endif -%}
+
+    <div class="cart-details">
+
+        <div class="total-wrapper">
+
+            <div class="heading-sm body-font">{{ 'side_cart.side_cart_buttons_and_tabs.total' | t }}:</div> 
+            
+            <div class="sub-total heading-sm body-font" data-sub-total="{{ cart.items_subtotal_price }}">{{ cart.items_subtotal_price | money }}</div>
+            
+        </div>
+
+    </div> 
+
+
+
+</div>

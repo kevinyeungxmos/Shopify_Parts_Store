@@ -1,0 +1,105 @@
+{
+  "sections": {
+    "main": {
+      "type": "gt-main-product",
+      "settings": {
+        "usp_shipping_url": "shopify:\/\/pages\/shipping-returns",
+        "usp_klarna_url": "shopify:\/\/pages\/about-klarna",
+        "usp_delivery_url": "shopify:\/\/pages\/shipping-returns"
+      }
+    },
+    "05b8a0b9-1db6-4a44-bcb4-931ff0690975": {
+      "type": "gt-included-in-bundle",
+      "disabled": true,
+      "settings": {
+      }
+    },
+    "information": {
+      "type": "gt-product-information",
+      "blocks": {
+        "bcf59adf-834e-4830-b28b-78341e2c8650": {
+          "type": "overview",
+          "settings": {
+          }
+        },
+        "15ef7a24-d7ed-4262-b8c7-795003d16cdf": {
+          "type": "benefits",
+          "settings": {
+            "banner_height_benefits": false
+          }
+        },
+        "238f57c5-4852-45bd-b534-2433fd4e8364": {
+          "type": "technical_data",
+          "settings": {
+          }
+        },
+        "d6e1e2ca-f73f-4282-8a0e-8729f1b3f868": {
+          "type": "downloads",
+          "settings": {
+          }
+        },
+        "9d9a67cd-a5eb-42c3-b5b1-e3e7faddc1e4": {
+          "type": "setup_use",
+          "settings": {
+            "banner_height_setup": false
+          }
+        },
+        "d92b0128-12c1-43a1-9cd4-87bbce84cf09": {
+          "type": "complementary_products",
+          "settings": {
+          }
+        },
+        "1778b5ae-9e3e-4514-863c-2d92ee52159e": {
+          "type": "reviews",
+          "disabled": true,
+          "settings": {
+          }
+        },
+        "28a87607-8ce4-4c50-8ef1-6bfdf456151a": {
+          "type": "faqs",
+          "disabled": true,
+          "settings": {
+            "faq_group": "coll-test",
+            "view_all_url": "shopify:\/\/pages\/support"
+          }
+        },
+        "83a079f6-5279-4d11-8ee7-c4d00b288e7c": {
+          "type": "compare_similar",
+          "settings": {
+          }
+        }
+      },
+      "block_order": [
+        "bcf59adf-834e-4830-b28b-78341e2c8650",
+        "15ef7a24-d7ed-4262-b8c7-795003d16cdf",
+        "238f57c5-4852-45bd-b534-2433fd4e8364",
+        "d6e1e2ca-f73f-4282-8a0e-8729f1b3f868",
+        "9d9a67cd-a5eb-42c3-b5b1-e3e7faddc1e4",
+        "d92b0128-12c1-43a1-9cd4-87bbce84cf09",
+        "1778b5ae-9e3e-4514-863c-2d92ee52159e",
+        "28a87607-8ce4-4c50-8ef1-6bfdf456151a",
+        "83a079f6-5279-4d11-8ee7-c4d00b288e7c"
+      ],
+      "settings": {
+      }
+    },
+    "e4cd038e-3abe-4d63-852f-ba7eb0241f01": {
+      "type": "gt-recently-viewed",
+      "settings": {
+        "collection": "bestsellers"
+      }
+    },
+    "product_reviews_rW6aPq": {
+      "type": "product-reviews",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "main",
+    "05b8a0b9-1db6-4a44-bcb4-931ff0690975",
+    "information",
+    "e4cd038e-3abe-4d63-852f-ba7eb0241f01",
+    "product_reviews_rW6aPq"
+  ]
+}

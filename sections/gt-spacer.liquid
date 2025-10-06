@@ -1,0 +1,32 @@
+<div style="height:{{ section.settings.height }}px;background-color:{{ section.settings.bg_color }}">
+</div>
+{% schema %}
+{
+  "name": "GT Separator",
+  "tag": "section",
+  "class": "gt-separator",
+  "settings": [
+    {
+        "type": "range",
+        "id": "height",
+        "label": "Height",
+        "min": 10,
+        "max": 200,
+        "step": 10,
+        "unit": "px",
+        "default": 60
+    },
+    {
+        "type": "color",
+        "id": "bg_color",
+        "label": "Background colour",
+        "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "GT Separator"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1132 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "password_page": {
+      "login_form_heading": "Ange lösenord för att komma i butiken:",
+      "login_password_button": "Ange lösenord för att komma in",
+      "login_form_password_label": "Lösenord",
+      "login_form_password_placeholder": "Ditt lösenord",
+      "login_form_error": "Fel lösenord!",
+      "login_form_submit": "Ange",
+      "admin_link_html": "Är du butiksägare? <a href=\"/admin\" class=\"link underlined-link\">Logga in här</a>",
+      "powered_by_shopify_html": "Denna butik kommer drivas av {{ shopify }}"
+    },
+    "social": {
+      "alt_text": {
+        "share_on_facebook": "Dela på Facebook",
+        "share_on_twitter": "Tweet på Twitter",
+        "share_on_pinterest": "Spara en pin på Pinterest"
+      },
+      "links": {
+        "twitter": "Twitter",
+        "facebook": "Facebook",
+        "pinterest": "Pinterest",
+        "instagram": "Instagram",
+        "tumblr": "Tumblr",
+        "snapchat": "Snapchat",
+        "youtube": "YouTube",
+        "vimeo": "Vimeo",
+        "tiktok": "TikTok"
+      }
+    },
+    "continue_shopping": "Fortsätt shoppa",
+    "pagination": {
+      "label": "Paginering",
+      "page": "Sida {{ number }}",
+      "next": "Nästa sida",
+      "previous": "Föregående sida",
+      "load_more": "Ladda mer"
+    },
+    "search": {
+      "search": "Sök",
+      "search_results": "Sökresultat för:",
+      "products": "Produkter",
+      "no_products": "Inga produktresultat",
+      "no_results": "Inga resultat funna"
+    },
+    "cart": {
+      "view": "Visa min varukorg ({{ count }})",
+      "item_added": "Artikeln har lagts till i varukorgen",
+      "empty_cart": "Inget i din varukorg",
+      "basket": "Varukorg",
+      "summary": "Sammanfattning",
+      "subtotal": "Delsumma",
+      "postage": "Porto",
+      "postage_package": "Porto och förpackningsinformation",
+      "price": "Pris",
+      "total": "Total",
+      "checkout": "Till kassan",
+      "empty_cart_two": "Det finns ingenting i din varukorg",
+      "continue_shopping": "Fortsätt handla",
+      "back": "Gå tillbaka"
+    },
+    "share": {
+      "copy_to_clipboard": "Kopiera länk",
+      "share_url": "Länk",
+      "success_message": "Länken kopierades till urklipp",
+      "close": "Stäng dela"
+    },
+    "slider": {
+      "of": "av",
+      "next_slide": "Bild till höger",
+      "previous_slide": "Bild till vänster"
+    },
+    "predictive_search": {
+      "collections": "Samlingar",
+      "products": "Produkter",
+      "pages": "Sidor",
+      "articles": "Artiklar",
+      "product_button": "Se alla produkter",
+      "no_products": "Inga produktresultat",
+      "no_search": "Inga sökresultat"
+    },
+    "checkboxes": {
+      "tc": "Genom att anmäla dig till vårt nyhetsbrev bekräftar du att du har läst vår",
+      "pp": "integritetspolicy",
+      "marketing": "Jag samtycker till att ta emot formuleringar i marknadsföringsmaterial",
+      "newsletter": "Genom att registrera dig för vårt nyhetsbrev bekräftar du att du har läst vår integritetspolicy"
+    },
+    "anchor_links": {
+      "skip": "Hoppa över till:"
+    },
+    "faqs": {
+      "heading": "Vanliga frågor",
+      "view_all": "Se alla vanliga frågor",
+      "view_all_label": "Länk till alla vanliga frågor"
+    },
+    "product_badges": {
+      "limited_edition": "Begränsad utgåva",
+      "new_arrival": "Ny ankomst",
+      "bestseller": "Bästsäljare",
+      "only": "Endast",
+      "left": "kvar",
+      "oos": "Slut i lager",
+      "save": "-"
+    },
+    "search_bar": {
+      "placeholder": "Sök"
+    },
+    "find_my": {
+      "title": "Hitta min produkt:",
+      "instructions_html": "Välj en produkt för att se kompatibla delar eller tillbehör. Om du tidigare har köpt en produkt, <a href=\"/account\">logga in</a> så kan du direkt söka efter delar eller tillbehör till dina produkter.",
+      "product": "Lägg till en produkt",
+      "description": "Letar du efter ett tillbehör till ditt verktyg? Nedan har vi listat alla verktyg med tillhörande tillbehör. Ange bara namnet eller modellnumret på ditt verktyg.",
+      "search": "Sök produktnummer eller produktnamn",
+      "placeholder": "SÖK EFTER SKU-nummer (t.ex. 2118292AZ)",
+      "select_product": "Välj din produkt",
+      "shop_parts": "Handla reservdelar eller tillbehör till den här produkten"
+    }
+  },
+  "newsletter": {
+    "label": "E-post",
+    "success": "Tack för att du prenumererar",
+    "button_label": "Prenumerera",
+    "email_label": "exempel@e-post.com",
+    "heading": "Anmäl dig till vårt nyhetsbrev"
+  },
+  "accessibility": {
+    "skip_to_text": "Gå vidare till innehåll",
+    "close": "Stäng",
+    "unit_price_separator": "per",
+    "vendor": "Säljare:",
+    "error": "Fel",
+    "refresh_page": "När du gör ett urval uppdateras sidan.",
+    "link_messages": {
+      "new_window": "Öppnas i ett nytt fönster.",
+      "external": "Öppnar extern webbplats."
+    },
+    "loading": "Laddar ...",
+    "skip_to_product_info": "Gå vidare till produktinformation",
+    "total_reviews": "totalt antal recensioner",
+    "star_reviews_info": "{{ rating_value }} av {{ rating_max }} stjärnor",
+    "collapsible_content_title": "Innehåll som kan döljas"
+  },
+  "blogs": {
+    "article": {
+      "blog": "Blogg",
+      "read_more_title": "Läs mer: {{ title }}",
+      "comments": {
+        "one": "{{ count }} kommentar",
+        "other": "{{ count }} kommentarer"
+      },
+      "moderated": "Notera att kommentarer behöver godkännas innan de publiceras.",
+      "comment_form_title": "Lämna en kommentar",
+      "name": "Namn",
+      "email": "Email",
+      "message": "Kommentar",
+      "post": "Lägg upp kommentar",
+      "back_to_blog": "Tillbaka till blogg",
+      "share": "Dela denna artikel",
+      "success": "Din kommentar har lagts upp! Tack!",
+      "success_moderated": "Din kommentar har lagts upp. Vi kommer publicera den lite senare, eftersom att bloggen är modererad.",
+      "card": {
+        "read_more": "Läs mer"
+      }
+    }
+  },
+  "onboarding": {
+    "product_title": "Exempel på produktnamn",
+    "collection_title": "Namn på produktserien"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Lägg i varukorgen",
+      "description": "Beskrivning",
+      "on_sale": "Rea",
+      "product_variants": "Produktvarianter",
+      "quantity": {
+        "label": "Kvantitet",
+        "input_label": "Kvantitet för {{ product }}",
+        "increase": "Öka kvantitet för {{ product }}",
+        "decrease": "Minska kvantitet för {{ product }}"
+      },
+      "price": {
+        "from_price_html": "Från {{ price }}",
+        "regular_price": "Ordinarie pris",
+        "sale_price": "Försäljningspris",
+        "unit_price": "Enhetspris"
+      },
+      "share": "Dela den här produkten",
+      "sold_out": "Slutsåld",
+      "unavailable": "Ej tillgänglig",
+      "vendor": "Säljare",
+      "video_exit_message": "{{ title }} öppnar helskärmsvideo i samma fönster.",
+      "xr_button": "Visa i ditt utrymme",
+      "xr_button_label": "Visa i ditt utrymme, laddar artiklar i fönster med förstärkt verklighet",
+      "pickup_availability": {
+        "view_store_info": "Visa butiksinformation",
+        "check_other_stores": "Kontrollerar tillgänglighet i andra butiker",
+        "pick_up_available": "Hämtning tillgänglig",
+        "pick_up_available_at_html": "Hämtning tillgänglig på <span class=\"color-foreground\">{{ location_name }}</span>",
+        "pick_up_unavailable_at_html": "Det går för närvarande inte att få hämtning på <span class=\"color-foreground\">{{ location_name }}</span>",
+        "unavailable": "Det gick inte att ladda hämtningstillgänglighet",
+        "refresh": "Uppdatera"
+      },
+      "media": {
+        "open_media": "Öppna mediet {{ index }} i modalfönster",
+        "play_model": "Spela 3D-visaren",
+        "play_video": "Spela video",
+        "gallery_viewer": "Gallerivisning",
+        "load_image": "Ladda bilden {{ index }} i gallerivisning",
+        "load_model": "Ladda 3D-modellen {{ index }} i gallerivisning",
+        "load_video": "Spela videon {{ index }} i gallerivisning",
+        "image_available": "Bilden {{ index }} är nu tillgänglig i gallerivisning"
+      },
+      "view_full_details": "Visa alla uppgifter",
+      "include_taxes": "Skatt ingår.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Frakt</a> beräknas i kassan.",
+      "in_stock": "I lager",
+      "availability": "Tillgänglighet",
+      "klarna_message": "Betala 3 räntefria delbetalningar på",
+      "usps": {
+        "free_shipping": "Fri frakt & returer",
+        "pay_with_klarna": "Betala smartare med Klarna",
+        "delivery": "Leverans inom 1-3 arbetsdagar"
+      },
+      "out_of_stock": {
+        "product_unavailable": "Tyvärr, den här produkten är för närvarande inte tillgänglig",
+        "view_full_details": "Se fullständig produktinformation",
+        "coming_back_soon": "Den här artikeln kommer tillbaka snart - var den första att veta",
+        "form": {
+          "notify_me": "Meddela mig",
+          "sending": "Sändning",
+          "input_placeholder": "exempel@e-post.com",
+          "success_message": "Framgång! Du kommer att få ett meddelande när produkten åter finns i lager.",
+          "error_message": "Fel: Det gick inte att behandla din begäran. Vänligen försök igen senare."
+        },
+        "alternative_products_heading": "Alternativ du kanske gillar"
+      },
+      "card": {
+        "details": "Alla detaljer",
+        "quick_view": "Snabbtitt",
+        "quick_add": "Snabb tillägg",
+        "link_prefix": "Anknyta till:",
+        "lowest_price_prefix": "Från:"
+      },
+      "full_product_details": "Se fullständig produktinformation",
+      "buy_again": "Köp igen"
+    },
+    "modal": {
+      "label": "Mediagalleri"
+    },
+    "facets": {
+      "apply": "Tillämpa",
+      "clear": "Rensa",
+      "clear_all": "Rensa alla",
+      "from": "Från",
+      "filter_and_sort": "Filtrera och sortera",
+      "filter_by_label": "Filter:",
+      "filter_button": "Filter",
+      "filters_selected": {
+        "one": "{{ count }} har valts",
+        "other": "{{ count }} har valts"
+      },
+      "max_price": "Det högsta priset är {{ price }}",
+      "product_count": {
+        "one": "{{ product_count }} av {{ count }} produkt",
+        "other": "{{ product_count }} av {{ count }} produkter"
+      },
+      "product_count_simple": {
+        "one": "{{ count }} produkt",
+        "other": "{{ count }} produkter"
+      },
+      "reset": "Återställ",
+      "sort_button": "Sortera",
+      "sort_by_label": "Sortera efter:",
+      "to": "Till",
+      "clear_filter": "Rensa filter",
+      "filter_options": {
+        "water_pumps": "Vattenpumpar",
+        "work_lights": "Arbetslampor",
+        "jigsaws": "Sticksågar",
+        "lawn_mower_accessories": "Tillbehör till gräsklippare",
+        "lawn_mowers": "Gräsklippare",
+        "lawn_mowers_accessories": "Gräsklippare Tillbehör",
+        "lawn_vacuums": "Lövblåsare",
+        "leaf_blowers": "Lövblåsare",
+        "multifunction_power_tools": "Multifunktionella elverktyg",
+        "multitool_attachments": "Multiverktygsfästen",
+        "nailers_and_staplers": "Spik- och häftapparater",
+        "polishers": "Polermaskiner",
+        "pressure_washers": "Högtryckstvättar",
+        "pruning_saws": "Grensåg",
+        "reciprocating_saws": "Tigersågar",
+        "robotic_mowers": "Robotgräsklippare",
+        "saws": "Sågar",
+        "snow_blowers": "Snöslungor",
+        "string_trimmers": "Trimmers",
+        "string_trimmer_accessories": "Tillbehör till trimmers",
+        "tillers": "Jordfräsar",
+        "vacuums": "Dammsugare",
+        "angle_grinder": "Vinkelslipmaskiner",
+        "batteries": "Batterier",
+        "camping_lights_and_lanterns": "Campinglampor & lyktor",
+        "caulk_guns": "Tätningspistoler",
+        "chainsaws": "Motorsågar",
+        "chainsaws_accessories": "Motorsågar Tillbehör",
+        "chargers": "Laddare",
+        "compressors": "Kompressorer",
+        "drain_auger": "Avloppsrensare",
+        "drill_and_screwdriver_bits": "Borrmaskinsatsar",
+        "drills": "Borrar",
+        "earth_augers": "Jordborrar",
+        "fans": "Fläktar",
+        "garden_carts": "Trädgårdskärror",
+        "grinders": "Slipmaskiner",
+        "heat_guns": "Värmepistoler",
+        "hedge_trimmers": "Häcktrimmers"
+      }
+    },
+    "product_information": {
+      "overview_tab": "Översikt",
+      "benefits_tab": "Fördelar",
+      "technical_data_tab": "Teknisk data",
+      "setup_use_tab": "Installation och användning",
+      "complementary_products_tab": "Kompletterande produkter",
+      "reviews_tab": "Recensioner",
+      "downloads_tab": "Nedladdningar",
+      "faqs_tab": "Vanliga frågor",
+      "compare_similar_tab": "Produktjämförelse",
+      "compare_similar_heading": "Jämför denna produkt med andra",
+      "compare_product_name": "Produktnamn",
+      "compare_product_price": "Pris",
+      "compare_this_product": "Den här produkten",
+      "compare_view_product": "Visa produkt",
+      "compare_view_more": "Visa mer",
+      "compare_view_less": "Visa mindre",
+      "compare_only_extra": "Uppgradera för endast",
+      "overview_heading": "Översikt",
+      "benefits_heading": "Fördelar",
+      "technical_data_heading": "Teknisk data",
+      "setup_use_heading": "Installation och användning",
+      "complementary_products_heading": "Kompletterande produkter",
+      "reviews_heading": "Vad folk säger om oss...",
+      "downloads_heading": "Nedladdningar",
+      "faqs_heading": "Vanliga frågor",
+      "pro_detile": "Produktdetalj"
+    }
+  },
+  "templates": {
+    "search": {
+      "no_results": "Inga resultat hittades för \"{{ terms }}\". Kontrollera stavningen eller använd ett annat ord eller fras.",
+      "results_with_count": {
+        "one": "{{ count }} resultat",
+        "other": "{{ count }} resultat"
+      },
+      "title": "Sökresultat",
+      "page": "Sida",
+      "products": "Produkter",
+      "search_for": "Sök efter \"{{ terms }}\"",
+      "results_with_count_and_term": {
+        "one": "hittat {{ count }} resultat för \"{{ terms }}\"",
+        "other": "hittat {{ count }} resultat för \"{{ terms }}\""
+      }
+    },
+    "cart": {
+      "cart": "Varukorg"
+    },
+    "contact": {
+      "form": {
+        "name": "Namn",
+        "email": "E-postadress",
+        "phone": "Telefonnummer",
+        "comment": "Kommentar",
+        "send": "Skicka",
+        "post_success": "Tack för att du kontaktar oss. Vi återkommer till dig så snart som möjligt.",
+        "error_heading": "Justera följande:",
+        "required": "* Obligatoriska fält",
+        "nature": "Typ av förfrågning",
+        "enquiry": "förfrågan",
+        "name_placeholder": "John Doe",
+        "email_placeholder": "exempel@e-post.com",
+        "order": "Beställa*",
+        "order_placeholder": "Ordernummer",
+        "product_category": "Produktkategori*",
+        "product_category_placeholder": "Produktkategori",
+        "model": "Modell*",
+        "model_placeholder": "Modellnummer",
+        "invoice": "Faktura*",
+        "invoice_placeholder": "Fakturanummer",
+        "serial": "Serienummer*",
+        "serial_placeholder": "Serienummer",
+        "message": "Meddelande*",
+        "message_placeholder": "Skicka ett meddelande till oss här...",
+        "question": "Fråga*",
+        "question_placeholder": "Hur kan vi hjälpa?",
+        "upload": "Ladda upp",
+        "email_error": "Ange en giltig e-postadress",
+        "form_types": "allmänt, beställning, retur, faktura, manual, reservdel, garanti, produktfrågor"
+      },
+      "text": {
+        "title": "Kontakta oss",
+        "subtext": "Låt sjelfva smärtan vara stor, låt den sadipscing elitr lösas; Men jag kommer verkligen att anklaga dem och bara två smärtor och jag kommer att ta tillbaka dem. Stet clita kasd gubergren, ingen sjö takimata är helig. Kunden är väldigt smart"
+      },
+      "live_chat": {
+        "support": "Stöd",
+        "live_chat": "Livechatt"
+      },
+      "socials": {
+        "text": "Följ oss:"
+      }
+    },
+    "404": {
+      "title": "Sidan hittades inte",
+      "subtext": "404",
+      "subtitle": "404-sidan hittades inte!",
+      "text": "Sidan du begärde finns inte. Använd menyn ovan eller sök nedan.",
+      "search_placeholder": "Sök",
+      "link_text": "Se alla produkter"
+    },
+    "manuals": {
+      "title": "Handböcker",
+      "text": "Här kan du ladda ner alla viktiga dokument för din produkt. Filtrera helt enkelt efter produktkategori eller skriv in modellnumret på ditt verktyg.",
+      "category": "Kategori",
+      "model": "modell",
+      "manual": "manuell",
+      "select_all": "Allt",
+      "input_placeholder": "Modellnummer",
+      "download_text": "Ladda ner manual för",
+      "no_results": "Inga resultat för det modellnumret"
+    }
+  },
+  "sections": {
+    "header": {
+      "announcement": "Meddelande",
+      "menu": "Meny",
+      "cart_count": {
+        "one": "{{ count }} artikel",
+        "other": "{{ count }} artiklar"
+      }
+    },
+    "cart": {
+      "title": "Din varukorg",
+      "caption": "Varukorgsartiklar",
+      "remove_title": "Ta bort {{ title }}",
+      "subtotal": "Delsumma",
+      "new_subtotal": "Ny delsumma",
+      "note": "Beställ särskilda instruktioner",
+      "checkout": "Gå till kassan",
+      "empty": "Din varukorg är tom",
+      "cart_error": "Ett fel uppstod när du uppdaterade din varukorg. Försök igen.",
+      "cart_quantity_error_html": "Du kan endast lägga till {{ quantity }} av denna artikel i din varukorg.",
+      "taxes_and_shipping_policy_at_checkout_html": "Moms och <a href=\"{{ link }}\">frakt</a> beräknas i kassan",
+      "taxes_included_but_shipping_at_checkout": "Moms ingår och frakt beräknas i kassan",
+      "taxes_included_and_shipping_policy_html": "Moms ingår. <a href=\"{{ link }}\">Frakt</a> beräknas i kassan.",
+      "taxes_and_shipping_at_checkout": "Moms och frakt beräknas i kassan",
+      "headings": {
+        "product": "Produkt",
+        "price": "Pris",
+        "total": "Totalt",
+        "quantity": "Kvantitet"
+      },
+      "update": "Uppdatera",
+      "login": {
+        "title": "Har du ett konto?",
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Logga in</a> för att gå till kassan snabbare."
+      }
+    },
+    "footer": {
+      "payment": "Betalningsmetoder"
+    },
+    "featured_blog": {
+      "view_all": "Visa alla",
+      "onboarding_title": "Blogginlägg",
+      "onboarding_content": "Ge en sammanfattning av dina bloggposter till dina kunder"
+    },
+    "featured_collection": {
+      "view_all": "Visa alla",
+      "view_all_label": "Visa alla produkter i produktserien {{ collection_name }}",
+      "slider": "Bild"
+    },
+    "collection_list": {
+      "view_all": "Visa alla",
+      "shop": "Köpa",
+      "read_more": "Läs mer"
+    },
+    "collection_template": {
+      "title": "Produktserie",
+      "empty": "Inga produkter hittades",
+      "use_fewer_filters_html": "Använd färre filter eller <a class=\"{{ class }}\" href=\"{{ link }}\">rensa alla</a>",
+      "more_info_title": "Mer information"
+    },
+    "video": {
+      "load_video": "Ladda video: {{ description }}"
+    },
+    "slideshow": {
+      "load_slide": "Ladda bild",
+      "previous_slideshow": "Föregående bild",
+      "next_slideshow": "Nästa bild",
+      "pause_slideshow": "Pausa bildspelet",
+      "play_slideshow": "Spela bildspel",
+      "carousel": "Karusell",
+      "slide": "Bild"
+    },
+    "page": {
+      "title": "Sidrubrik"
+    },
+    "v2-cta-banner": {
+      "title": "Bildspel"
+    },
+    "collections": {
+      "pound_sign": "£",
+      "from": "Från",
+      "to": "Till",
+      "load_more": "Ladda mer",
+      "filter": "Filtrera & Sortera",
+      "read_more": "Läs mer",
+      "filter_sort": "Filtrera & Sortera",
+      "sort": "Sortera efter:",
+      "no_results": "Inga resultat funna"
+    },
+    "multi-collection-accordion": {
+      "blocks": {
+        "collection_prefix": "Upptäck alla",
+        "url_label": "Läs mer"
+      }
+    },
+    "recently_viewed": {
+      "title": "Nyss sedda",
+      "link_text": "Se alla produkter"
+    },
+    "collection_slider": {
+      "link_text": "Visa samlingar"
+    },
+    "article_slider": {
+      "link_text": "Visa alla bloggar"
+    }
+  },
+  "localization": {
+    "country_label": "Land/Region",
+    "language_label": "Språk",
+    "update_language": "Uppdatera språk",
+    "update_country": "Uppdatera land/region"
+  },
+  "customer": {
+    "account": {
+      "title": "Konto",
+      "details": "Kontouppgifter",
+      "view_addresses": "Visa adresser",
+      "return": "Återgå till kontouppgifter",
+      "account_title": "Mitt konto",
+      "details_title": "Mina detaljer",
+      "reorder_title": "Ordna om",
+      "membership_title": "Mitt medlemskap",
+      "wishlist_title": "Min önskelista",
+      "contact_title": "Kontakta oss",
+      "log_out": "Logout",
+      "recent_orders": "Senaste beställningar",
+      "last_ordered": "Senaste beställningar",
+      "name": "Namn",
+      "email": "E-post",
+      "address": "Adress",
+      "default_address": "Standard adress",
+      "add_new_address": "Lägg till ny adress",
+      "confirm": "Bekräfta",
+      "delete_address": "Är du säker på att du vill ta bort den här adressen?",
+      "cancel": "Annullera",
+      "online": "Uppkopplad",
+      "view": "Se",
+      "reorder": "Ordna om",
+      "load_more": "Ladda mer",
+      "welcome_back": "Välkommen tillbaka",
+      "returns_title": "Retur",
+      "email_placeholder": "exempel@epost.com",
+      "order_number": "Beställningsnummer",
+      "order_number_select": "Vänligen välj ett ordernummer",
+      "order_select": "Vänligen välj en order...",
+      "item_select": "Vänligen välj en artikel...",
+      "message": "Meddelande",
+      "message_placeholder": "Vänligen skriv ditt meddelande här...",
+      "error": "Fel",
+      "reason_for_return": "Anledning till retur",
+      "submit": "Skicka in",
+      "relevant_select": "Välj föremål för återlämnandet"
+    },
+    "account_fallback": "Konto",
+    "activate_account": {
+      "title": "Aktivera konto",
+      "subtext": "Skapa ditt lösenord för att aktivera ditt konto.",
+      "password": "Lösenord",
+      "password_confirm": "Bekräfta lösenordet",
+      "submit": "Aktivera konto",
+      "cancel": "Avvisa inbjudan"
+    },
+    "addresses": {
+      "title": "Adresser",
+      "default": "Standard",
+      "add_new": "Lägg till en ny adress",
+      "edit_address": "Redigera adress",
+      "first_name": "Förnamn",
+      "last_name": "Efternamn",
+      "company": "Företag",
+      "address1": "Adress 1",
+      "address2": "Adress 2",
+      "city": "Stad",
+      "country": "Land/Region",
+      "province": "Provins",
+      "zip": "Postnummer",
+      "phone": "Telefon",
+      "set_default": "Ange som standardadress",
+      "add": "Lägg till adress",
+      "update": "Uppdatera adress",
+      "cancel": "Avbryt",
+      "edit": "Redigera",
+      "delete": "Radera",
+      "delete_confirm": "Är du säker på att du vill radera den här adressen?",
+      "full_name": "Fullständiga namn"
+    },
+    "log_in": "Logga in",
+    "log_out": "Logga ut",
+    "login_page": {
+      "cancel": "Avbryt",
+      "create_account": "Skapa konto",
+      "email": "E-postadress",
+      "forgot_password": "Har du glömt ditt lösenord?",
+      "guest_continue": "Fortsätt",
+      "guest_title": "Fortsätt som gäst",
+      "password": "Lösenord",
+      "title": "Inloggning",
+      "sign_in": "Logga in",
+      "submit": "Skicka",
+      "reset_email": "E-postmeddelande om lösenordsåterställning har skickats.",
+      "password_click": "Klicka här",
+      "required": "Obligatoriska fält"
+    },
+    "orders": {
+      "title": "Orderhistorik",
+      "order_number": "Order",
+      "order_number_link": "Ordernummer {{ number }}",
+      "date": "Datum",
+      "payment_status": "Betalningsstatus",
+      "fulfillment_status": "Distributionsstatus",
+      "total": "Totalt",
+      "none": "Du har ännu inte lagt någon order.",
+      "action": "Handling",
+      "order_status": "Orderstatus",
+      "order_method": "Beställningsmetod",
+      "fulfillment_statuses": {
+        "fulfilled": "Slutförd",
+        "unfulfilled": "Ej slutförd",
+        "partial": "Delvis slutförd",
+        "restocked": "Tillgänglig igen",
+        "scheduled": "Schemalagd",
+        "on_hold": "I vänteläge"
+      },
+      "financial_status": {
+        "authorized": "Auktoriserad",
+        "overdue": "Förfallen",
+        "expiring": "Upphörande",
+        "expired": "Utgången",
+        "paid": "Betald",
+        "pending": "Pågående",
+        "refunded": "Återbetalda",
+        "voided": "Upphörd",
+        "partially_refunded": "Delvis återbetalad",
+        "partially_paid": "Delvis betald",
+        "unpaid": "Obetald"
+      }
+    },
+    "recover_password": {
+      "title": "Återställ ditt lösenord",
+      "subtext": "Vi skickar dig ett e-postmeddelande så att du kan återställa ditt lösenord",
+      "success": "Vi har skickat dig ett e-postmeddelande med en länk för att uppdatera ditt lösenord."
+    },
+    "register": {
+      "title": "Skapa konto",
+      "first_name": "Förnamn",
+      "last_name": "Efternamn",
+      "email": "E-postadress",
+      "password": "Lösenord",
+      "submit": "Skapa",
+      "full_name": "Fullständiga namn",
+      "body": "Skapa kundkonto nu",
+      "have_account": "Har du redan ett konto? Logga in här",
+      "error_span": "Var vänlig fyll i det här fältet",
+      "password_match": "Lösenorden matchar inte"
+    },
+    "reset_password": {
+      "title": "Återställ kontolösenord",
+      "subtext": "Ange ett nytt lösenord för {{ email }}",
+      "password": "Lösenord",
+      "password_confirm": "Bekräfta lösenordet",
+      "submit": "Återställ lösenord"
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Beställd den {{ date }}",
+      "cancelled_html": "Ordern avbröts den {{ date }}",
+      "cancelled_reason": "Anledning: {{ reason }}",
+      "billing_address": "Faktureringsadress",
+      "payment_status": "Betalningsstatus",
+      "shipping_address": "Leveransadress",
+      "fulfillment_status": "Distributionsstatus",
+      "discount": "Rabatt",
+      "shipping": "Frakt",
+      "tax": "Skatt",
+      "product": "Produkt",
+      "sku": "SKU",
+      "price": "Pris",
+      "quantity": "Kvantitet",
+      "total": "Totalt",
+      "fulfilled_at_html": "Distribuerad {{ date }}",
+      "track_shipment": "Spåra försändelse",
+      "tracking_url": "Spårningslänk",
+      "tracking_company": "Transportör",
+      "tracking_number": "Spårningsnummer",
+      "subtotal": "Delsumma",
+      "total_duties": "Tullavgifter"
+    },
+    "reorders": {
+      "title": "Beställ om tidigare produkter",
+      "subtext": "Nedan är de varor du nyligen har beställt."
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Här är ditt presentkort värt {{ value }} för {{ shop }}!",
+      "subtext": "Ditt presentkort",
+      "gift_card_code": "Presentkortskod",
+      "shop_link": "Fortsätt shoppa",
+      "remaining_html": "Återstående {{ balance }}",
+      "add_to_apple_wallet": "Lägg till i Apple Wallet",
+      "qr_image_alt": "QR-kod – skanna för att lösa in presentkort",
+      "copy_code": "Kopiera kod",
+      "expired": "Har gått ut",
+      "copy_code_success": "Koden kopierades",
+      "print_gift_card": "Skriv ut"
+    }
+  },
+  "shopify": {
+    "checkout": {
+      "general": {
+        "errors": {
+          "only_empty_terms_accepted": "Denna policy accepterar endast tomma villkor.",
+          "session_is_already_finished": "Denna kassasession har redan avslutats.",
+          "merchandise": {
+            "only_value_constraint": "Endast exakta värden är tillåtna i inmatningen av varor.",
+            "merchandise_not_found": "Produkten hittades inte.",
+            "merchandise_variant_not_found": "Produktvariant hittades inte.",
+            "merchandise_not_applicable": "Produktvariant kan inte köpas.",
+            "digital_products_not_supported_for_b2b": "Digitala produkter är inte tillgängliga i B2B-sammanhang.",
+            "bundle_products_not_supported_for_b2b": "Buntade artiklar kan inte läggas till B2B-beställningar för den här platsen.",
+            "gift_card_quantity_mismatch": "När du anger presentkortskoder måste radens antal och antalet presentkortskoder matcha.",
+            "gift_card_not_supported": "Presentkort stöds inte i den här kassan.",
+            "gift_card_not_unique": "Presentkort med kod {{code}} inträffar mer än en gång i den här kassan. Koder formateras före jämförelse.",
+            "gift_card_used": "Presentkortskod {{code}} är redan tilldelad ett presentkort. Koder formateras före jämförelse.",
+            "gift_card_invalid": "Presentkortskod {{code}} är ogiltig.",
+            "gift_card_code_changed": "Presentkortskod {{proposed_code}} ändrades till {{formatted_code}} för att följa formateringsreglerna.",
+            "gift_card_with_attributes_not_supported": "Presentkort med anpassade attribut stöds inte i den här kassan.",
+            "gift_card_with_components_not_supported": "Presentkort med komponenter stöds inte i den här kassan.",
+            "selling_plan_mismatch": "Abonnemanget har uppdaterats.",
+            "selling_plan_not_supported": "Prenumerationer stöds inte.",
+            "selling_plan_not_supported_b2b": "Prenumerationer stöds inte för B2B-utcheckning.",
+            "price_mismatch": "Det tidigare föreslagna priset för denna vara var ogiltigt och har uppdaterats.",
+            "inventory_not_found": "Inget lager hittades för denna vara.",
+            "product_not_published": "Produkten publiceras inte.",
+            "duplicated_stable_id": "Denna varulinje har samma stabila ID som en annan linje.",
+            "minimum_quantity_not_met": "Kvantiteten av denna vara uppfyller inte minimikravet på {{min}} Önskat antal.",
+            "maximum_quantity_exceeded": "Kvantiteten av denna vara uppfyller inte maximivärdet på {{max}} tillåten kvantitet.",
+            "quantity_increment_not_met": "Kvantitet ökar med {{increment}} måste tillämpas på denna vara.",
+            "quantity_rules_not_met": "Ogiltig kvantitet av varor.",
+            "bundle_requires_components": "Denna paketvara har inga komponenter.",
+            "title_too_long": "Varans titel är för lång."
+          },
+          "buyer_identity": {
+            "business_customer_does_not_match_company": "Företagskontakt har inte tillgång till företag.",
+            "customer_account_required": "Kunden måste logga in för att fortsätta.",
+            "contact_info_does_not_match_customer_account": "Angiven kundinformation ska matcha det inloggade kundkontot.",
+            "phone_number_does_not_match_expected_pattern": "Det angivna telefonnumret matchar inte det förväntade mönstret.",
+            "email_required": "Ett e-postmeddelande krävs när varan köps med ett abonnemang.",
+            "email_domain_is_invalid": "Denna angivna domän kan inte lösas.",
+            "missing_contact_method": "Saknar en giltig kontaktmetod.",
+            "checkout_completion_target_is_missing": "Mål för slutförande av kassan saknas.",
+            "invalid_customer_profile": "En ogiltig kundprofil angavs.",
+            "customer_profile_access_restricted": "Checkout har inte behörighet att komma åt kundprofilen.",
+            "checkout_completion_target_is_invalid_proc": "Ogiltigt mål för slutförande av kassan."
+          },
+          "delivery": {
+            "only_one_delivery_line_allowed": "Varukorgen får endast ha en leveranslinje.",
+            "wrong_number_of_delivery_lines": "En leveranslinje måste anges för varje grupp av varor.",
+            "external_delivery_promise_error": "Ett externt leveranslöftes hämtningsfel.",
+            "options_instructions_invalid": "De angivna instruktionerna matchar inte det förväntade mönstret.",
+            "destination_address_required": "En destinationsadress krävs för att fortsätta.",
+            "pickup_points_unavailable": "Upphämtningsställen är för närvarande inte tillgängliga.",
+            "local_pickup_delivery_line_detail_changed": "Den aktuella leveransstrategin för lokal hämtning måste ändras för att kunna fortsätta.",
+            "local_pickup_no_delivery_strategy_available": "Ingen tillgänglig lokal leveransstrategi för hämtning hittades.",
+            "origin_location_id_required": "Ett ursprungsplats-ID krävs när RETAIL-leveransmetoden efterfrågas.",
+            "invalid_origin_location_id": "Det gick inte att hitta en plats som matchar ursprungsplatsens ID.",
+            "origin_location_id_not_allowed": "De begärda leveransmetoderna stöder inte ett ursprungsplats-ID.",
+            "auto_fulfill_not_allowed": "Denna session är inte auktoriserad att åsidosätta uppfyllelsebeteende.",
+            "auto_fulfill_required": "Automatisk uppfyllelse krävs när RETAIL-leveransmetoden efterfrågas.",
+            "prefetch_shipping_rates_used": "Förhämtade fraktpriser bör aldrig returnera priser.",
+            "fulfillment_constraints_not_satisfied": "En eller flera uppfyllandebegränsningar var inte uppfyllda.",
+            "must_fulfill_from_constraint_not_satisfied": "Uppfyllande begränsningar är inte uppfyllda eftersom objekt inte kan uppfyllas från obligatoriska platser.",
+            "must_fulfill_from_same_location_constraint_not_satisfied": "Uppfyllande begränsningar är inte uppfyllda eftersom objekt inte kan uppfyllas från samma plats.",
+            "delivery_strategy_conditions_not_satisfied": "Leveransstrategier är tillgängliga för denna plats, men deras villkor är inte uppfyllda.",
+            "out_of_stock_at_origin_location": "Inget lager på ursprungsplatsen.",
+            "invalid_signature": "Ogiltig rabattsignatur."
+          },
+          "discount": {
+            "discounts_not_allowed_for_b2b": "Rabatter är inte tillåtna i B2B-butiker.",
+            "custom_discount_not_honoured": "Den medföljande anpassade rabatten hölls inte.",
+            "unsupported_expectation": "Den medföljande rabattraden innehöll en förväntning som policyn inte kunde tolka.",
+            "additional_requested_discount_code_discarded": "Begärd ytterligare kodrabatt kasserades.",
+            "allocations_mismatch": "Förväntad rabatttilldelning matchar inte den faktiska rabatttilldelningen.",
+            "discount_code_not_honoured": "Rabattkod tillämpas inte."
+          },
+          "tax": {
+            "new_tax_must_be_accepted": "En ny skatterad i säljarförslaget måste godkännas för att få fortsätta.",
+            "unresolvable_tax_terms": "De föreslagna villkoren är olösliga med tanke på det aktuella förhandlingssammanhanget.",
+            "delivery_price_is_abstract": "Det relaterade leveranspriset är abstrakt.",
+            "tax_inclusivity_mismatch": "Omförhandla med konkret totalTaxAndDutyAmount eller totalAmountIncludedInTarget-värde.",
+            "tax_exemption_not_supported": "Skattebefrielser stöds inte för den pågående förhandlingssessionen.",
+            "delivery_tax_exemption_not_supported": "Skattebefrielse för leveranslinjer stöds för närvarande inte.",
+            "proposed_allocations_required": "Fältet \"föreslagna tilldelningar\" saknas.",
+            "merchandise_terms_must_be_defined": "Varutermer måste definieras.",
+            "delivery_terms_must_be_defined": "Leveransvillkor måste definieras.",
+            "merchandise_discount_terms_must_be_defined": "Villkor för varorrabatt måste definieras.",
+            "delivery_discount_terms_must_be_defined": "Leveransrabattvillkor måste definieras.",
+            "allocated_required": "Saknar \"tilldelat\" fält.",
+            "value_required": "\"Värde\"-fält saknas.",
+            "line_splits_not_supported": "Fältet 'varurader' måste delas upp så att var och en har en enda radkomponent i säljarförslaget."
+          },
+          "payment": {
+            "manual_payments_not_allowed_for_b2b": "Manuella betalningar är inte tillåtna i B2B-butiker.",
+            "positive_amount_expected": "Beloppet att betala måste vara större än 0.",
+            "total_amount_mismatch": "Summan att betala matchar inte summan av betalningsbeloppet.",
+            "subscription_terms_not_accepted": "Prenumerationsvillkor accepteras inte.",
+            "missing_session_id": "Information om kreditkortssession saknas.",
+            "gateway_not_supported": "Betalningsgateway stöder inte lagring av betalningsmetoden.",
+            "credit_card_last_name_required": "\"efternamn\" kan inte vara noll.",
+            "credit_card_update_failed": "Kreditkortsuppdatering misslyckades.",
+            "installments_amount_invalid": "Ogiltigt belopp för avbetalningstransaktion.",
+            "installments_test_mode_not_allowed": "Testläge är inte tillåtet.",
+            "installments_gift_card_not_allowed": "Avbetalning tillåter inte användning av presentkort.",
+            "installments_unsupported_currency": "Avbetalningar stöder inte denna valuta.",
+            "installments_unsupported_shipping": "Avbetalningar stöder inte frakt till den här adressen.",
+            "installments_unsupported_billing": "Avbetalningar stöder inte denna faktureringsadress.",
+            "installments_unsupported_subscriptions": "Avbetalningar stöder inte prenumerationer.",
+            "installments_ineligible_line_item": "Avbetalningar har inaktiverats för en rad i det här köpet.",
+            "shop_cash_not_allowed": "Handla kontanter inte tillåtet utan Shop Pay.",
+            "shop_cash_unsupported_checkout_source": "Shop Cash stöder inte denna kassa.",
+            "shop_cash_gift_card_not_allowed": "Shop Cash tillåter inte köp av presentkort.",
+            "shop_cash_not_enabled": "Shop Cash är inte aktiverat för denna butik.",
+            "shop_cash_unsupported_subscriptions": "Shop Cash stöder inte prenumerationer.",
+            "shop_cash_unsupported_shipping": "Shop Cash stöder inte varor utan frakt.",
+            "invalid_address_type": "Den angivna adresstypen är ogiltig för den här betalningsmetoden.",
+            "missing_retail_attributions": "Detaljhandelsattributioner krävs för manuellt angivna kreditkortsbetalningar.",
+            "unexpected_retail_attributions": "Detaljhandelstillskrivningar angavs oväntat för kreditkortsbetalning.",
+            "invalid_card_source": "Den här sessionen har inte behörighet att använda den här kortkällan.",
+            "wallet_content_missing": "Wallet-innehåll saknas.",
+            "payment_instrument_not_found": "Kunde inte hitta betalningsmetod",
+            "unauthorized_capture_method": "Det är inte tillåtet att konfigurera betalningsfångstmetoden.",
+            "saved_payment_methods_not_allowed": "Sparade betalningsmetoder är inte tillåtna.",
+            "saved_payment_methods_not_enabled": "Sparade betalningsmetoder är inte aktiverade för denna butik.",
+            "store_credit_not_enabled": "Butikskredit är inte aktiverat för den här butiken.",
+            "store_credit_account_not_found": "Butikskreditkonto hittades inte.",
+            "store_credit_account_mismatch": "Butikskreditkonto matchar inte köparens identitet.",
+            "store_credit_mismatched_currency": "Butikskreditkontots valuta matchar inte kassavalutan.",
+            "store_credit_insufficient_funds": "Det finns inte tillräckligt med pengar på butikskreditkontot.",
+            "store_credit_buying_gift_card": "Du kan inte använda butikskredit för att köpa ett presentkort.",
+            "gift_cards_not_allowed_for_b2b": "Presentkort är inte tillåtna i B2B-butiker.",
+            "method_required": "En betalningsmetod måste föreslås.",
+            "paypal_express_address_invalid": "PayPal returnerade en ogiltig adress.",
+            "shop_cash_unsupported_currency": "Shop Cash stöder inte denna valuta.",
+            "market_manager_blocks_wallet_payments": "Betalningsmetoden stöds inte av marknadsansvarig."
+          },
+          "tip": {
+            "not_accepted_by_shop": "Butiken tar inte emot dricks.",
+            "only_one_tip_line_allowed": "Flera tipsrader stöds inte.",
+            "tips_not_allowed_for_b2b": "Tips är inte tillåtna i B2B-butiker.",
+            "currency_change_reset": "Tips har återställts på grund av valutaförändring.",
+            "tips_not_allowed_for_deferred_purchase_options": "Tips stöds ännu inte för uppskjutna köpalternativ."
+          },
+          "sale_attribution": {
+            "draft_order_not_exist": "Detta utkast till order finns inte i den aktuella butiken.",
+            "staff_member_not_exist": "Denna personal finns inte i den nuvarande butiken.",
+            "location_not_exist": "Denna plats finns inte i den nuvarande butiken.",
+            "point_of_sale_device_not_exist": "Denna försäljningsenhet finns inte i den aktuella butiken.",
+            "unresolvable_target_merchandise_lines": "De föreslagna försäljningstillskrivningarna är olösliga med tanke på det aktuella förhandlingssammanhanget."
+          },
+          "non_negotiable": {
+            "missing_non_negotiable_terms": "Ditt köpares förslag bör innehålla icke-förhandlingsbara_villkor.",
+            "invalid_signature": "Signaturen för {{target_terms}} är ogiltig."
+          },
+          "inventory": {
+            "missing_quantity_value": "Kvantitetsfält saknas i köparens lagerrader.",
+            "changing_behavior_not_allowed": "Den här klienten har inte behörighet att ändra lagerbeteende.",
+            "only_one_inventory_behavior_allowed": "För närvarande är endast ett lagerbeteende tillåtet per kassa."
+          },
+          "optional_duties": {
+            "optional_duties_not_permitted": "Att vägra tullar är inte tillåtet för denna kassa."
+          },
+          "attribution": {
+            "retail_attribution_not_allowed": "Detaljhandelstillskrivning är inte tillåten för denna kassa.",
+            "retail_attribution_required": "Detaljhandelstillskrivning krävs för den här kassan."
+          },
+          "captcha": {
+            "metadata_missing": "Att fylla i en captcha krävs för denna utcheckning.",
+            "metadata_mismatch": "Den tillhandahållna captcha-leverantören och typen matchar inte de förväntade värdena.",
+            "token_missing": "En captcha-token måste tillhandahållas för att slutföra denna utcheckning.",
+            "job_enqueue_failed": "Captcha-valideringsjobbet kunde inte köas.",
+            "job_already_queued": "Captcha-validering har redan ställts i kö för denna captcha-token.",
+            "token_expired": "Den medföljande captcha-token har gått ut. Fyll i en ny captcha för att fortsätta kassan.",
+            "token_invalid": "Den angivna captcha-token var ogiltig. Fyll i en ny captcha för att fortsätta kassan.",
+            "token_not_valid_for_session": "Den medföljande captcha kan inte användas med denna kassa."
+          },
+          "fx_reconciliation_override": {
+            "shop_currency_mismatch": "Det mottagna beloppet måste vara i butikens valuta."
+          }
+        }
+      },
+      "marketing": {
+        "accept_marketing_checkbox_label": "Jag vill anmäla mig till Greenworks nyhetsbrev och få regelbundna e-postmeddelanden från Greenworks med de senaste kampanjerna, tävlingar, råd, nyheter och önskemål om feedback om Greenworks och dess verktyg."
+      },
+      "contact": {
+        "address1_label": "Adress (Husnummer och gatanamn)"
+      }
+    },
+    "errors": {
+      "blank": "Får inte vara tomt",
+      "empty": "Får inte vara tomt"
+    }
+  },
+  "homepage": {
+    "label": "E-post",
+    "success": "Tack för att du prenumererar",
+    "button_label": "Prenumerera"
+  },
+  "side_cart": {
+    "side_cart_buttons_and_tabs": {
+      "cart_items": "Varukorg",
+      "saved_items": "Önskelista",
+      "saved_items_heading": "Mina sparade produkter",
+      "recommended_products": "Du kanske också gillar",
+      "subtotal": "Delsumma",
+      "total": "Beställningssumma",
+      "checkout": "Gå till kassan"
+    },
+    "side_cart_messages": {
+      "empty_cart": "Din varukorg är tom",
+      "view_full_basket": "Se hela min varukorg",
+      "free_delivery": "Gratis standardleverans på alla beställningar",
+      "free_delivery_progress": "bort från gratis leverans",
+      "free_delivery_reached": "Jippie! Du har kvalificerat dig för gratis leverans! 🎉",
+      "recommendation_heading": "Du kanske också gillar",
+      "no_saved_items": "Du har inga sparade produkter",
+      "empty_cart_button": "Fortsätt handla"
+    }
+  },
+  "restricted_shipping": {
+    "modal": {
+      "heading": "Leveransmöjlighet",
+      "body": "Vi måste kontrollera om vi kan leverera den här produkten till dig.",
+      "zip_code_label": "Ditt postnummer",
+      "zip_code_placeholder": "Postnummer",
+      "zip_code_button": "Kolla upp",
+      "zip_code_error": "Vänligen ange ett postnummer",
+      "restricted_heading": "Tyvärr kan vi inte leverera denna vara till dig, prova ett annat postnummer eller se alternativ.",
+      "restricted_alternatives": "Se alternativ",
+      "not_restricted_heading": "Goda nyheter, vi kan leverera denna vara till dig!",
+      "not_restricted_continue": "Fortsätt handla",
+      "close_label": "Stäng begränsad fraktmodal"
+    },
+    "product_warnings": {
+      "check_zip_code": "Kontrollera postnummer",
+      "variant_has_restricted_shipping": "Denna variant har begränsad frakt",
+      "product_has_restricted_shipping": "Denna produkt har begränsad frakt",
+      "cart_item_has_restricted_shipping": "Denna artikel har begränsad frakt"
+    },
+    "icon_tooltip_label": "Begränsad frakt"
+  },
+  "technical_specs": {
+    "voltage": "Voltserie",
+    "motor_performance": "Motorprestanda",
+    "watt_hours": "Wattimmar",
+    "drive_system": "Drivning",
+    "bar_length": "Stångens längd",
+    "blade_length": "Bladlängd",
+    "cutting_capacity": "Klippkapacitet",
+    "max_pressure": "Max tryck",
+    "max_air_speed": "Max lufthastighet",
+    "max_air_volume": "Max luftvolym",
+    "wall_mount": "Väggfäste",
+    "battery_ah": "Batteri Ah",
+    "charging_current": "Laddningsström",
+    "cutting_system": "Klippsystem",
+    "max_cutting_speed": "Max skärhastighet",
+    "chain_speed": "Kedjehastighet",
+    "blade_opening": "Bladöppning",
+    "battery_ports": "Batteriportar",
+    "cutting_mode": "Klippläge",
+    "runtime_2ah": "Körtid 2Ah",
+    "runtime_4ah": "Körtid 4Ah",
+    "sound_power_level": "Ljudeffektnivå",
+    "sound_pressure_max_sound": "Ljudtryck Max Ljud",
+    "rotatable_rear_handle": "Vridbart bakre handtag",
+    "charger_time_4ah": "Laddningstid 4Ah",
+    "charger_time_2ah": "Laddningstid 2Ah",
+    "blade_material": "Bladmaterial",
+    "led": "LED",
+    "sound_level": "Ljudnivå",
+    "weight": "Vikt",
+    "drive_speed": "Körhastighet",
+    "cutting_width": "Klippbredd",
+    "variable_number_of_strokes": "Variabelt antal slag",
+    "variable_speed": "Varierande hastighet",
+    "cutting_depth_wood": "Skärdjup Trä",
+    "max_slope": "Max lutning",
+    "torque": "Vridmoment",
+    "cutting_depth": "Skärdjup",
+    "max_rated_flow": "Max nominellt flöde",
+    "wood_drilling_diameter": "Trä borrdiameter",
+    "vibration_level_ms2": "Vibrationsnivå MS2",
+    "rotations_per_minute": "Rotationer per minut",
+    "hose_length": "Slanglängd",
+    "airflow": "Luftflöde",
+    "lumen": "Lumen",
+    "airflow_rate": "Luftflödeshastighet",
+    "quick_release_chuck": "Quick Release Chuck",
+    "working_width": "Arbetsbredd",
+    "sound_pressure": "Ljudtryck",
+    "max_speed": "Högsta hastighet",
+    "propulsion_type": "Typ av framdrivning",
+    "max_cutting_height": "Max klipphöjd",
+    "base_angle_adjustment": "Justering av basvinkel",
+    "cutting_depth_steel": "Skärdjup stål",
+    "connection_type": "Kopplingstyp",
+    "output": "Produktion",
+    "charger_time_6ah": "Laddningstid 6Ah",
+    "laser_mark": "Lasermärke",
+    "charger_time_25ah": "Laddningstid 2,5Ah",
+    "charger_time_5ah": "Laddningstid 5Ah",
+    "pipe_size_clearance": "Rörstorlek Frigång",
+    "brightness_settings": "Inställningar för ljusstyrka",
+    "noise_db": "Buller dB",
+    "pressure": "Tryck",
+    "oscillations": "Svängningar",
+    "water_tank": "Vattentank",
+    "tilling_depth": "Jordbearbetningsdjup",
+    "vibration_level": "Vibrationsnivå",
+    "min_cutting_height": "Min klipphöjd",
+    "max_thickness_wood": "Max tjocklek trä",
+    "drilling_diameter_wood": "Borrdiameter trä",
+    "stroke_length": "Slaglängd",
+    "min_passage": "Min. passage",
+    "max_sound": "Max ljud",
+    "rotatable_trimmer_head": "Vridbart trimmerhuvud",
+    "oiling_system": "Oljesystem",
+    "led_work_light": "LED arbetsljus",
+    "spindle_size": "Spindelstorlek",
+    "impacts": "Effekter",
+    "motor_power": "Motor kraft",
+    "boost_function": "Boost funktion",
+    "input_power": "Ingångseffekt",
+    "max_temperature_c": "Max temperatur (°C)",
+    "roating_head": "Roterande huvud",
+    "reverse_speed": "Bakåt hastighet",
+    "tine_depth": "Pinndjup",
+    "deck_material": "Däckmaterial",
+    "no_of_cutting_heights": "Antal klipphöjder",
+    "max_thickness_metal": "Max tjocklek metall",
+    "drilling_diameter_steel": "Borrdiameter i stål",
+    "ip_classification": "IP-klassificering",
+    "motor": "Motor",
+    "telescopic_shaft": "Teleskopskaft",
+    "oil_tank_volume": "Oljetankvolym",
+    "drilling_in_steel": "Borrning i stål",
+    "disc_diameter": "Skivans diameter",
+    "cutting_speed": "Skärhastighet",
+    "bag_size": "Väska Storlek",
+    "cable_lenght": "Kabellängd",
+    "max_load": "Max belastning",
+    "sound_power_level_uncertainty": "Ljudeffektnivåosäkerhet",
+    "height_adjustment": "Höjd justering",
+    "collector_volume": "Uppsamlingsvolym",
+    "drilling_diameter_stone": "Borrdiameter sten",
+    "incl_wire": "Inkl. Tråd",
+    "dual_line": "Dubbel linje",
+    "drilling_in_wood": "Borrning i trä",
+    "max_water_inlet_temperature": "Max vatteninloppstemperatur",
+    "mulching": "Kompostering",
+    "foldable_handlebar": "Fällbart styre",
+    "cutting_height": "Klipphöjd",
+    "guide_cable": "Styrkabel",
+    "flower_guard": "Blomstervakt",
+    "no_of_speed_settings": "Antal hastighetsinställningar",
+    "clearing_width": "Rensningsbredd",
+    "number_of_cutting_heights": "Antal klipphöjder",
+    "side_discharge": "Sidoutkast",
+    "edging_function": "Kantfunktion",
+    "clearing_depth": "Rensningsdjup",
+    "total_reach": "Total räckvidd",
+    "cutting_width_trimmer": "Skärbreddstrimmer",
+    "weight_trimmer": "Vikttrimmer",
+    "rotatable_trimmer_head_trimmer": "Roterbar trimmerhuvudtrimmer",
+    "telescopic_shaft_trimmer": "Teleskopisk axeltrimmer",
+    "dual_line_trimmer": "Dual Line Trimmer",
+    "flower_guard_trimmer": "Flower Guard Trimmer",
+    "lifting_height": "Lyfthöjd",
+    "lifting_weight": "Lyftvikt",
+    "warning_light": "Varningsljus"
+  },
+  "special_offer_modal": {
+    "heading": "Introducerar...",
+    "roundel_text": "NY",
+    "view_product": "Visa produkt",
+    "close_text": "Inte just nu, fortsätt till huvudsidan"
+  },
+  "custom": {
+    "sf_form": {
+      "select_language": "Välj formulärspråk"
+    }
+  }
+}

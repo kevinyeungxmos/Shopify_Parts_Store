@@ -1,0 +1,616 @@
+{%- liquid
+	assign stores = localization.market.metafields.store_locator.geolocation_data | default: "null"
+    echo 'section-gt-store-locator.min.css' | asset_url | stylesheet_tag
+-%}
+
+{%- capture store_address -%}
+    <span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+            <g id="Group_30148" data-name="Group 30148" transform="translate(-108 -471)">
+                <circle id="Ellipse_199" data-name="Ellipse 199" cx="9" cy="9" r="9" transform="translate(108 471)" fill="#65b22e"/>
+                <path id="Icon_metro-location" data-name="Icon metro-location" d="M11.394,1.928A3.039,3.039,0,0,0,8.355,4.967c0,3.039,3.039,6.687,3.039,6.687s3.039-3.647,3.039-6.687A3.039,3.039,0,0,0,11.394,1.928Z" transform="translate(105.645 473.072)" fill="#26292b"/>
+            </g>
+        </svg>
+    </span>
+{%- endcapture -%}
+{%- capture phone -%}
+    <span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+            <g id="Group_30149" data-name="Group 30149" transform="translate(-108 -496)">
+                <circle id="Ellipse_200" data-name="Ellipse 200" cx="9" cy="9" r="9" transform="translate(108 496)" fill="#65b22e"/>
+                <path id="Icon_awesome-phone-alt" data-name="Icon awesome-phone-alt" d="M8.707,6.334l-1.961-.84a.42.42,0,0,0-.49.121L5.388,6.675a6.488,6.488,0,0,1-3.1-3.1l1.061-.868a.419.419,0,0,0,.121-.49L2.627.254A.423.423,0,0,0,2.146.011L.326.431A.42.42,0,0,0,0,.841,8.121,8.121,0,0,0,8.122,8.963a.42.42,0,0,0,.41-.326l.42-1.821a.425.425,0,0,0-.245-.483Z" transform="translate(112.519 500.518)" fill="#26292b"/>
+            </g>
+        </svg>
+    </span>
+{%- endcapture -%}
+
+{%- capture email -%}
+    <span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+            <g id="Group_30150" data-name="Group 30150" transform="translate(-108 -520)">
+                <circle id="Ellipse_201" data-name="Ellipse 201" cx="9" cy="9" r="9" transform="translate(108 520)" fill="#65b22e"/>
+                <path id="Icon_material-email" data-name="Icon material-email" d="M9.944,6H3.772A.77.77,0,0,0,3,6.772L3,11.4a.774.774,0,0,0,.772.772H9.944a.774.774,0,0,0,.772-.772V6.772A.774.774,0,0,0,9.944,6Zm0,1.543L6.858,9.472,3.772,7.543V6.772L6.858,8.7,9.944,6.772Z" transform="translate(110.143 519.914)" fill="#26292b"/>
+            </g>
+        </svg>
+    </span>
+{%- endcapture -%}
+{%- capture store_link -%}
+    <span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+            <g id="Group_30151" data-name="Group 30151" transform="translate(-108 -544)">
+                <circle id="Ellipse_202" data-name="Ellipse 202" cx="9" cy="9" r="9" transform="translate(108 544)" fill="#65b22e"/>
+                <path id="Icon_awesome-mouse-pointer" data-name="Icon awesome-mouse-pointer" d="M5.123,5.579h-1.8l.946,2.305a.315.315,0,0,1-.16.407l-.833.363a.3.3,0,0,1-.4-.165L1.982,6.3.513,7.812A.3.3,0,0,1,0,7.594V.31A.3.3,0,0,1,.513.092L5.335,5.052A.311.311,0,0,1,5.123,5.579Z" transform="translate(114.288 548.66)" fill="#26292b"/>
+            </g>
+        </svg>
+    </span>
+{%- endcapture -%}
+
+<div class="page-width">
+    {%- if stores != "null" -%}
+        <div class="sidebar-mobile">
+            <div class="heading">
+                <h1 class="heading-lg">{{ section.settings.title }}</h1>
+            </div>
+            <div class="description">
+                <p>{{ section.settings.description }}</p>
+            </div>
+            <div class="search-container">
+                <div class="input-container">
+                    <input type="text" name="Store search" store-search-input id="store-search" placeholder="{{ section.settings.placeholder_text }}">
+                </div>
+                <button find-my-location>
+                    {%-  render 'gt-icons', icon: 'my-location' -%}
+                    <span>
+                        {{ section.settings.find_my_location_text }}
+                    </span>
+                </button>
+                <button show-map-button data class="display-map">
+                    {%-  render 'gt-icons', icon: 'map-marker' -%}
+                    <span>
+                        {{ section.settings.show_map_text }}
+                    </span>
+                    {% render 'v2-icon', icon: 'chevron' %}
+                </button>
+            </div>
+        </div>
+        <div class="map-wrapper hide">
+            <div class="sidebar">
+                <div class="heading">
+                    <h1 class="heading-lg">{{ section.settings.title }}</h1>
+                </div>
+                <div class="description">
+                    <p>{{ section.settings.description }}</p>
+                </div>
+                <div class="search-container">
+                    <div class="input-container">
+                        <input type="text" name="Store search" store-search-input id="store-search" placeholder="{{ section.settings.placeholder_text }}">
+                    </div>
+                    <button find-my-location>
+                        {%-  render 'gt-icons', icon: 'my-location' -%}
+                        <span>
+                            {{ section.settings.find_my_location_text }}
+                        </span>
+                    </button>
+                </div>
+                {% comment %} <div class="shop-online-container">
+                    <span>you can shop online - </span>
+                    <a href="">Shop online now</a>
+                </div> {% endcomment %}
+                <div class="listings-container">
+                    <div id="listings" class="listings"></div>
+                </div>
+            </div>
+            <div id="map" class="map"></div>
+        </div>
+    {%- else -%}
+        <div class="no-store-data">
+            <h1 class="heading-lg">{{ section.settings.title }}</h1>
+            {{ section.settings.no_store_data_text }}
+        </div>
+    {%- endif -%}
+</div>
+
+<script src="{{ 'fuse.min.js' | asset_url }}" defer></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const showMapButton = document.querySelector('[show-map-button]');
+        const mapWrapper = document.querySelector('.map-wrapper');
+        const sidebar = document.querySelector('.sidebar');
+
+        showMapButton.addEventListener('click', () => {
+            mapWrapper.classList.toggle('hide');
+            sidebar.classList.toggle('hide');
+            showMapButton.querySelector('span').textContent = mapWrapper.classList.contains('hide') ? '{{ section.settings.show_map_text }}' : '{{ section.settings.hide_map_text }}';
+            const chevron = showMapButton.querySelector('.chevron');
+            if(chevron) {
+                chevron.classList.toggle('rotate');
+            }
+        });
+
+        mapboxgl.accessToken = 'pk.eyJ1IjoiZ3dhZG1pbiIsImEiOiJjbG45OHR5bHAwNHVnMnZzZWhvcTF6NG4zIn0.6Dd6j1y73_77m-jbfKVadw';
+
+        const stores = {{ stores }};
+        let locations = [];  // Declare the locations array at the top
+
+        if (!stores || stores === "null") {
+            console.error('No store data found');
+            return;
+        }
+
+        stores.features.forEach((store, i) => {
+            store.properties.id = i;
+        });
+
+        var bounds = new mapboxgl.LngLatBounds();
+
+        stores.features.forEach(function(feature) {
+            bounds.extend(feature.geometry.coordinates);
+        });
+
+        // Initialize the map with a default center
+        const map = new mapboxgl.Map({
+            container: 'map',
+            style: 'mapbox://styles/mapbox/outdoors-v12',
+            bounds: bounds,
+            zoom: 12,
+            scrollZoom: true,
+            fitBoundsOptions: {
+                padding: {
+                    top: 50,
+                    bottom: 50,
+                    left: 50,
+                    right: 50
+                }
+            }
+        });
+
+        // Check if geolocation is available and get the user's location
+        const my_location_btns = document.querySelectorAll('[find-my-location]');
+
+        const calculate_distance = (lat1, lon1, lat2, lon2) => {
+            const R = 6371e3; // Radius of the Earth in meters
+            const φ1 = lat1 * Math.PI / 180; // φ, λ in radians
+            const φ2 = lat2 * Math.PI / 180;
+            const Δφ = (lat2 - lat1) * Math.PI / 180;
+            const Δλ = (lon2 - lon1) * Math.PI / 180;
+
+            const a = Math.sin(Δφ / 2) * Math.sin(Δφ / 2) +
+                    Math.cos(φ1) * Math.cos(φ2) *
+                    Math.sin(Δλ / 2) * Math.sin(Δλ / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+            const distance = R * c; // in meters
+            return distance;
+        }
+
+        my_location_btns.forEach(my_location_btn => {
+            my_location_btn.addEventListener('click', () => {
+                if ("geolocation" in navigator) {
+                    console.log('Geolocation is available');
+                    navigator.geolocation.getCurrentPosition(position => {
+                        const userCoords = [position.coords.longitude, position.coords.latitude];
+                        map.flyTo({
+                            center: userCoords,
+                            zoom: 15
+                        });
+
+                        // Create a marker and set its coordinates to the user's location
+                        new mapboxgl.Marker()
+                        .setLngLat(userCoords)
+                        .addTo(map);
+
+                        const miles_away_els = document.querySelectorAll('[miles-away-container]');
+                        miles_away_els.forEach(el => {
+                            const storeLat = el.getAttribute('data-lat');
+                            const storeLong = el.getAttribute('data-long');
+                            const distance = calculate_distance(userCoords[1], userCoords[0], storeLat, storeLong);
+                            const milesAway = el.querySelector('[miles-away]');
+                            milesAway.textContent = (distance / 1609.344).toFixed(2);
+                            el.style.display = 'block';
+                        });
+                    });
+                } else {
+                    console.error('Geolocation is not available');
+                }
+            });
+        });
+
+        map.on('load', () => {
+            // Add a new source for the stores with clustering enabled
+            map.addSource('stores', {
+                type: 'geojson',
+                data: stores,
+                cluster: true,
+                clusterMaxZoom: 14, // Max zoom to cluster points on
+                clusterRadius: 50 // Radius of each cluster when clustering points
+            });
+
+            // Add cluster circles
+            map.addLayer({
+                id: 'clusters',
+                type: 'circle',
+                source: 'stores',
+                filter: ['has', 'point_count'],
+                paint: {
+                    'circle-color': [
+                        'step',
+                        ['get', 'point_count'],
+                        '#66b32e', // Default green color for small clusters
+                        10, // Cluster size threshold
+                        '#f1f075', // Yellow for medium clusters
+                        50, // Larger cluster threshold
+                        '#f28cb1' // Pink for large clusters
+                    ],
+                    'circle-radius': [
+                        'step',
+                        ['get', 'point_count'],
+                        15, // Default circle radius
+                        10,
+                        25, // Medium clusters
+                        50,
+                        35 // Large clusters
+                    ]
+                }
+            });
+
+            // Add the cluster count labels
+            map.addLayer({
+                id: 'cluster-count',
+                type: 'symbol',
+                source: 'stores',
+                filter: ['has', 'point_count'],
+                layout: {
+                    'text-field': ['get', 'point_count_abbreviated'],
+                    'text-font': ['DIN Offc Pro Medium', 'Arial Unicode MS Bold'],
+                    'text-size': 12
+                }
+            });
+
+            // Add individual store markers for unclustered points
+            map.addLayer({
+                id: 'unclustered-point',
+                type: 'circle',
+                source: 'stores',
+                filter: ['!', ['has', 'point_count']],
+                paint: {
+                    'fill-color': '#66b32e',
+                    'circle-radius': 15,
+                    'circle-color': '#66b32e',
+                    'circle-stroke-width': 0.5,
+                    'circle-stroke-color': '#66b32e'
+                }
+            });
+
+            // When a cluster is clicked, zoom in
+            map.on('click', 'clusters', (e) => {
+                const features = map.queryRenderedFeatures(e.point, {
+                    layers: ['clusters']
+                });
+                const clusterId = features[0].properties.cluster_id;
+                map.getSource('stores').getClusterExpansionZoom(
+                    clusterId,
+                    (err, zoom) => {
+                        if (err) return;
+
+                        map.easeTo({
+                            center: features[0].geometry.coordinates,
+                            zoom: zoom
+                        });
+                    }
+                );
+            });
+
+            // When a single point is clicked, display the popup
+            map.on('click', 'unclustered-point', (e) => {
+                const coordinates = e.features[0].geometry.coordinates.slice();
+                const { name, address, phone, email, url } = e.features[0].properties;
+
+                new mapboxgl.Popup()
+                    .setLngLat(coordinates)
+                    .setHTML(
+                        `<h3>${name}</h3><p>${address}</p><p><a href="tel:${phone}">${phone}</a></p><p><a href="mailto:${email}">${email}</a></p><p><a href="${url}" target="_blank">${url}</a></p>`
+                    )
+                    .addTo(map);
+            });
+
+            map.on('mouseenter', 'clusters', () => {
+                map.getCanvas().style.cursor = 'pointer';
+            });
+            map.on('mouseleave', 'clusters', () => {
+                map.getCanvas().style.cursor = '';
+            });
+
+            buildLocationList(stores);
+            
+            initializeFuse();
+        });
+
+        function buildLocationList(stores) {
+            for (const store of stores.features) {
+                const listings = document.getElementById('listings');
+                const listing = listings.appendChild(document.createElement('div'));
+                listing.setAttribute('name', store.properties.name);
+
+                listing.id = `listing-${store.properties.id}`;
+                listing.className = 'item';
+
+                const link = listing.appendChild(document.createElement('a'));
+                link.href = '#';
+                link.className = 'title';
+                link.id = `link-${store.properties.id}`;
+                link.innerHTML = store.properties.name;
+
+                const details = listing.appendChild(document.createElement('ul'));
+                if (store.properties.address) {
+                    details.innerHTML += `<li>{{ store_address }}${store.properties.address}</li>`;
+                }
+                if (store.properties.phone) {
+                    details.innerHTML += `<li>{{ phone }}${store.properties.phone}</li>`;
+                }
+                if (store.properties.email) {
+                    details.innerHTML += `<li>{{ email }}<a href="mailto:${store.properties.email}">${store.properties.email}</a></li>`;
+                }
+                if (store.properties.url) {
+                    details.innerHTML += `<li>{{ store_link }}<a href="${store.properties.url}" target="_blank">${store.properties.url}</a></li>`;
+                }
+
+                const get_directions_container = `<div class="get-directions-container"><div miles-away-container class="miles-away-container" data-lat="${store.geometry.coordinates[1]}" data-long="${store.geometry.coordinates[0]}"><span miles-away>XX</span> miles away |</div><div><a href="https://www.google.com/maps/dir/?api=1&origin=current+location&destination=${store.geometry.coordinates[1]},${store.geometry.coordinates[0]}" target="_blank">Get Directions</a></div></div>`;
+                listing.insertAdjacentHTML('beforeend', get_directions_container);
+
+                locations.push({
+                    name: store.properties.name,
+                    address: store.properties.address,
+                    phone: store.properties.phone,
+                    email: store.properties.email,
+                    url: store.properties.url
+                });
+
+                link.addEventListener('click', function() {
+                    for (const feature of stores.features) {
+                        if (this.id === `link-${feature.properties.id}`) {
+                            //console.log("flyto trigger")
+                            flyToStore(feature);
+                            //console.log("popup trigger")
+                            createPopUp(feature);
+                        }
+                    }
+                    const activeItem = document.getElementsByClassName('active');
+                    if (activeItem[0]) {
+                        activeItem[0].classList.remove('active');
+                    }
+                    this.parentNode.classList.add('active');
+                });
+            }
+        }
+
+        function flyToStore(currentFeature) {
+            //console.log("fly to store")
+            map.flyTo({
+                center: currentFeature.geometry.coordinates,
+                zoom: 15
+            });
+        }
+
+        function createPopUp(currentFeature) {
+            //console.log("popup created")
+            const popUps = document.getElementsByClassName('mapboxgl-popup');
+            if (popUps[0]) popUps[0].remove();
+
+            const { name, address, phone, email, url } = currentFeature.properties;
+
+            const popup = new mapboxgl.Popup({ closeOnClick: true })
+                .setLngLat(currentFeature.geometry.coordinates)
+                .setHTML( `<div>${name}</div>
+                            <div>${address}</div>
+                            <div><a href="tel:${phone}">${phone}</a></div>
+                            <div><a href="mailto:${email}">${email}</a></div>
+                            <div><a href="${url}" target="_blank">${url}</a></div>
+                            `
+                        )
+                .addTo(map);
+        }
+
+        function initializeFuse() {
+            const options = {
+                includeScore: true,
+                threshold: 0.4,
+                keys: ['properties.address']
+            };
+            const fuse = new window.fuse(stores.features, options);
+
+            const searchInputs = document.querySelectorAll('[store-search-input]');
+            const locationEls = document.querySelectorAll('#listings .item');
+            let updatedStores = {
+                "type": "FeatureCollection",
+                "features": []
+            };
+
+            searchInputs.forEach(searchInput => {
+                searchInput.addEventListener('input', (e) => {
+                    const value = e.target.value.toLowerCase();
+                    if (value.length > 3) {
+                        const results = fuse.search(value).map(result => result.item);
+
+                        updatedStores = {
+                            "type": "FeatureCollection",
+                            "features": []
+                        };
+
+                        if (results.length === 1) {
+                            //console.log("Results: ", results);
+                            stores.features.forEach((store) => {
+                                if (store.properties.name === results[0].properties.name) {
+                                    flyToStore(store);
+                                } else {
+                                    console.log('No store found');
+                                }
+                            });
+
+                            locationEls.forEach(el => {
+                                el.style.display = results.some(result => result.properties.name === el.getAttribute('name')) ? 'block' : 'none';
+                            });
+                        } else {
+                            locationEls.forEach(el => {
+                                el.style.display = results.some(result => result.properties.name === el.getAttribute('name')) ? 'block' : 'none';
+                            });
+
+                            stores.features.forEach((store) => {
+                                if (results.some(result => result.properties.name === store.properties.name)) {
+                                    updatedStores.features.push(store);
+                                }
+                            });
+
+                            setTimeout(() => {
+                                reinitializeMap(updatedStores);
+                            }, 1000);
+                        }
+                    } else if (value.length === 0) {
+                        locationEls.forEach(el => el.style.display = 'block');
+                        reinitializeMap(stores);
+                    }
+                });
+            });
+        }
+
+        function reinitializeMap(data) {
+            // Remove the existing map layers and source
+            if (map.getLayer('clusters')) map.removeLayer('clusters');
+            if (map.getLayer('cluster-count')) map.removeLayer('cluster-count');
+            if (map.getLayer('unclustered-point')) map.removeLayer('unclustered-point');
+            if (map.getSource('stores')) map.removeSource('stores');
+
+            // Add the updated stores data as a new source
+            map.addSource('stores', {
+                type: 'geojson',
+                data: data,
+                cluster: true,
+                clusterMaxZoom: 14, // Max zoom to cluster points on
+                clusterRadius: 50 // Radius of each cluster when clustering points
+            });
+
+            // Add cluster circles back
+            map.addLayer({
+                id: 'clusters',
+                type: 'circle',
+                source: 'stores',
+                filter: ['has', 'point_count'],
+                paint: {
+                    'circle-color': [
+                        'step',
+                        ['get', 'point_count'],
+                        '#66b32e', // Green for small clusters
+                        10, // Medium clusters threshold
+                        '#f1f075', // Yellow for medium clusters
+                        50, // Large clusters threshold
+                        '#f28cb1' // Pink for large clusters
+                    ],
+                    'circle-radius': [
+                        'step',
+                        ['get', 'point_count'],
+                        15, // Small clusters radius
+                        10,
+                        25, // Medium clusters radius
+                        50,
+                        35 // Large clusters radius
+                    ]
+                }
+            });
+
+            // Add the cluster count labels back
+            map.addLayer({
+                id: 'cluster-count',
+                type: 'symbol',
+                source: 'stores',
+                filter: ['has', 'point_count'],
+                layout: {
+                    'text-field': ['get', 'point_count_abbreviated'],
+                    'text-font': ['DIN Offc Pro Medium', 'Arial Unicode MS Bold'],
+                    'text-size': 12
+                }
+            });
+
+            // Add individual store markers back for unclustered points
+            map.addLayer({
+                id: 'unclustered-point',
+                type: 'circle',
+                source: 'stores',
+                filter: ['!', ['has', 'point_count']],
+                paint: {
+                    'fill-color': '#66b32e',
+                    'circle-radius': 15,
+                    'circle-color': '#66b32e',
+                    'circle-stroke-width': 0.5,
+                    'circle-stroke-color': '#66b32e'
+                }
+            });
+        }
+        });
+
+</script>
+
+{% schema %}
+{
+  "name": "GT Store Locator",
+  "tag": "section",
+  "class": "store-locator vertical-margin",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+	{
+		"type": "text",
+		"id": "description",
+		"label": "Description"
+	},
+	{
+		"type": "text",
+		"id": "placeholder_text",
+		"label": "Search Placeholder Text",
+		"default": "Enter location..."
+	},
+    {
+        "type": "text",
+        "id": "find_my_location_text",
+        "label": "Find My Location Text",
+        "default": "Find my location"
+    },
+    {
+        "type": "text",
+        "id": "get_directions_text",
+        "label": "Get Directions Text",
+        "default": "Get directions"
+    },
+    {
+        "type": "text",
+        "id": "miles_away_text",
+        "label": "Miles Away Text",
+        "default": "miles away"
+    },
+    {
+        "type": "text",
+        "id": "show_map_text",
+        "label": "Show Map Text",
+        "default": "Show Map"
+    },
+    {
+        "type": "text",
+        "id": "hide_map_text",
+        "label": "Hide Map Text",
+        "default": "Hide Map"
+    },
+    {
+        "type": "richtext",
+        "id": "no_store_data_text",
+        "label": "No Store Data Text",
+        "default": "<p>No store data found</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "GT Store Locator"
+    }
+  ]
+}
+{% endschema %}

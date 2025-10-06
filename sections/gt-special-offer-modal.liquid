@@ -1,0 +1,329 @@
+<style>
+  .gt-special-offer-banner.active .special-banner-modal .product-image .product-info .heading-roundel .heading-sku .heading{
+    color: {{ section.settings.heading_color }};
+  }
+  .gt-special-offer-banner.active .special-banner-modal .product-image .product-info .featured-product-container .product-and-image .product-details .price{
+    color: {{ section.settings.product_price_color }};
+  }
+  .gt-special-offer-banner.active .special-banner-modal .product-image .product-info .featured-product-container .product-and-image .product-details .title{
+    color: {{ section.settings.product_title_color }};
+  }
+  .gt-special-offer-banner.active .special-banner-modal .product-image .product-info .featured-product-container .product-and-image .product-details .description{
+    color: {{ section.settings.product_description_color }};
+  }
+  .gt-special-offer-banner.active .button-1{
+    background-color: {{ section.settings.button_bg_color }};
+    border: 2px solid {{ section.settings.button_bg_color }};
+    color: {{ section.settings.button_text_color }};
+  }
+  .gt-special-offer-banner.active .button-1:hover{
+    background-color: {{ section.settings.button_bg_color_hover }};
+    border: 2px solid {{ section.settings.button_bg_color_hover }};
+    color: {{ section.settings.button_text_color_hover }};
+  }
+  .gt-special-offer-banner.active span.close-text{
+    color: {{ section.settings.bottom_text_color }};
+    text-decoration: underline;
+    text-decoration-color: {{ section.settings.bottom_text_color }};
+  }
+</style>
+{%- if section.settings.show_special_offer_banner %}
+{%- liquid 
+	# Section settings
+	assign featured_product = section.settings.featured_product
+	
+	# Locales 
+	assign heading = "special_offer_modal.heading" | t
+	assign view_product = "special_offer_modal.view_product" | t
+	assign close_text = "special_offer_modal.close_text" | t
+
+	# Load stylesheet
+	echo 'section-gt-special-offer-banner.min.css' | asset_url | stylesheet_tag    
+-%}
+{% liquid
+  assign current_language = request.locale.iso_code
+  assign roundel_text = section.settings.roundel_text_en
+  assign heading = section.settings.heading_text_en
+  assign view_product = section.settings.button_text_en
+  assign close_text = section.settings.bottom_text_en
+  if current_language == 'de' and section.settings.roundel_text_de != blank
+    assign roundel_text = section.settings.roundel_text_de
+    assign heading = section.settings.heading_text_de
+    assign view_product = section.settings.button_text_de
+    assign close_text = section.settings.bottom_text_de
+  elsif current_language == 'fr' and section.settings.roundel_text_fr != blank
+    assign roundel_text = section.settings.roundel_text_fr
+    assign heading = section.settings.heading_text_fr
+    assign view_product = section.settings.button_text_fr
+    assign close_text = section.settings.bottom_text_fr
+  elsif current_language == 'it' and section.settings.roundel_text_it != blank
+    assign roundel_text = section.settings.roundel_text_it
+    assign heading = section.settings.heading_text_it
+    assign view_product = section.settings.button_text_it
+    assign close_text = section.settings.bottom_text_it
+  endif
+%}
+
+<div class="special-banner-modal">
+	<div class="product-image">
+		<div class="product-info">
+			<div class="heading-roundel">
+				<div class="heading-sku">
+					<div class="heading heading-lg body-font">
+						{{ heading }}
+					</div>
+						{%- if featured_product != blank -%}
+							<div class="sku">
+								{{ featured_product.first_available_variant.sku	}}
+							</div>
+						{%- endif -%}
+				</div>
+				<div class="roundel-wrapper">
+					<div class="roundel" data-length="{{ roundel_text | size }}">
+						{{ roundel_text }}
+					</div>
+				</div>
+			</div>
+			<div class="featured-product-container">
+				{%- if featured_product != blank -%}
+					<div class="product-and-image">
+						<div class="product-details">
+							<div class="title heading-md body-font">
+								{{ featured_product.title }}
+							</div>
+							<div class="price">
+								{% render 'gt-price', product: featured_product %}
+							</div>
+							<div class="description">
+								{{ featured_product.description | strip_html | truncatewords: 30 }}
+							</div>
+							<div class="button-wrapper">
+								<a href="{{ featured_product.url }}" class="button-1">
+									{{ view_product }}
+								</a>
+							</div>
+						</div>
+						<div class="product-image">
+							{{ featured_product.featured_image | image_url: width: 800 | image_tag: loading: 'eager', fetchpriority: 'high', preload: true }}
+						</div>
+					</div>
+				{%- endif -%}
+			</div>
+		</div>
+		<div class="featured-image">
+			{%- if section.settings.featured_image != blank -%}
+				{{ section.settings.featured_image | image_url: width: 800 | image_tag: loading: 'eager', fetchpriority: 'high', preload: true }}
+			{%- endif -%}
+		</div>
+	</div>
+	<div class="continue-wrapper">
+		<span close-special-offer-modal class="close-text">{{ close_text }}</span>
+	</div>
+</div>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "GT Special Offer Banner",
+  "tag": "section",
+  "class": "gt-special-offer-banner active",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_special_offer_banner",
+      "label": "Show Special Offer Banner",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading_text_en",
+      "label": "Heading EN",
+      "default": "Introducing..."
+    },
+    {
+      "type": "text",
+      "id": "heading_text_de",
+      "label": "Heading DE",
+      "default": "Wir stellen vor..."
+    },
+    {
+      "type": "text",
+      "id": "heading_text_fr",
+      "label": "Heading FR",
+      "default": "Présentation..."
+    },
+    {
+      "type": "text",
+      "id": "heading_text_it",
+      "label": "Heading IT",
+      "default": "Presentazione..."
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Featured Product parameter"
+    },
+    {
+      "type": "product",
+      "id": "featured_product",
+      "label": "Featured Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image",
+      "label": "Featured Image"
+    },
+    {
+      "type": "color",
+      "id": "product_title_color",
+      "label": "Product Title Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "product_price_color",
+      "label": "Product Price Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "product_description_color",
+      "label": "Product Description Color",
+      "default": "#000000"
+    },
+    {
+      "type": "text",
+      "id": "button_text_en",
+      "label": "Button Text EN",
+      "default": "View product"
+    },
+    {
+      "type": "text",
+      "id": "button_text_de",
+      "label": "Button Text DE",
+      "default": "Produkt anzeigen"
+    },
+    {
+      "type": "text",
+      "id": "button_text_fr",
+      "label": "Button Text FR",
+      "default": "Voir le produit"
+    },
+    {
+      "type": "text",
+      "id": "button_text_it",
+      "label": "Button Text IT",
+      "default": "Visualizza prodotto"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Color",
+      "default": "#66b32e"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color_hover",
+      "label": "Button Color Hover",
+      "default": "#26292b"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#26292b"
+    },    
+    {
+      "type": "color",
+      "id": "button_text_color_hover",
+      "label": "Button Text Color Hover",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Roundel parameter"
+    },
+    {
+      "type": "color",
+      "id": "roundel_bg_color",
+      "label": "Roundel Background Color",
+      "default": "#e41a39"
+    },
+    {
+      "type": "text",
+      "id": "roundel_text_en",
+      "label": "Roundel Text EN",
+      "default": "NEW"
+    },
+    {
+      "type": "text",
+      "id": "roundel_text_de",
+      "label": "Roundel Text DE",
+      "default": "NEU"
+    },
+    {
+      "type": "text",
+      "id": "roundel_text_fr",
+      "label": "Roundel Text FR",
+      "default": "NOUVEAU"
+    },
+    {
+      "type": "text",
+      "id": "roundel_text_it",
+      "label": "Roundel Text IT",
+      "default": "NUOVO"
+    },
+    {
+      "type": "color",
+      "id": "roundel_text_color",
+      "label": "Roundel Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Text settings for the bottom section"
+    },
+    {
+      "type": "text",
+      "id": "bottom_text_en",
+      "label": "Bottom Text EN",
+      "default": "Not right now, continue to main site"
+    },
+    {
+      "type": "text",
+      "id": "bottom_text_de",
+      "label": "Bottom Text DE",
+      "default": "Nicht jetzt, weiter zur Homepage"
+    },
+    {
+      "type": "text",
+      "id": "bottom_text_fr",
+      "label": "Bottom Text FR",
+      "default": "Pas pour le moment, continuez vers le site principal"
+    },
+    {
+      "type": "text",
+      "id": "bottom_text_it",
+      "label": "Bottom Text IT",
+      "default": "Non adesso, continua al sito principale"
+    },
+    {
+      "type": "color",
+      "id": "bottom_text_color",
+      "label": "Bottom Text Color",
+      "default": "#26292b"
+    }
+  ],
+    "presets": [
+      {
+        "name": "GT Special Offer Banner"
+      }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,52 @@
+{{ 'section-gt-page.min.css' | asset_url | stylesheet_tag }}
+
+<div class="page-width page-content">
+  {%- if section.settings.hide_breadcrumbs != true %}
+    {% render 'v2-breadcrumbs' %}
+  {%- endif -%}
+  {%- if section.settings.hide_title != true %}
+    <h1 class="heading-lg">
+      {%- if page.title != blank -%}
+        {{ page.title | escape }}
+      {%- else -%}
+        Add a page title
+      {%- endif -%}
+    </h1>
+  {%- endif -%}
+
+  <div class="rte">
+    {%- if page.content != blank -%}
+      {{ page.content }}
+    {%- else -%}
+      Add page content
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "GT Page",
+  "settings": [
+    {
+        "type": "checkbox",
+        "id": "hide_breadcrumbs",
+        "label": "Hide breadcrumbs",
+        "default": false
+    },
+    {
+        "type": "checkbox",
+        "id": "hide_title",
+        "label": "Hide page title",
+        "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "GT Page"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["page"]
+  }
+}
+{% endschema %}

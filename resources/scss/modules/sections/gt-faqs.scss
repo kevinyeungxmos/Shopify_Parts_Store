@@ -1,0 +1,66 @@
+.faqs {
+    .faqs-tags-based-wrapper {
+        background-color: var(--accent-1-color);
+        .faqs-tags-based-container {
+            max-width: 786px;
+            margin: 0 auto;
+            .faq-header-container {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 14px;
+                > div {
+                    display: flex;
+                    align-items: center;
+                    text-align: left;
+                    font-family: "proxima-nova";
+                    font-style: normal;
+                    font-stretch: condensed;
+                    font-weight: 700;
+                }
+            }
+            .accordion-wrapper {
+                border-bottom: 2px solid white;
+                
+                .accordion-title {
+                    font-size: 20px;
+                    text-align: left;
+                    padding-right: 20px;
+                    color: var(--text-primary-color);
+                    font-family: "proxima-nova";
+                    font-style: normal;
+                    font-stretch: condensed;
+                    font-weight: 700;
+                }
+                .img {
+                    min-width: 24px;
+                    svg { color: var(--text-primary-color); }
+                }
+            }
+            .accordion-content {
+                * { color: var(--text-primary-color); }
+
+                p {
+                    margin: 0;
+                    line-height: 21px;
+                    font-size: 14px;
+                    a {
+                        color: var(--text-primary-color);
+                        text-decoration: underline;
+                    }
+                    strong, em {
+                        font-size: 14px;
+                    }
+                }
+                li {
+                    line-height: 21px;
+                }
+            }
+        }
+        &.white-bg {
+            background-color: #fff;
+            .accordion {
+                border-bottom: 3px solid var(--accent-1-color);
+            }
+        }
+    }
+}

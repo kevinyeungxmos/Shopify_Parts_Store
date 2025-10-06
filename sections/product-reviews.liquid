@@ -1,0 +1,35 @@
+{{ 'section-gt-product-reviews.min.css' | asset_url | stylesheet_tag }}
+
+<section class="all-review" id="reviews">
+  <div class="container">
+    <h2 class="heading-md body-font">{{ 'products.product_information.reviews_tab' | t }}</h2>
+    <div class="bazaar-voice">
+        <div class="bv-review">
+          {% render 'bv-rating-review' %}
+        </div>
+        <div class="bv-rating">
+          {% render 'bv-inline-ratings' %}
+        </div>
+        <div class="bv-summary">
+          {% render 'bv-summary' %}
+        </div>
+        <div class="bv-qns-ans">
+          {% render 'bv-questions-answers' %}
+        </div>
+      </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Reviews",
+  "settings": [
+
+  ],
+"presets": [
+  {
+    "name": "Product Reviews"
+  }
+]
+}
+{% endschema %}

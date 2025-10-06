@@ -1,0 +1,204 @@
+{% comment %}
+  Section notes:
+
+  - Menu opens on hover (on focus for accessibility)
+  - Top level menu items links
+  - Menu title, list of multiple links (Max 10 per column)
+  - Images on the right with links (Max 3) - Full box clickable
+
+
+  Section Author: jo@quickfiredigital.com
+{% endcomment %}
+
+<link rel="stylesheet" href="{{ 'section-v2-header.min.css' | asset_url }}">
+
+<section class="mega-menu">
+  <div class="page-width mega-menu-wrapper">
+    <button class="mobile-control" id="open-mobile-menu">
+      <i class="burger openMenu" data-hover="anim-grow" aria-label="Open Menu">
+        {%- render 'v2-icon', icon: 'menu-open' -%}
+      </i>
+      <i class="cross closeMenu" data-hover="anim-grow" aria-label="Close Menu">
+        {%- render 'v2-icon', icon: 'menu-close' -%}
+      </i>
+    </button>
+
+    {% if section.settings.logo != blank %}
+      <a href="{{ routes.root_url }}" class="store-logo" aria-label="Link to {{ shop.name }}">
+        {{ section.settings.logo | image_url: width: 600 | image_tag }}
+      </a>
+    {% elsif shop.brand.logo != blank %}
+      <a href="{{ routes.root_url }}" class="store-logo" aria-label="Link to {{ shop.name }}">
+        {{ shop.brand.logo | image_url: width: 600 | image_tag }}
+      </a>
+    {% else %}
+    {% endif %}
+
+    {% comment %} Main Header Controls {% endcomment %}
+    <div class="mega-menu-controls">
+      <i class="search" data-hover="anim-grow" aria-label="Open Search" data-open-search>
+        {%- render 'v2-icon', icon: 'search' -%}
+      </i>
+      <div class="header-search-bar-wrapper">
+        {% render 'v2-search', placeholder: 'Search', class: 'header-search' %}
+      </div>
+
+      <a class="wishlist" data-hover="anim-grow" aria-label="Go To Wishlist" href="/pages/wishlist">
+        {%- render 'v2-icon', icon: 'heart-empty' -%}
+        <span id="wishlistCount" class="is-hidden">
+      </a>
+      <a class="account" data-hover="anim-grow" aria-label="Go To Account" href="/account">
+        {%- render 'v2-icon', icon: 'account' -%}
+      </a>
+      {%- if settings.side_cart and template != 'cart' -%}
+      <i class="basket openSideCart" data-hover="anim-grow" aria-label="Open Basket">
+        {%- render 'v2-icon', icon: 'package' -%}
+        <span class="cart-count {%- if cart.item_count == 0 %} empty-cart{%- endif -%}">{{ cart.item_count }}</span>
+      </i>
+      {%- elsif template == 'cart' -%}
+      <i class="basket">
+        {%- render 'v2-icon', icon: 'package' -%}
+      </i>
+      {%- else -%}
+      <a href="/cart" class="basket" data-hover="anim-grow" aria-label="Open Basket">
+        {%- render 'v2-icon', icon: 'package' -%}
+      </a>
+      {%- endif -%}
+    </div>
+  </div>
+  {% render 'v2-mega-menu' %}
+  <div class="predictive-search">
+      <div class="predictive-search-modal">
+        <div class="inner"></div>
+        <div class="close">{% render 'v2-icon', icon: 'close-md' %}</div>
+      </div>
+  </div>
+</section>
+
+{% render 'v2-mobile-menu', menu: section.settings.mobile_menu, logo: section.settings.logo, placeholder: 'Search' %}
+
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "section",
+  "class": "mega-menu-outer-shopify-wrapper",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Mega Menu"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Picker"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "mobile_menu",
+      "label": "Menu Links"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Mega menu",
+      "type": "mega_menu",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Menu Item Settings"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu Links"
+        },
+        {
+          "type": "text",
+          "id": "link_title",
+          "label": "Menu Item Title",
+          "info": "This overrides the existing title of the menu"
+        },
+        {
+          "type": "header",
+          "content": "Block Link Settings"
+        },
+        {
+          "type": "url",
+          "id": "block_link_1",
+          "label": "Block Link 1"
+        },
+        {
+          "type": "text",
+          "id": "block_link_1_title",
+          "label": "Block Link 1 Title ",
+          "info": "Overrides Block Link 1 Title"
+        },
+        {
+          "type": "image_picker",
+          "id": "block_link_1_img",
+          "label": "Block Link 1 Image"
+        },
+        {
+          "type": "url",
+          "id": "block_link_2",
+          "label": "Block Link 2"
+        },
+        {
+          "type": "text",
+          "id": "block_link_2_title",
+          "label": "Block Link 2 Title ",
+          "info": "Overrides Block Link 2 Title"
+        },
+        {
+          "type": "image_picker",
+          "id": "block_link_2_img",
+          "label": "Block Link 2 Image"
+        },
+        {
+          "type": "url",
+          "id": "block_link_3",
+          "label": "Block Link 3"
+        },
+        {
+          "type": "text",
+          "id": "block_link_3_title",
+          "label": "Block Link 3 Title ",
+          "info": "Overrides Block Link 3 Title"
+        },
+        {
+          "type": "image_picker",
+          "id": "block_link_3_img",
+          "label": "Block Link 3 Image"
+        }
+      ]
+    },
+    {
+      "name": "Menu Item",
+      "type": "menu_link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "link_title",
+          "label": "Link title"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL" 
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

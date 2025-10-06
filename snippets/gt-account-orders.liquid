@@ -1,0 +1,142 @@
+<style>
+  .cancle-order>a{
+    display: block;
+    padding: 5px 15px;
+    border-radius: 15px;
+    background-color: #a42e33;
+    color: #ffffff;
+    margin: 0.6em 0 1em;
+  }
+</style>
+{% assign cancellable_today_time = 'now' | date: '%s'  | minus: 1800 %}
+<div class="account-module orders">
+    {% if customer.orders.size > 0 %}
+      <div class="table-container">
+          <table class="table_orders">
+            <tr class="heading_row">
+              <th style="padding-right: 10px;"></th>
+              <th>{{ 'customer.orders.order_number' | t }}</th>
+              <th>{{ 'customer.orders.date' | t }}</th>
+              <th>{{ 'customer.orders.order_method' | t }}</th>
+              <th>{{ 'customer.orders.order_status' | t }}</th>
+              <th>{{ 'customer.orders.payment_status' | t }}</th>
+              <th>{{ 'customer.orders.total' | t }}</th>
+              <th>{{ 'customer.orders.action' | t }}</th> 
+            </tr>
+            {% for order in customer.orders %}
+
+              
+            <tr class="content_row">
+                <td class="cancle-order" style="padding-right: 10px;">
+                  {% assign order_time  = order.created_at | date: '%s' | minus: 0 %}
+                  {% if cancellable_today_time > order_time %}
+                  {% else %}  
+                    <a href="{{ order.order_status_url }}" aria-label="Cancel order {{ 'customer.orders.order_number_link' | t: number: order.name }}">{{ 'customer.account.cancel' | t }}</a>
+                  {% endif %}
+                </td>
+                <td>
+                  <p>{{ order.order_number | prepend: '#' }}</p>
+                </td>
+                <td>
+                  <p>{{ order.created_at | date: '%d.%m.%Y' }}</p>
+                </td>
+                <td>
+                    <p > {% if order.metafields.method != blank %} {{ order.metafields.method }} {% endif %} {{ 'customer.account.online' | t }}</p>
+                </td>
+                <td>
+                  <p>
+                    {% case order.fulfillment_status %}
+                      {% when 'fulfilled' %}
+                        {{ 'customer.orders.fulfillment_statuses.fulfilled' | t }}
+                      {% when 'partial' %}
+                        {{ 'customer.orders.fulfillment_statuses.partial' | t }}
+                      {% when 'unfulfilled' %}
+                        {{ 'customer.orders.fulfillment_statuses.unfulfilled' | t }}
+                      {% when 'restocked' %}
+                        {{ 'customer.orders.fulfillment_statuses.restocked' | t }}
+                      {% when 'scheduled' %}
+                        {{ 'customer.orders.fulfillment_statuses.scheduled' | t }}
+                      {% when 'on hold' %}
+                        {{ 'customer.orders.fulfillment_statuses.on_hold' | t }}
+                    {% endcase %}                    
+                  </p>
+                  {%- for line_item in order.line_items -%}
+                    <div class="track_number">
+                      {%- if line_item.fulfillment.tracking_number -%}
+                        <a class="track_btn" href="https://www.fedex.com/wtrk/track/?trknbr={{ line_item.fulfillment.tracking_number }}" target="_blank">Track</a>
+                      {%- endif -%}
+                    </div>
+                  {%- endfor -%}
+                </td>
+                <td>
+                  <p>
+                    {% case order.financial_status %}
+                      {% when 'authorized' %}
+                        {{ 'customer.orders.financial_status.authorized' | t }}
+                      {% when 'paid' %}
+                        {{ 'customer.orders.financial_status.paid' | t }}
+                      {% when 'partially_paid' %}
+                        {{ 'customer.orders.financial_status.partially_paid' | t }}
+                      {% when 'partially refunded' %}
+                        {{ 'customer.orders.financial_status.partially_refunded' | t }}
+                      {% when 'pending' %}
+                        {{ 'customer.orders.financial_status.pending' | t }}
+                      {% when 'refunded' %}
+                        {{ 'customer.orders.financial_status.refunded' | t }}
+                      {% when 'voided' %}
+                        {{ 'customer.orders.financial_status.voided' | t }}
+                      {% when 'unpaid' %}
+                        {{ 'customer.orders.financial_status.unpaid' | t }}
+                      {% when 'overdue' %}
+                        {{ 'customer.orders.financial_status.overdue' | t }}
+                      {% when 'expiring' %}
+                        {{ 'customer.orders.financial_status.expiring' | t }}
+                      {% when 'expired' %}
+                        {{ 'customer.orders.financial_status.expired' | t }}
+                    {% endcase %}
+                  </p>
+                </td>
+                <td>
+                  <p>{{ order.total_price | money }}</p>
+                </td>
+                <td class="actions">
+                  {% comment %} <span class="mobile-title">{{ 'customer.orders.action' | t }}</span> {% endcomment %}
+                  <a href="{{ order.order_status_url }}" class="action-link">{{ 'customer.account.view' | t }}</a>
+                  {% comment %} 
+                  {% assign modal_name = order.id | prepend: "order-modal_" %}                  
+                  
+                  {%- if order.line_items.size > 0 -%}
+                    <a class="action-link reorder" data-modal-trigger="{{ modal_name }}">{{ 'customer.account.reorder' | t }}</a>
+                  {%- endif -%}
+                  {% endcomment %}
+                </td>
+              </tr>
+            {% endfor %}
+          </table>
+          {% comment %} <button class="button-1 orders-load-more" >{{ 'customer.account.load_more' | t }}</button> {% endcomment %}
+      </div>
+    {% else %}
+      <p class="no-orders">{{ 'customer.orders.none' | t }}.</p>
+    {% endif %}
+  </div>
+
+  {% capture reorder_modals %}
+  {% for order in customer.orders %}
+    {% assign modal_name = order.id | prepend: "order-modal_" %}
+
+    {% capture reorder_content %}
+      <div class="reorder-grid-wrapper">
+        <div class="heading-lg body-font">{{ 'customer.account.reorder' | t }}</div>
+        <div class="reorder-grid">
+          {% for item in order.line_items %}
+            {% render 'gt-variant-card', item: item, order: order, quantity: item.quantity %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endcapture %}
+
+    {% render 'v2-modal-generator', name: modal_name, content: reorder_content %}
+  {% endfor %}
+{% endcapture %}
+
+{{ reorder_modals }}

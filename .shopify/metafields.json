@@ -1,0 +1,2764 @@
+{
+  "article": [
+    {
+      "key": "logo-blog",
+      "namespace": "custom",
+      "name": "logo",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "about_heading",
+      "namespace": "custom",
+      "name": "About Heading",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "description",
+      "namespace": "custom",
+      "name": "Description",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "publish-date",
+      "namespace": "publish-date",
+      "name": "publish date",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "read-more-url",
+      "namespace": "read-more-url",
+      "name": "Read More",
+      "description": "",
+      "type": {
+        "name": "url",
+        "category": "URL"
+      }
+    },
+    {
+      "key": "sub_heading",
+      "namespace": "custom",
+      "name": "Sub Heading",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "reading_time",
+      "namespace": "custom",
+      "name": "Reading Time",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "tags",
+      "namespace": "custom",
+      "name": "Tags",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    }
+  ],
+  "blog": [
+    {
+      "key": "logo",
+      "namespace": "custom",
+      "name": "logo",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    }
+  ],
+  "brand": [],
+  "collection": [
+    {
+      "key": "thumbnail_image",
+      "namespace": "collection_data",
+      "name": "Thumbnail Image",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "hotspot_image",
+      "namespace": "collection_data",
+      "name": "Hotspot Image",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "product_grid_ctas",
+      "namespace": "collection_data",
+      "name": "Product Grid CTAs",
+      "description": "",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "faqs",
+      "namespace": "collection_data",
+      "name": "FAQs",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "filter_exclusion",
+      "namespace": "collection_data",
+      "name": "Filter Exclusion",
+      "description": "",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "filter_slider_replacement",
+      "namespace": "collection_data",
+      "name": "Filter Slider Replacement",
+      "description": "",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    }
+  ],
+  "company": [],
+  "company_location": [],
+  "location": [],
+  "market": [
+    {
+      "key": "free_shipping_cart_total",
+      "namespace": "cart",
+      "name": "Free Shipping Cart Total",
+      "description": "",
+      "type": {
+        "name": "number_decimal",
+        "category": "NUMBER"
+      }
+    },
+    {
+      "key": "hidden_collections",
+      "namespace": "custom",
+      "name": "Hidden Collections",
+      "description": "This will hide collections from the navigation.",
+      "type": {
+        "name": "list.collection_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "geolocation_data",
+      "namespace": "store_locator",
+      "name": "Geolocation Data",
+      "description": "",
+      "type": {
+        "name": "json",
+        "category": "JSON"
+      }
+    },
+    {
+      "key": "hidden_header_links",
+      "namespace": "navigation",
+      "name": "Hidden Header Links",
+      "description": "Add the URL to hide from the market eg. /collections/48v-batteries-et-chargeurs",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    }
+  ],
+  "order": [
+    {
+      "key": "sap_account_id",
+      "namespace": "custom",
+      "name": "SAP Account ID",
+      "description": "Field to capture SAP Account ID by Country",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "plant",
+      "namespace": "custom",
+      "name": "Plant",
+      "description": "Plant for fulfillment",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "salesorg",
+      "namespace": "custom",
+      "name": "SalesOrg",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "distributionchannel",
+      "namespace": "custom",
+      "name": "DistributionChannel",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "division",
+      "namespace": "custom",
+      "name": "Division",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    }
+  ],
+  "page": [
+    {
+      "key": "thumbnail_image",
+      "namespace": "page_data",
+      "name": "Thumbnail Image",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    }
+  ],
+  "product": [
+    {
+      "key": "mpn",
+      "namespace": "next_cart",
+      "name": "MPN",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "upc",
+      "namespace": "next_cart",
+      "name": "UPC",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "related_products",
+      "namespace": "next_cart",
+      "name": "Related Products",
+      "description": "",
+      "type": {
+        "name": "list.product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "gtin",
+      "namespace": "next_cart",
+      "name": "GTIN",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "voltage",
+      "namespace": "next_cart",
+      "name": "Voltage",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "colour",
+      "namespace": "next_cart",
+      "name": "Colour",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "customs-tariff-number",
+      "namespace": "next_cart",
+      "name": "Customs tariff number",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "short_description",
+      "namespace": "custom",
+      "name": "Short Description",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "benefits_1_image",
+      "namespace": "custom",
+      "name": "Benefits 1 Image",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "benefits_1_section_header",
+      "namespace": "custom",
+      "name": "Benefits 1 Section Header",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "benefits_1_short_description",
+      "namespace": "custom",
+      "name": "Benefits 1 Short Description",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "benefits_2_image",
+      "namespace": "custom",
+      "name": "Benefits 2 Image",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "benefits_2_section_header",
+      "namespace": "custom",
+      "name": "Benefits 2 Section Header",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "benefits_2_section_description",
+      "namespace": "custom",
+      "name": "Benefits 2 Short Description",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "benefits_3_image",
+      "namespace": "custom",
+      "name": "Benefits 3 Image",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "benefits_3_section_header",
+      "namespace": "custom",
+      "name": "Benefits 3 Section Header",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "benefits_3_section_description",
+      "namespace": "custom",
+      "name": "Benefits 3 Short Description",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "product_showcase_carousel_1",
+      "namespace": "custom",
+      "name": "Product Showcase Carousel 1",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "product_showcase_carousel_2",
+      "namespace": "custom",
+      "name": "Product Showcase Carousel 2",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "product_showcase_carousel_3",
+      "namespace": "custom",
+      "name": "Product Showcase Carousel 3",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "product_showcase_carousel_4",
+      "namespace": "custom",
+      "name": "Product Showcase Carousel 4",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "product_showcase_carousel_5",
+      "namespace": "custom",
+      "name": "Product Showcase Carousel 5",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "technical_specifications_title",
+      "namespace": "custom",
+      "name": "Technical Specifications Title",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "download_display_name_2_file",
+      "namespace": "custom",
+      "name": "Download Display Name 2 File",
+      "description": "",
+      "type": {
+        "name": "url",
+        "category": "URL"
+      }
+    },
+    {
+      "key": "download_display_name_2_new",
+      "namespace": "custom",
+      "name": "Download Display Name 2",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "download_display_name_1_file",
+      "namespace": "custom",
+      "name": "Download Display Name 1 File",
+      "description": "",
+      "type": {
+        "name": "url",
+        "category": "URL"
+      }
+    },
+    {
+      "key": "download_display_name_1",
+      "namespace": "custom",
+      "name": "Download Display Name 1",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "product_model_",
+      "namespace": "custom",
+      "name": "Model #",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "free_shipping_image",
+      "namespace": "custom",
+      "name": "Free shipping Image",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "free_shipping_url",
+      "namespace": "custom",
+      "name": "Free shipping URL",
+      "description": "",
+      "type": {
+        "name": "url",
+        "category": "URL"
+      }
+    },
+    {
+      "key": "free_shipping_heading",
+      "namespace": "custom",
+      "name": "Free shipping Heading",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "up_to_3_years_image",
+      "namespace": "custom",
+      "name": "Up To 3 Years Image",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "up_to_3_years_url",
+      "namespace": "custom",
+      "name": "Up To 3 Years URL",
+      "description": "",
+      "type": {
+        "name": "url",
+        "category": "URL"
+      }
+    },
+    {
+      "key": "up_to_3_years_heading",
+      "namespace": "custom",
+      "name": "Up To 3 Years Heading",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "business_days_image",
+      "namespace": "custom",
+      "name": "Business Days Image",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "business_days_url",
+      "namespace": "custom",
+      "name": "Business Days URL",
+      "description": "",
+      "type": {
+        "name": "url",
+        "category": "URL"
+      }
+    },
+    {
+      "key": "business_days_heading",
+      "namespace": "custom",
+      "name": "Business Days Heading",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "overview_long_description",
+      "namespace": "custom",
+      "name": "Overview Long Description",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "overview_benefits",
+      "namespace": "custom",
+      "name": "Overview Benefits",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "product_accesories_3",
+      "namespace": "custom",
+      "name": "Product Accesories 3",
+      "description": "",
+      "type": {
+        "name": "product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "product_accesories_2",
+      "namespace": "custom",
+      "name": "Product Accesories 2",
+      "description": "",
+      "type": {
+        "name": "product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "product_accesories_1",
+      "namespace": "custom",
+      "name": "Product Accesories 1",
+      "description": "",
+      "type": {
+        "name": "product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "restricted_delivery",
+      "namespace": "product_data",
+      "name": "Restricted Delivery",
+      "description": "",
+      "type": {
+        "name": "boolean",
+        "category": "TRUE_FALSE"
+      }
+    },
+    {
+      "key": "spares_accessories",
+      "namespace": "product_data",
+      "name": "Spares & Accessories",
+      "description": "In the Order History section of the Account page, show related accessories to previous bought produc",
+      "type": {
+        "name": "list.product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "overview_long_description",
+      "namespace": "product_data",
+      "name": "Overview Long Description",
+      "description": "",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "benefits_text",
+      "namespace": "product_data",
+      "name": "Benefits",
+      "description": "",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "benefits_media",
+      "namespace": "product_data",
+      "name": "Benefits Media",
+      "description": "",
+      "type": {
+        "name": "list.file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "setup_use_text",
+      "namespace": "product_data",
+      "name": "Setup and Use",
+      "description": "",
+      "type": {
+        "name": "rich_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "setup_and_use_media",
+      "namespace": "product_data",
+      "name": "Setup and Use Media",
+      "description": "",
+      "type": {
+        "name": "list.file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "downloads",
+      "namespace": "product_data",
+      "name": "Downloads",
+      "description": "",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "compare_products",
+      "namespace": "product_data",
+      "name": "Compare Similar Products",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "faqs",
+      "namespace": "product_data",
+      "name": "FAQs",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "queries",
+      "namespace": "shopify--discovery--product_search_boost",
+      "name": "Search product boosts",
+      "description": "List of search queries for which a product gets higher rank in search results",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "related_products",
+      "namespace": "shopify--discovery--product_recommendation",
+      "name": "Related products",
+      "description": "List of related products",
+      "type": {
+        "name": "list.product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "related_products_display",
+      "namespace": "shopify--discovery--product_recommendation",
+      "name": "Related products settings",
+      "description": "Determines how related products are displayed along with algorithmic product recommendations",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "complementary_products",
+      "namespace": "shopify--discovery--product_recommendation",
+      "name": "Complementary products",
+      "description": "List of complementary products",
+      "type": {
+        "name": "list.product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "product_bundle",
+      "namespace": "product_data",
+      "name": "Product Bundle",
+      "description": "The bundle associated with this product",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "motor_performance",
+      "namespace": "technical_data",
+      "name": "Motor Performance",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "watt_hours",
+      "namespace": "technical_data",
+      "name": "Watt hours",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "drive_system",
+      "namespace": "technical_data",
+      "name": "Drive system",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "bar_length",
+      "namespace": "technical_data",
+      "name": "Bar length",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "blade_length",
+      "namespace": "technical_data",
+      "name": "Blade length",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "cutting_capacity",
+      "namespace": "technical_data",
+      "name": "Cutting capacity",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_pressure",
+      "namespace": "technical_data",
+      "name": "Max. pressure",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_air_speed",
+      "namespace": "technical_data",
+      "name": "Max. air speed",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_air_volume",
+      "namespace": "technical_data",
+      "name": "Max. air volume",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "wall_mount",
+      "namespace": "technical_data",
+      "name": "Wall mount",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "battery_ah",
+      "namespace": "technical_data",
+      "name": "Battery Ah",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "charging_current",
+      "namespace": "technical_data",
+      "name": "Charging current",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "cutting_system",
+      "namespace": "technical_data",
+      "name": "Cutting system",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_cutting_speed",
+      "namespace": "technical_data",
+      "name": "Max. cutting speed",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "chain_speed",
+      "namespace": "technical_data",
+      "name": "Chain speed",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "blade_opening",
+      "namespace": "technical_data",
+      "name": "Blade opening",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "battery_ports",
+      "namespace": "technical_data",
+      "name": "Battery ports",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "cutting_mode",
+      "namespace": "technical_data",
+      "name": "Cutting mode",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "runtime_2ah",
+      "namespace": "technical_data",
+      "name": "Runtime (2Ah)",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "runtime_4ah",
+      "namespace": "technical_data",
+      "name": "Runtime (4Ah)",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "sound_power_level",
+      "namespace": "technical_data",
+      "name": "Sound power level",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "sound_pressure_max_sound",
+      "namespace": "technical_data",
+      "name": "Sound pressure (max. sound)",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "rotatable_rear_handle",
+      "namespace": "technical_data",
+      "name": "Rotatable rear handle",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "charger_time_4ah",
+      "namespace": "technical_data",
+      "name": "Charger time 4Ah",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "charger_time_2ah",
+      "namespace": "technical_data",
+      "name": "Charger time 2Ah",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "blade_material",
+      "namespace": "technical_data",
+      "name": "Blade material",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "led",
+      "namespace": "technical_data",
+      "name": "LED",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "sound_level",
+      "namespace": "technical_data",
+      "name": "Sound level",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "weight",
+      "namespace": "technical_data",
+      "name": "Weight",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "drive_speed",
+      "namespace": "technical_data",
+      "name": "Drive speed",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "cutting_width",
+      "namespace": "technical_data",
+      "name": "Cutting Width",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "variable_number_of_strokes",
+      "namespace": "technical_data",
+      "name": "Variable number of strokes",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "variable_speed",
+      "namespace": "technical_data",
+      "name": "Variable speed",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "cutting_depth_wood",
+      "namespace": "technical_data",
+      "name": "Cutting depth wood",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_slope",
+      "namespace": "technical_data",
+      "name": "Max. slope",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "torque",
+      "namespace": "technical_data",
+      "name": "Torque",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "cutting_depth",
+      "namespace": "technical_data",
+      "name": "Cutting depth",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_rated_flow",
+      "namespace": "technical_data",
+      "name": "Max. rated flow",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "wood_drilling_diameter",
+      "namespace": "technical_data",
+      "name": "Wood drilling diameter",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vibration_level_ms2",
+      "namespace": "technical_data",
+      "name": "Vibration Level (m/s²)",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "rotations_per_minute",
+      "namespace": "technical_data",
+      "name": "Rotations per minute",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "hose_length",
+      "namespace": "technical_data",
+      "name": "Hose length",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "airflow",
+      "namespace": "technical_data",
+      "name": "Airflow",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "lumen",
+      "namespace": "technical_data",
+      "name": "Lumen",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "airflow_rate",
+      "namespace": "technical_data",
+      "name": "Airflow rate",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "quick_release_chuck",
+      "namespace": "technical_data",
+      "name": "Quick release chuck",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "working_width",
+      "namespace": "technical_data",
+      "name": "Working width",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "sound_pressure",
+      "namespace": "technical_data",
+      "name": "Sound pressure",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_speed",
+      "namespace": "technical_data",
+      "name": "Max. speed",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "propulsion_type",
+      "namespace": "technical_data",
+      "name": "Propulsion Type",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_cutting_height",
+      "namespace": "technical_data",
+      "name": "Max. cutting height",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "base_angle_adjustment",
+      "namespace": "technical_data",
+      "name": "Base angle adjustment",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "cutting_depth_steel",
+      "namespace": "technical_data",
+      "name": "Cutting depth steel",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "connection_type",
+      "namespace": "technical_data",
+      "name": "Connection type",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "output",
+      "namespace": "technical_data",
+      "name": "Output",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "charger_time_6ah",
+      "namespace": "technical_data",
+      "name": "Charger time 6Ah",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "laser_mark",
+      "namespace": "technical_data",
+      "name": "Laser mark",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "charger_time_25ah",
+      "namespace": "technical_data",
+      "name": "Charger time 2,5Ah",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "charger_time_5ah",
+      "namespace": "technical_data",
+      "name": "Charger time 5Ah",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "pipe_size_clearance",
+      "namespace": "technical_data",
+      "name": "Pipe Size Clearance",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "brightness_settings",
+      "namespace": "technical_data",
+      "name": "Brightness settings",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "noise_db",
+      "namespace": "technical_data",
+      "name": "Noise (dB)",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "pressure",
+      "namespace": "technical_data",
+      "name": "Pressure",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "oscillations",
+      "namespace": "technical_data",
+      "name": "Oscillations",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "water_tank",
+      "namespace": "technical_data",
+      "name": "Water tank",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "tilling_depth",
+      "namespace": "technical_data",
+      "name": "Tilling Depth",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "vibration_level",
+      "namespace": "technical_data",
+      "name": "Vibration level",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "min_cutting_height",
+      "namespace": "technical_data",
+      "name": "Min. cutting height",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_thickness_wood",
+      "namespace": "technical_data",
+      "name": "Max. thickness wood",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "drilling_diameter_wood",
+      "namespace": "technical_data",
+      "name": "Drilling diameter wood",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "stroke_length",
+      "namespace": "technical_data",
+      "name": "Stroke length",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "min_passage",
+      "namespace": "technical_data",
+      "name": "Min. Passage",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_sound",
+      "namespace": "technical_data",
+      "name": "max. Sound",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "rotatable_trimmer_head",
+      "namespace": "technical_data",
+      "name": "Rotatable trimmer head",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "oiling_system",
+      "namespace": "technical_data",
+      "name": "Oiling system",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "led_work_light",
+      "namespace": "technical_data",
+      "name": "LED Work Light",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "spindle_size",
+      "namespace": "technical_data",
+      "name": "Spindle size",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "impacts",
+      "namespace": "technical_data",
+      "name": "Impacts",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "motor_power",
+      "namespace": "technical_data",
+      "name": "Motor power",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "boost_function",
+      "namespace": "technical_data",
+      "name": "Boost function",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "input_power",
+      "namespace": "technical_data",
+      "name": "Input Power",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_temperature_c",
+      "namespace": "technical_data",
+      "name": "Max Temperature (°C)",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "roating_head",
+      "namespace": "technical_data",
+      "name": "Roating Head",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "reverse_speed",
+      "namespace": "technical_data",
+      "name": "Reverse speed",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "tine_depth",
+      "namespace": "technical_data",
+      "name": "Tine depth",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "deck_material",
+      "namespace": "technical_data",
+      "name": "Deck Material",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "no_of_cutting_heights",
+      "namespace": "technical_data",
+      "name": "No. of cutting heights",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_thickness_metal",
+      "namespace": "technical_data",
+      "name": "Max. thickness metal",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "drilling_diameter_steel",
+      "namespace": "technical_data",
+      "name": "Drilling diameter steel",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "ip_classification",
+      "namespace": "technical_data",
+      "name": "IP classification",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "motor",
+      "namespace": "technical_data",
+      "name": "Motor",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "telescopic_shaft",
+      "namespace": "technical_data",
+      "name": "Telescopic shaft",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "oil_tank_volume",
+      "namespace": "technical_data",
+      "name": "Oil tank volume",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "drilling_in_steel",
+      "namespace": "technical_data",
+      "name": "Drilling in steel",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "disc_diameter",
+      "namespace": "technical_data",
+      "name": "Disc diameter",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "cutting_speed",
+      "namespace": "technical_data",
+      "name": "Cutting speed",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "bag_size",
+      "namespace": "technical_data",
+      "name": "Bag size",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "cable_lenght",
+      "namespace": "technical_data",
+      "name": "Cable length",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_load",
+      "namespace": "technical_data",
+      "name": "Max. load",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "sound_power_level_uncertainty",
+      "namespace": "technical_data",
+      "name": "Sound power level uncertainty",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "height_adjustment",
+      "namespace": "technical_data",
+      "name": "Height Adjustment",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "collector_volume",
+      "namespace": "technical_data",
+      "name": "Collector volume",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "drilling_diameter_stone",
+      "namespace": "technical_data",
+      "name": "Drilling diameter stone",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "incl_wire",
+      "namespace": "technical_data",
+      "name": "Incl. wire",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "dual_line",
+      "namespace": "technical_data",
+      "name": "Dual line",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "drilling_in_wood",
+      "namespace": "technical_data",
+      "name": "Drilling in wood",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "max_water_inlet_temperature",
+      "namespace": "technical_data",
+      "name": "Max. water inlet temperature",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "mulching",
+      "namespace": "technical_data",
+      "name": "Mulching",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "foldable_handlebar",
+      "namespace": "technical_data",
+      "name": "Foldable handlebar",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "cutting_height",
+      "namespace": "technical_data",
+      "name": "Cutting Height",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "guide_cable",
+      "namespace": "technical_data",
+      "name": "Guide cable",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "flower_guard",
+      "namespace": "technical_data",
+      "name": "Flower guard",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "no_of_speed_settings",
+      "namespace": "technical_data",
+      "name": "No. of speed settings",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "clearing_width",
+      "namespace": "technical_data",
+      "name": "Clearing width",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "number_of_cutting_heights",
+      "namespace": "technical_data",
+      "name": "Number of Cutting Heights",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "side_discharge",
+      "namespace": "technical_data",
+      "name": "Side discharge",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "edging_function",
+      "namespace": "technical_data",
+      "name": "Edging function",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "clearing_depth",
+      "namespace": "technical_data",
+      "name": "Clearing depth:15 cm",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "total_reach",
+      "namespace": "technical_data",
+      "name": "Total reach",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "cutting_width_trimmer",
+      "namespace": "technical_data",
+      "name": "Cutting width (Trimmer)",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "weight_trimmer",
+      "namespace": "technical_data",
+      "name": "Weight (Trimmer)",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "rotatable_trimmer_head_trimmer",
+      "namespace": "technical_data",
+      "name": "Rotatable trimmer head (Trimmer)",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "telescopic_shaft_trimmer",
+      "namespace": "technical_data",
+      "name": "Telescopic shaft (Trimmer)",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "dual_line_trimmer",
+      "namespace": "technical_data",
+      "name": "Dual line (Trimmer)",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "flower_guard_trimmer",
+      "namespace": "technical_data",
+      "name": "Flower guard (Trimmer)",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "voltage",
+      "namespace": "technical_data",
+      "name": "Voltage",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "google_product_category",
+      "namespace": "custom",
+      "name": "Google Product Category",
+      "description": "Google Product Category for Channable",
+      "type": {
+        "name": "number_integer",
+        "category": "NUMBER"
+      }
+    },
+    {
+      "key": "product_category",
+      "namespace": "filter",
+      "name": "Product Category",
+      "description": "",
+      "type": {
+        "name": "list.single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "channable_category_name",
+      "namespace": "custom",
+      "name": "Channable Category Name",
+      "description": "Category Name for Channable",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "channable_product_type",
+      "namespace": "custom",
+      "name": "Channable Product Type",
+      "description": "Product Type for Channable",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "custom_product",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Product",
+      "description": "Use to indicate whether or not the unique product identifiers (UPIs) GTIN, MPN, and brand are available for your product.",
+      "type": {
+        "name": "boolean",
+        "category": "TRUE_FALSE"
+      }
+    },
+    {
+      "key": "dual_voltage",
+      "namespace": "product_data",
+      "name": "Dual Voltage/48V",
+      "description": "Display dual voltage on products.",
+      "type": {
+        "name": "boolean",
+        "category": "TRUE_FALSE"
+      }
+    },
+    {
+      "key": "upc",
+      "namespace": "facts",
+      "name": "UPC",
+      "description": "Universal Product Code",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "product_breadcrumb_title",
+      "namespace": "custom",
+      "name": "Product Breadcrumb Title",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "product_breadcrumb_url",
+      "namespace": "custom",
+      "name": "Product Breadcrumb URL",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "virtual_bundle_product",
+      "namespace": "product_data",
+      "name": "Virtual Bundle Product",
+      "description": "",
+      "type": {
+        "name": "product_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "virtual_bundle_name",
+      "namespace": "product_data",
+      "name": "Virtual Bundle Name",
+      "description": "This is the name used to display on the new Bundle link",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "virtual_product_bundle",
+      "namespace": "product_data",
+      "name": "Virtual Product Bundle",
+      "description": "This is for determining if the product is the bundle product",
+      "type": {
+        "name": "boolean",
+        "category": "TRUE_FALSE"
+      }
+    },
+    {
+      "key": "ean",
+      "namespace": "facts",
+      "name": "EAN",
+      "description": "European Article Number",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "color-pattern",
+      "namespace": "shopify",
+      "name": "Color",
+      "description": "Defines the primary color or pattern, such as blue or striped",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "compatible-vacuum-type",
+      "namespace": "shopify",
+      "name": "Compatible vacuum type",
+      "description": "Specifies the type of vacuum the product is compatible with, such as handheld or steam",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "product_group",
+      "namespace": "market_specific",
+      "name": "Market Specific Product Group",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "hide_on_sweden",
+      "namespace": "market_specific",
+      "name": "Hide on Sweden Market",
+      "description": "",
+      "type": {
+        "name": "boolean",
+        "category": "TRUE_FALSE"
+      }
+    },
+    {
+      "key": "power-source",
+      "namespace": "shopify",
+      "name": "Power source",
+      "description": "Specifies the power source a product uses to operate, such as solar or batteries",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "hide_from_search",
+      "namespace": "product_data",
+      "name": "Hide From Search",
+      "description": "",
+      "type": {
+        "name": "boolean",
+        "category": "TRUE_FALSE"
+      }
+    },
+    {
+      "key": "chuck-type",
+      "namespace": "shopify",
+      "name": "Chuck type",
+      "description": "Specifies the kind of chuck in hardware tools, such as SDS or SDS max",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "drill-features",
+      "namespace": "shopify",
+      "name": "Drill features",
+      "description": "Identifies special characteristics of a drill, like adjustable speed or built-in lighting",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "title_1",
+      "namespace": "shane_img_text",
+      "name": "Title 1",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "content_1",
+      "namespace": "shane_img_text",
+      "name": "Content 1",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "img_url_1",
+      "namespace": "shane_img_text",
+      "name": "Img url 1",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "title_2",
+      "namespace": "shane_img_text",
+      "name": "Title 2",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "content_2",
+      "namespace": "shane_img_text",
+      "name": "Content 2",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "img_url_2",
+      "namespace": "shane_img_text",
+      "name": "Img url 2",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "hotspot_title",
+      "namespace": "hotspot",
+      "name": "Hotspot title",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "hotspot_text",
+      "namespace": "hotspot",
+      "name": "Hotspot text",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "hotspot_image",
+      "namespace": "hotspot",
+      "name": "Hotspot image",
+      "description": "",
+      "type": {
+        "name": "file_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "hotspot_point",
+      "namespace": "hotspot",
+      "name": "Hotspot point",
+      "description": "",
+      "type": {
+        "name": "json",
+        "category": "JSON"
+      }
+    },
+    {
+      "key": "product_video",
+      "namespace": "custom",
+      "name": "Product video",
+      "description": "",
+      "type": {
+        "name": "multi_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "battery-technology",
+      "namespace": "shopify",
+      "name": "Battery technology",
+      "description": "Specifies the type of battery used in electronics, such as alkaline or lithium-ion",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "short_title",
+      "namespace": "custom",
+      "name": "Short title",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "variant_structure",
+      "namespace": "custom",
+      "name": "Variant structure",
+      "description": "",
+      "type": {
+        "name": "metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "cleaning-surfaces",
+      "namespace": "shopify",
+      "name": "Cleaning surfaces",
+      "description": "Identifies the suitable surfaces for a cleaning product, such as glass surfaces or stovetops",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "dirt-separating-method",
+      "namespace": "shopify",
+      "name": "Dirt separating method",
+      "description": "Describes the technique a vacuum uses for dirt separation, e.g. cyclonic, filtering",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "dry-wet-cleaning",
+      "namespace": "shopify",
+      "name": "Dry/Wet cleaning",
+      "description": "Specifies if products are suitable for dry or wet cleaning",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "dust-container-type",
+      "namespace": "shopify",
+      "name": "Dust container type",
+      "description": "Specifies the type of dust collection system in vacuums and appliances, e.g. bagless, dust bag",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "vacuum-air-filtering-technology",
+      "namespace": "shopify",
+      "name": "Vacuum air filtering technology",
+      "description": "Specifies the type of air filtration used in vacuum cleaners, such as HEPA or pet",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "suitable-for-material-type",
+      "namespace": "shopify",
+      "name": "Suitable for material type",
+      "description": "Identifies the material a product is suitable for, typically for tools; e.g. ceramic, stone",
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "mktcnct_ebay_msrp",
+      "namespace": "custom",
+      "name": "MktCnct eBay MSRP",
+      "description": "",
+      "type": {
+        "name": "number_decimal",
+        "category": "NUMBER"
+      }
+    }
+  ],
+  "variant": [
+    {
+      "key": "restricted_shipping",
+      "namespace": "variant_data",
+      "name": "Restricted Shipping",
+      "description": "",
+      "type": {
+        "name": "boolean",
+        "category": "TRUE_FALSE"
+      }
+    },
+    {
+      "key": "serial_number",
+      "namespace": "variant_data",
+      "name": "Serial Number",
+      "description": "",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "age_group",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Age Group",
+      "description": "The demographic for which your product is intended.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "condition",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Condition",
+      "description": "The condition of your product at time of sale.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "gender",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Gender",
+      "description": "The gender for which your product is intended.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "mpn",
+      "namespace": "mm-google-shopping",
+      "name": "Google: MPN",
+      "description": "Your product’s Manufacturer Part Number (MPN).",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "size_type",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Size Type",
+      "description": "Your apparel product’s cut.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "size_system",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Size System",
+      "description": "The country of the size system used by your product.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "custom_label_0",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 0",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "custom_label_1",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 1",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "custom_label_2",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 2",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "custom_label_3",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 3",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "custom_label_4",
+      "namespace": "mm-google-shopping",
+      "name": "Google: Custom Label 4",
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns.",
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "channable_sale_price_de",
+      "namespace": "custom",
+      "name": "Channable Sale Price DE",
+      "description": "Sale price for channable feed for DE",
+      "type": {
+        "name": "number_decimal",
+        "category": "NUMBER"
+      }
+    },
+    {
+      "key": "channable_regular_price_de",
+      "namespace": "custom",
+      "name": "Channable Regular Price DE",
+      "description": "Regular price for channable feed for DE",
+      "type": {
+        "name": "number_decimal",
+        "category": "NUMBER"
+      }
+    },
+    {
+      "key": "channable_sale_price_fr",
+      "namespace": "custom",
+      "name": "Channable Sale Price FR",
+      "description": "Sale price for channable feed for FR",
+      "type": {
+        "name": "number_decimal",
+        "category": "NUMBER"
+      }
+    },
+    {
+      "key": "channable_regular_price_fr",
+      "namespace": "custom",
+      "name": "Channable Regular Price FR",
+      "description": "Regular price for channable feed for FR",
+      "type": {
+        "name": "number_decimal",
+        "category": "NUMBER"
+      }
+    },
+    {
+      "key": "channable_sale_price_it",
+      "namespace": "custom",
+      "name": "Channable Sale Price IT",
+      "description": "Sale price for channable feed for IT",
+      "type": {
+        "name": "number_decimal",
+        "category": "NUMBER"
+      }
+    },
+    {
+      "key": "channable_regular_price_it",
+      "namespace": "custom",
+      "name": "Channable Regular Price IT",
+      "description": "Regular price for channable feed for IT",
+      "type": {
+        "name": "number_decimal",
+        "category": "NUMBER"
+      }
+    }
+  ],
+  "shop": [
+    {
+      "key": "blocks_list_checkout_line_item_actions",
+      "namespace": "checkoutblocks",
+      "name": "Checkout Blocks: Blocks List for: checkout_line_item_actions",
+      "description": null,
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "blocks_list_checkout_line_item_content",
+      "namespace": "checkoutblocks",
+      "name": "Checkout Blocks: Blocks List for: checkout_line_item_content",
+      "description": null,
+      "type": {
+        "name": "list.metaobject_reference",
+        "category": "REFERENCE"
+      }
+    },
+    {
+      "key": "data",
+      "namespace": "joy_loyalty_avada",
+      "name": "joy_loyalty_avada",
+      "description": null,
+      "type": {
+        "name": "json",
+        "category": "JSON"
+      }
+    },
+    {
+      "key": "client_name",
+      "namespace": "wesupply",
+      "name": "WeSupply Name",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    },
+    {
+      "key": "wesupply_url",
+      "namespace": "wesupply",
+      "name": "WeSupply URL",
+      "description": null,
+      "type": {
+        "name": "single_line_text_field",
+        "category": "TEXT"
+      }
+    }
+  ]
+}

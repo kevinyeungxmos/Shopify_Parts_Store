@@ -1,0 +1,264 @@
+{{ 'section-sf-contact-us-form.min.css' | asset_url | stylesheet_tag }}
+
+{%- if section.settings.show_form_selector -%}
+  <div class="page-width">
+    <div class="dropdown-wrapper">
+      <div class="dropdown">
+        <div class="dropdown-select">
+          <span class="select">Select Form Language</span>
+          <i class="arrow">&#9660;</i>
+        </div>
+        <div class="dropdown-list">
+          <div class="dropdown-option" data-value="https://greenworkstools.eu/pages/contact">English</div>
+          <div class="dropdown-option" data-value="https://greenworkstools.fr/pages/contact">French</div>
+          <div class="dropdown-option" data-value="https://greenworkstools.de/pages/contact">German</div>
+          <div class="dropdown-option" data-value="https://greenworkstools.it/pages/contact">Italian</div>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{%- if request.host == 'greenworkstools.eu' and section.settings.show_english -%}
+  <!doctype html>
+  <html lang="{{ request.locale.iso_code }}">
+    <head>
+      <meta charset="UTF-8">
+    </head>
+    <body>
+      <div class="page-width">
+        <div class="contact product-registration-form mt-12 mb-12">
+          <!-- This div is where the component gets inserted to the DOM -->
+          <div id="embedder"></div>
+        </div>
+      </div>
+
+      <script src="https://greenworkstools123.my.salesforce-sites.com/eucaseform/lightning/lightning.out.js"></script>
+      <script>
+        $Lightning.use("c:embeddedShopifyCaseForm",    // name of the Lightning app
+            function() {
+                $Lightning.createComponent(
+                    "c:embeddedCaseForm", // name of the LWC form
+                    { },
+                    "embedder",   // the id of the DOM location to insert the component
+                    function(cmp) {}
+                );
+            },
+            'https://greenworkstools123.my.salesforce-sites.com/eucaseform'  // Site endpoint
+        );
+      </script>
+    </body>
+  </html>
+{%- endif -%}
+
+{%- if request.host == 'greenworkstools.fr' and section.settings.show_french -%}
+  <!doctype html>
+  <html lang="{{ request.locale.iso_code }}">
+    <head>
+      <meta charset="UTF-8">
+    </head>
+    <body>
+      <div class="page-width">
+        <div class="contact product-registration-form mt-12 mb-12">
+          <!-- This div is where the component gets inserted to the DOM -->
+          <div id="embedder"></div>
+        </div>
+      </div>
+      <script src="https://greenworkstools123.my.salesforce-sites.com/eucaseformfr/lightning/lightning.out.js"></script>
+      <script>
+        $Lightning.use("c:embeddedShopifyCaseFormFR",    // name of the Lightning app
+            function() {
+                $Lightning.createComponent(
+                    "c:embeddedCaseFormFR", // name of the LWC form
+                    { },
+                    "embedder",   // the id of the DOM location to insert the component
+                    function(cmp) {}
+                );
+            },
+            'https://greenworkstools123.my.salesforce-sites.com/eucaseformfr'  // Site endpoint
+        );
+      </script>
+    </body>
+  </html>
+{%- endif -%}
+
+{%- if request.host == 'greenworkstools.de' and section.settings.show_german -%}
+  <!doctype html>
+  <html lang="{{ request.locale.iso_code }}">
+    <head>
+      <meta charset="UTF-8">
+    </head>
+    <body>
+      <div class="page-width">
+        <div class="contact product-registration-form mt-12 mb-12">
+          <!-- This div is where the component gets inserted to the DOM -->
+          <div id="embedder"></div>
+        </div>
+      </div>
+
+      <script src="https://greenworkstools123.my.salesforce-sites.com/eucaseformde/lightning/lightning.out.js"></script>
+      <script>
+        $Lightning.use("c:embeddedShopifyCaseFormDE",    // name of the Lightning app
+            function() {
+                $Lightning.createComponent(
+                    "c:embeddedCaseFormDE", // name of the LWC form
+                    { },
+                    "embedder",   // the id of the DOM location to insert the component
+                    function(cmp) {}
+                );
+            },
+            'https://greenworkstools123.my.salesforce-sites.com/eucaseformde'  // Site endpoint
+        );
+      </script>
+    </body>
+  </html>
+{%- endif -%}
+{%- if request.host == 'greenworkstools.it' and section.settings.show_italian -%}
+  <!doctype html>
+  <html lang="{{ request.locale.iso_code }}">
+    <head>
+      <meta charset="UTF-8">
+    </head>
+    <body>
+      <div class="page-width">
+        <div class="contact product-registration-form mt-12 mb-12">
+          <!-- This div is where the component gets inserted to the DOM -->
+          <div id="embedder"></div>
+        </div>
+      </div>
+      <script src="https://greenworkstools123.my.salesforce-sites.com/eucaseformit/lightning/lightning.out.js"></script>
+      <script>
+        $Lightning.use("c:embeddedShopifyCaseFormIT",    // name of the Lightning app
+            function() {
+                $Lightning.createComponent(
+                    "c:embeddedCaseFormIT", // name of the LWC form
+                    { },
+                    "embedder",   // the id of the DOM location to insert the component
+                    function(cmp) {}
+                );
+            },
+            'https://greenworkstools123.my.salesforce-sites.com/eucaseformit'  // Site endpoint
+        );
+      </script>
+    </body>
+  </html>
+{%- endif -%}
+{%- if request.host == 'greenworkstools.se' and section.settings.show_swedish -%}
+  <!doctype html>
+  <html lang="{{ request.locale.iso_code }}">
+    <head>
+      <meta charset="UTF-8">
+    </head>
+    <body>
+      <div class="page-width">
+        <div class="contact product-registration-form mt-12 mb-12">
+          <!-- This div is where the component gets inserted to the DOM -->
+          <div id="embedder"></div>
+        </div>
+      </div>
+      <script src="https://greenworkstools123.my.salesforce-sites.com/eucaseformse/lightning/lightning.out.js"></script>
+      <script>
+        $Lightning.use("c:embeddedShopifyCaseFormSE",    // name of the Lightning app
+            function() {
+                $Lightning.createComponent(
+                    "c:embeddedCaseFormSE", // name of the LWC form
+                    { },
+                    "embedder",   // the id of the DOM location to insert the component
+                    function(cmp) {}
+                );
+            },
+            'https://greenworkstools123.my.salesforce-sites.com/eucaseformse'  // Site endpoint
+        );
+      </script>
+    </body>
+  </html>
+{%- endif -%}
+
+{%- if section.settings.show_form_selector -%}
+  <script>
+     document.addEventListener('DOMContentLoaded', function() {
+       const select = document.querySelector('.dropdown-select');
+       const list = document.querySelector('.dropdown-list');
+       const arrow = document.querySelector('.arrow');
+       const displayText = document.querySelector('.select');
+
+       select.addEventListener('click', function() {
+           list.classList.toggle('show');
+           arrow.classList.toggle('rotate');
+       });
+
+       document.querySelectorAll('.dropdown-option').forEach(option => {
+           option.addEventListener('click', function() {
+               displayText.textContent = this.textContent;
+               window.location.href = this.getAttribute('data-value');
+           });
+       });
+    });
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Salesforce Contact Form",
+  "tag": "section",
+  "class": "test-form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Section Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_english",
+      "label": "Turn on English Language ?",
+      "info": "This will only turn on/off the form on english site.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_french",
+      "label": "Turn on French Language ?",
+      "info": "This will only turn on/off the form on french site.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_german",
+      "label": "Turn on German Language ?",
+      "info": "This will only turn on/off the form on german site.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_italian",
+      "label": "Turn on Italian Language ?",
+      "info": "This will only turn on/off the form on Italian site.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_swedish",
+      "label": "Turn on Swedish Language ?",
+      "info": "This will only turn on/off the form on swedish site.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_form_selector",
+      "label": "Show Form Language Selector ?",
+      "info": "This will show the language selector, so users can go to correct language the forms accordingly.",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Salesforce Contact Form",
+      "settings": {
+        "title": "Salesforce Contact Form"
+      }
+    }
+  ]
+}
+{% endschema %}

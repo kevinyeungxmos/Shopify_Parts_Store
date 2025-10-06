@@ -1,0 +1,99 @@
+@import '../../../scss/breakpoints.scss';
+
+.gt-contact-form-aside {
+    width: 100%;
+    @include from-sm() {
+        &.center-form {
+            margin: 0 auto;
+        }
+    }
+    @include from-lg {
+        width: 50%;
+        padding-left: 24px;
+    }
+}
+
+.gt-contact-form-wrapper {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    padding: 27px 0;
+    max-width: 750px;
+    margin: 0 auto;
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        font-weight: bold;
+        label {
+            font-size: 20px;
+        }
+        input:not([type=submit]), textarea, select {
+            border: none;
+            border-radius: 5px;
+            padding: 11px 16px;
+            background-color: #F5F5F5;
+            color: #505254;
+            &::placeholder {
+                color: #505254;
+                opacity: 1;
+            }
+        }
+        .required-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            span {
+                font-weight: normal;
+            }
+        }
+        &.form-type {
+            .select-input {
+                position: relative;
+                select {
+                    width: 100%;
+                    -webkit-appearance: none;
+                    -moz-appearance: none;
+                    appearance: none;
+                }
+            }
+            .arrow {
+                position: absolute;
+                right: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                transition: transform 0.3s;
+            }
+            .select-input select:focus + .arrow {
+                transform: translateY(-50%) rotate(180deg);
+            }
+        }
+    }
+
+    .contact--form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        .custom-checkbox {
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            box-sizing: border-box;
+        }
+        .enquiry-form-inputs {
+            display: none;
+            flex-direction: column;
+            gap: 27px;
+        }
+        input[type="submit"] {
+            margin-top: 15px;
+            margin-left: auto;
+            font-weight: bold;
+        }
+        .form-success--text {
+            margin: auto 0;
+        }
+    }
+}

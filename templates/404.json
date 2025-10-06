@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "gt-main-404",
+      "settings": {
+        "link": "shopify:\/\/collections",
+        "main_404_image": "shopify:\/\/shop_images\/404-contact-banner.png"
+      }
+    },
+    "0b29970e-0abd-4735-9352-9b8b836cbcba": {
+      "type": "gt-recently-viewed",
+      "settings": {
+        "collection": "bestsellers"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "0b29970e-0abd-4735-9352-9b8b836cbcba"
+  ]
+}

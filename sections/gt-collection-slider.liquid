@@ -1,0 +1,140 @@
+{{ 'section-gt-collection-slider.min.css' | asset_url | stylesheet_tag }}
+
+{% if template.name == 'collection' %}
+    {% assign slidesPerView = 8 %}
+    <style>
+      .collection-slider .page-width {
+        margin-bottom: calc(var(--spacing-sections-desktop) * -1.5)!important;
+      }
+    </style>
+    {% assign children = shop.metaobjects.parent_collection_group[collection.handle].child_collections %}
+{% else %}
+    {% assign slidesPerView = 6 %}
+{% endif %}
+
+<div class="page-width {% if section.settings.bg_color == '' or section.settings.bg_color == 'rgba(0,0,0,0)' %}vertical-margin{% else %}vertical-padding{% endif %} {% if template == 'collection' and children == blank %}coll{% endif %}" style="background-color: {{ section.settings.bg_color }}">
+
+    <div class="swiper-container swiper-container-{{ section.id }}">
+        <div class="swiper collection-slider-{{ section.index }}">
+
+            <div class="swiper-wrapper  {% if template == 'collection' %}coll{% endif %}">
+                {% if template == 'collection' %}
+
+                    
+                    {% for coll in children.value %}
+                        <div class="swiper-slide">
+                            {% render 'gt-collection-card', collection: coll, swiper: true, above_fold: section.settings.above_fold %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    {% for coll in section.settings.collection_list %}
+                        <div class="swiper-slide">
+                            {% render 'gt-collection-card', collection: coll, swiper: true, above_fold: section.settings.above_fold, bg_color: section.settings.roundel_color, text_color: section.settings.text_color %}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                
+            </div>
+
+        </div>
+        <div class="swiper-button-prev collection-slider-prev  {% if template == 'collection' %}coll{% endif %}"></div>
+        <div class="swiper-button-next collection-slider-next  {% if template == 'collection' %}coll{% endif %}"></div>
+    </div>
+    
+    {% if section.settings.link != blank %}
+        <a href="{{ section.settings.link }}" class="button-2 collection-slider-button" aria-label="Link to {{ 'sections.collection_slider.link_text' | t }}">{{ 'sections.collection_slider.link_text' | t }}</a>
+    {% endif %}
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded',  function() {
+        var swiper = new window.swiper(".collection-slider-{{ section.index }}", {
+            slidesPerView: 1.8,
+            {% comment %} spaceBetween: 30, {% endcomment %}
+            loop: true,
+            {% if section.settings.above_fold != true %}
+            lazy: true,
+            {% endif %}         
+            breakpoints: {
+                
+                320: {
+                    slidesPerView: 2.4
+                  },
+                500: {
+                    slidesPerView: 3.6
+                },
+                768: {
+                    slidesPerView: 4
+                },
+                992: {
+                    slidesPerView: 5
+                },
+                1200: {
+                    slidesPerView: {{ slidesPerView }}
+                }
+                
+            },
+            navigation: {
+                nextEl: '.swiper-container-{{ section.id }} .swiper-button-next.collection-slider-next',
+                prevEl: '.swiper-container-{{ section.id }} .swiper-button-prev.collection-slider-prev',
+            },
+        });
+    }); 
+</script>
+
+
+
+
+{% schema %}
+{
+  "name": "GT Collection Slider",
+  "tag": "section",
+  "class": "collection-slider",
+  "settings": [
+    {
+        "type": "paragraph",
+        "content": "If on a collection template it will use the metaobject allocated to the collection. [Add parent collection metaobject here](https://admin.shopify.com/store/7f70ca-2/content/entries/parent_collection_group?selectedView=all)"
+    },
+    {
+        "type": "collection_list",
+        "id": "collection_list",
+        "label": "Collections"
+    },
+    {
+        "type": "url",
+        "id": "link",
+        "label": "Link"
+    },
+    {
+        "type": "color",
+        "id": "bg_color",
+        "label": "Background colour",
+        "default": "#ffffff"
+    },
+    {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text colour",
+        "default": "#26292b"
+    },
+    {
+        "type": "color",
+        "id": "roundel_color",
+        "label": "Image background colour",
+        "default": "#f5f5f5"
+    },
+    {
+      "type": "checkbox",
+      "id": "above_fold",
+      "label": "Select if the section is used above the fold",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "GT Collection Slider"
+    }
+  ]
+}
+{% endschema %}

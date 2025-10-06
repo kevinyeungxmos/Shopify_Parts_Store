@@ -1,0 +1,77 @@
+
+{% comment %}
+    This snippet will check to see what social information has been added to Theme settings, if it does then it will display. 
+        * This snippet also uses the 'icons' snippet to get the icon SVGs. 
+        * Need some more socials added: Youtube, Pinterest, Tumblr, Snapchat, Vimeo 
+
+        Settings: 
+        * 'id':          REQUIRED, allows style to target specific snippet to change colour of icons
+        * 'color':      this takes a colour and applies it to all icons fill
+        * 'direction':   this allows you to change flex-direction ( e.g. row, column, row-reverse, column-reverse )
+        * 'justify':     this allows you to set the justify-content for the icons
+        * 'gap':         This allows you to specify the spacing between each icon
+{% endcomment %}
+
+<div class="socials" style="display: flex; flex-direction: {{ direction }}; justify-content: {{ justify }}; gap: {{ gap }};">
+
+      {% if settings.social_youtube_link != blank %}
+
+        <a class="social-link" href="{{ settings.social_youtube_link }}" rel="nofollow" target="_blank" aria-label="Link to Youtube">
+            
+            {% render 'v2-icon', icon: 'youtube' %}
+        
+        </a>
+
+    {% endif %}
+    
+    {% if settings.social_facebook_link != blank %}
+
+        <a class="social-link" href="{{ settings.social_facebook_link }}" rel="nofollow" target="_blank" aria-label="Link to Facebook">
+            
+            {% render 'v2-icon', icon: 'facebook' %}
+        
+        </a>
+
+    {% endif %}
+
+    {% if settings.social_instagram_link != blank %}
+
+        <a class="social-link" href="{{ settings.social_instagram_link }}" rel="nofollow" target="_blank" aria-label="Link to Instagram">
+            
+            {% render 'v2-icon', icon: 'instagram' %}
+        
+        </a>
+
+    {% endif %}
+
+    {% if settings.social_twitter_link != blank %}
+
+        <a class="social-link" href="{{ settings.social_twitter_link }}" rel="nofollow" target="_blank" aria-label="Link to Twitter">
+            
+            {% render 'v2-icon', icon: 'twitter' %}
+        
+        </a>
+
+    {% endif %}
+
+    {% if settings.social_tiktok_link != blank %}
+
+        <a class="social-link" href="{{ settings.social_tiktok_link }}" rel="nofollow" target="_blank" aria-label="Link to TikTok">
+            
+            {% render 'v2-icon', icon: 'tiktok' %}
+        
+        </a>
+
+    {% endif %}
+
+    {% if settings.social_linkedin_link != blank %}
+
+        <a class="social-link" href="{{ settings.social_linkedin_link }}" rel="nofollow" target="_blank" aria-label="Link to LinkedIn">
+            
+            {% render 'v2-icon', icon: 'linkedin' %}
+        
+        </a>
+
+    {% endif %}
+
+</div>

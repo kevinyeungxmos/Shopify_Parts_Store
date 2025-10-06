@@ -1,0 +1,102 @@
+@import '../../../scss/breakpoints.scss';
+
+.grouped-collection-grid {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    
+
+    .collection-block {
+        padding: 80px 0;
+        .page-width {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            .parent-collection {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+                max-width: 712px;
+                margin: 0 auto;
+                .heading-lg {
+                    font-family: "proxima-nova";
+                    font-style: normal;
+                    font-stretch: condensed;
+                    font-weight: 700;
+                    font-size: 26px;
+                    line-height: 31px;
+                    margin-bottom: 10px;
+                }
+                .description {
+                    &.hidden {
+                        display: none;
+                    }
+                }
+                .coll-read-more {
+                    font-weight: 700;
+                    text-decoration: underline;
+                    margin-top: 10px;
+                    cursor: pointer;
+                    width: max-content;
+                    font-size: 14px;
+                    margin: 0 auto;
+                }
+                a {
+                    margin: 15px auto 0 ;
+                }
+            }
+            .children-container {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-content: center;
+                gap: 40px 70px;
+                @include to-sm() {
+                    gap: 20px 15px;
+                }
+                .child-collection {
+                    max-width: 137px;
+
+                    .img-wrap {
+                        border-radius: 50%;
+                        background-color: var(--accent-1-color);
+                        max-width: 137px;
+                        max-height: 137px;
+                        margin: 0 auto;
+                    }
+                    p {
+                        margin-bottom: 0;
+                    }
+                    @include to-sm() {
+                        max-width: 103px;
+                        .img-wrap {
+                            max-width: 103px;
+                            max-height: 103px;
+                        }
+                    }
+                }
+                @include to-sm() {
+                    .collection-card {
+                        .heading-sm {
+                            font-size: 16px;
+                            line-height: 19px;
+                            margin-top: 10px;
+                        }
+                    }
+                }
+            }
+        }
+        &.dark {
+            background-color: var(--accent-1-color);
+            .children-container {
+                .child-collection {
+                    .img-wrap {
+                        background-color: white;
+                    }
+                }
+            }
+        }
+    }
+}

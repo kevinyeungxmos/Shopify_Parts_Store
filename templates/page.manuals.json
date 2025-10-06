@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "main": {
+      "type": "gt-manual-archive",
+      "settings": {
+        "load_amount": 9
+      }
+    },
+    "5812bf7c-182c-46c5-89ab-1e110dbc0c50": {
+      "type": "gt-cta-banner",
+      "settings": {
+        "title": "Still got questions? Get in touch with us!",
+        "body": "<p>Fill in the contact form by clicking on the button below and we will make sure to get back to you as soon as we can!<\/p>",
+        "url_one_text": "Contact Us",
+        "url": "shopify:\/\/pages\/contact",
+        "url_two_text": "",
+        "url_two": "",
+        "title_type": true,
+        "colour": "#ffffff",
+        "button_one_style": "button-1",
+        "button_two_style": "button-1",
+        "background": "",
+        "image": "shopify:\/\/shop_images\/24V_15a30cf2-1df3-4c9b-9c6a-59e4421e23fc.jpg",
+        "overlay_opacity": 60
+      }
+    }
+  },
+  "order": [
+    "main",
+    "5812bf7c-182c-46c5-89ab-1e110dbc0c50"
+  ]
+}

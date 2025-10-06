@@ -1,0 +1,131 @@
+<a {% if product.metafields.product_data.restricted_delivery %}restricted-shipping-product-card {% endif %} href="{{ product.url }}" class="product-card" data-product-id="{{ product.id }}" data-test="{{ settings.include_quick_view }}">
+
+    <div class="product-image">
+	
+		
+        {% if product.featured_image != blank %}
+		
+			{%- if swiper == true -%}
+				
+				{{ product.featured_image | image_url: width: 400 | image_tag: loading: "lazy", decoding: "async" }}
+				
+				<div class="swiper-lazy-preloader"></div>
+				
+				{%- else -%}
+				
+				{%- if lazy == true -%}
+					
+					{{ product.featured_image | image_url: width: 400 | image_tag: loading: "lazy", decoding: "async" }}
+					
+					{%- else -%}
+					
+					{{ product.featured_image | image_url: width: 400 | image_tag: loading: "eager", fetchpriority: "high" }}
+					
+				{%- endif -%}
+				
+			{% endif %}
+			
+			{% if product.images.size > 1 %}
+				
+				{%- if swiper == true -%}
+					
+					{{ product.images[1] | image_url: width: 400 | image_tag: loading: "lazy", decoding: "async", class: 'image-hover' }}
+					
+					{%- else -%}
+					
+					{%- if lazy == true -%}
+						
+						{{ product.images[1] | image_url: width: 400 | image_tag: loading: "lazy", decoding: "async", class: 'image-hover' }}
+						
+						{%- else -%}
+						
+						{{ product.images[1] | image_url: width: 400 | image_tag: loading: "eager", fetchpriority: "high", class: 'image-hover' }}
+						
+					{%- endif -%}
+					
+				{%- endif -%}
+				
+			{% endif %}
+			
+			{% else %}
+			{% if settings.product_fallback != blank %}
+				{%- if lazy == true -%}
+					
+					{{ settings.product_fallback | image_url: width: 400 | image_tag: loading: "lazy", decoding: "async" }}
+					
+					{%- else -%}
+					
+					{{ settings.product_fallback | image_url: width: 400 | image_tag: loading: "eager", fetchpriority: "high" }}
+					
+				{%- endif -%}
+				{% else %}
+            	{{ 'product-1' | placeholder_svg_tag }}
+			{% endif %}
+			
+        {% endif %}
+		
+        <div class="wishlist-heart">
+			
+            {%- render 'v2-button-wishlist', product: product -%}
+			
+        </div>
+		
+		{%- if product.metafields.product_data.restricted_delivery -%}
+			<div class="warning-icon" restricted-product-warning>
+				<img src="{{ "package-x.svg" | asset_url }}" width="30" height="30" alt="Restricted delivery warning icon">
+			</div>
+		{%- endif -%}
+
+        {% if settings.include_quick_view %}
+			
+            <div open-quick-view data-product-handle="{{ product.handle }}" data-product-simple="{{ product.has_only_default_variant }}" class="quickview-eye">
+				
+              {% render 'v2-icon' icon: 'eye' %}
+
+            </div>
+
+        {% endif %}
+
+        {% render 'v2-product-badges', product: product, limit: 2 %}
+
+    </div>
+
+	<div class="product-title-reviews">
+
+		<div class="product-title">
+
+			{{ product.title }}
+		
+		</div>
+
+		<div class="product-reviews">
+
+			{% comment %} Reviews {% endcomment %}
+		
+		</div>
+
+	</div>
+
+	<div class="product-description">
+
+		{{ product.description | strip_html }}
+
+	</div>
+
+	<div class="product-price" data-price="{{ product.price }}" data-product-id="{{ product.id }}">
+
+		{% render 'v2-price', product: product %}
+
+	</div>
+
+    <div class="product-buttons">
+
+      	<div class="button-1 product-link" >
+			View Product
+		</div>
+
+    	<button class="quick-add-cart" aria-label="Add {{ product.title }} to the cart" quick-add-qf data-id="{{ product.selected_or_first_available_variant.id }}" data-quantity="1">{% render 'v2-icon' icon: 'quick-add-cart' %}</button>
+
+    </div>
+
+</a>

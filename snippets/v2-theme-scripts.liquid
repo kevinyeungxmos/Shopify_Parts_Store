@@ -1,0 +1,27 @@
+{{ 'swiper.min.js' | asset_url | preload_tag: as: 'script' }}
+<link rel="preload" href="{{ 'swiper.min.js' | asset_url }}" as="script">
+<script src="{{ 'swiper.min.js' | asset_url }}" defer></script>
+<script src="{{ 'critical.min.js' | asset_url }}" defer></script>
+{% comment %} <script src="{{ 'cart.min.js' | asset_url }}" defer></script> {% endcomment %}
+<script src="{{ 'option_selection.js' | shopify_asset_url }}" defer></script>
+
+{% if template contains 'product' %}
+
+  <script src="{{ 'fslightbox.min.js' | asset_url }}" defer></script>
+  <script src="{{ 'product-description.min.js' | asset_url }}" defer></script>
+
+  {% render 'v2-recently-viewed-js-logic' %}
+{% endif %}
+
+{% if template contains 'customers' %}
+
+  <script src="{{ 'addresses.min.js' | asset_url }}" defer></script>
+  <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer></script>
+  <script src="{{ 'customer_area.js' | shopify_asset_url }}" defer></script>
+
+{% endif %}
+
+{%- if template.suffix == "store-locator" -%}
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css" rel="stylesheet">
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.js" defer></script>
+{%- endif -%}

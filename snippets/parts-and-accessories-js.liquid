@@ -1,0 +1,406 @@
+{% comment %}
+  Author       : mfrederico@greenworkstools.com
+  Date Updated : 06/25/2025
+  Description  :
+  A cron job runs on the srklr.greenworkstools.com server that generates the static .json files:
+  /var/www/html/default/srklr.greenworkstools/cron/update-partsjson-metafields.php
+  This Pulls content from an easy to use (for the marketing and merchandising teams) google doc located at:
+  https://docs.google.com/spreadsheets/d/1xSVsSrH044l3qMdrk2svKRyGLTIYv2QL4DD7ffDkHTQ/export?format=csv&id=1xSVsSrH044l3qMdrk2svKRyGLTIYv2QL4DD7ffDkHTQ&gid=1984179515
+
+  The reason for creating static files is that they are highly compressable and have minimal webserver impact and can handle hundreds of thousands of requests per second via nginx.
+  Content for example: https://srklr.greenworkstools.com/parts/prod/5111802.json
+
+  When someone types in the SKU for an item, it reaches out using ajax to grab that file, parse it, and then asynchronously grab any parts and accessories that are associated to it.
+  From there it generates the html based on the html templates below to create the experience.
+
+  We're no longer able to use the handle json because some items are being moved to "draft" which shopify throws a 404 for the handle.json file.
+  Due to shopify proxy server being slower than your mom's spaghetti, we're taking it back to srklr.
+
+  Added in the blueprints layout
+{% endcomment %}
+
+<!-- come one and break that cache, break that cache, ,break that cache for me break that cache for me break that cache for me break that cache for me break that cache for me break that cache for me break that cache for me break that cache for me break that cache for me break that cache for me -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+<!-- {{ 'add to cart' | tr}} -->
+<section id="search-section">
+    <div class="page-width display-manual" style="padding: 0 1.5rem;" id="search">
+        ...
+    </div>
+  {%  comment %}
+  {%  render 'blueprints-layout' %}   
+  {% endcomment %}
+ 
+</section>
+  
+
+{{ 'product-accordion.css' | asset_url | stylesheet_tag }}
+
+<script>
+  var partsaccessoriespageversion=1;
+  $(document).ready(function () {
+    //console.log('%c Parts Finder Ready ', 'background: #222; color: #bada55');
+
+    $(document).ready(function () {
+      // Initialize the accordion behavior on page load
+      initializeAccordion();
+  
+      $(document).on('click', '.product-accordion .accordiones .title-arrow', function () {
+          var $accordion = $(this).closest('.accordiones'); // Use closest to target the parent 'accordiones'
+          var $content = $accordion.find('.accordion-content');
+  
+          // Toggle content and arrow for the clicked accordion
+          $content.slideToggle();
+          $accordion.toggleClass('active');
+      });
+  
+      // Function to reinitialize the accordion after content is dynamically loaded
+      function reinitializeAccordion() {
+          console.log('Accordion reinitialized after content load');
+          initializeAccordion();
+      }
+  
+      // Function to initialize the accordions based on the structure
+      function initializeAccordion() {
+          var $accordions = $('.product-accordion .accordiones').filter(function() {
+              return $(this).css('display') !== 'none'; // Select only accordions that are not hidden
+          });
+  
+          // If there's only one visible accordion, open it and flip the arrow
+          if ($accordions.length === 1) {
+              var $singleAccordion = $accordions.first();
+              $singleAccordion.addClass('active'); // Add 'active' class
+              $singleAccordion.find('.accordion-content').slideDown(); // Open the content
+          }
+      }
+  });
+  
+    var searching = `<h2>Didn't find it</h2>`;
+    var pathing = window.location.pathname.split('/');
+    var storeURL = 'https://{{shop.domain}}';
+    var productURL = storeURL + '/products/';
+
+    function getProductInfo(data) {
+      var partRows = '';
+      //console.log('Calling:', productURL + data.product.handle + '.json');
+      $.ajax({
+        async: false, // Should be FALSE
+        url: productURL + data.product.handle + '.json',
+      })
+        .fail(function (d) {
+          //console.log('Fail:', d);
+        })
+        .done(function (d) {
+          //console.log('Response:', d);
+          partRows = d;
+        });
+      return partRows;
+    }
+
+    function createParts(content) {
+      var partRows = '';
+      $.each(content['Part SKU'], function (sku, data) {
+        var productURL = '/products/'; // Adjust this URL pattern based on your structure
+        var productURLFull = productURL + data.product.handle;
+
+        $.ajax({
+          async: true,
+          url: productURLFull + '.json',
+        }).done(function (d) {
+          var partRow = `<div class="gt-product-card">
+                <a class="product-image" href="${productURLFull}">
+                  ${d.product.image && d.product.image.src ? `<img class="primary-image" src="${d.product.image.src}" />` : ''}
+                </a>
+                <div class="title-container">
+                  <a class="product-title" href="${productURLFull}">${d.product.title}</a>
+                  <div class="model">${d.product.variants[0].sku}</div>
+                </div>
+                <div class="product-price">
+                  <span class="price">€${d.product.variants[0].price}</span>
+                </div>
+                <div class="product-buttons">${addToCart(d)} </div>
+            </div>`;
+          $('#parts-list').append(partRow);
+          $('#private-parts').show();
+          partRows += partRow;
+        });
+      });
+
+      return partRows;
+    }
+
+    function createAccessories(content) {
+      var partRows = '';
+
+      $.each(content['Accessory SKU'], function (sku, data) {
+        var productURL = '/products/'; // Adjust this URL pattern based on your structure
+        var productURLFull = productURL + data.product.handle;
+
+        $.ajax({
+          async: true,
+          url: productURLFull + '.json',
+        }).done(function (d) {
+          var partRow = `
+             <div class="gt-product-card">
+                <a class="product-image" href="${productURLFull}">
+                  ${d.product.image && d.product.image.src ? `<img class="primary-image" src="${d.product.image.src}" />` : ''}
+                </a>
+                <div class="title-container">
+                  <a class="product-title" href="${productURLFull}">${d.product.title}</a>
+                  <div class="model">${d.product.variants[0].sku}</div>
+                </div>
+                <div class="product-price">
+                  <span class="price">€${d.product.variants[0].price}</span>
+                </div>
+                <div class="product-buttons">${addToCart(d)} </div>
+            </div>
+          `;
+        
+          $('#accessory-list').append(partRow);
+          $('#private-acc').show();
+          partRows += partRow;
+        });
+      });
+
+      return partRows;
+    }
+
+    if (pathing.length == 4) {
+      var sku = pathing[3];
+      if (sku.length >= 5) {
+        getProductParts(sku);
+      }
+    }
+
+function getProductParts(val) {
+  // This is where the magic lives
+  var searchfor = val;
+  var prefix = 'https://srklr.greenworkstools.com'; //'/tools/support';
+  $('#search').html('<h2 class="whismospinner"></h2>');
+
+  // Function to get current language based on domain
+  function getCurrentLanguage() {
+    const hostname = window.location.hostname;
+    if (hostname.includes('.se')) return 'sv'; // Swedish
+    if (hostname.includes('.de')) return 'de'; // German
+    if (hostname.includes('.it')) return 'it'; // Italian
+    if (hostname.includes('.fr')) return 'fr'; // French
+    return 'en'; // Default to English
+  }
+
+  // Function to get translated title
+  function getTranslatedTitle(product, lang) {
+    // Check if translation exists for the current language
+    if (product.lang && product.lang[lang] && product.lang[lang].title) {
+      return product.lang[lang].title;
+    }
+    // Fall back to default title
+    return product.title;
+  }
+
+  /*  Dear shopify - your proxy system sucks */
+  var searchStr = prefix + '/service/find/?q=' + escape(searchfor) + '&shop={{ shop.domain }}';
+  console.log('************************ Path: ', pathing);
+  console.log('SKU: ', parseInt(val));
+  console.log('SRC: ', searchStr);
+
+  console.log('SearchStr: ', searchStr);
+  $.ajax({
+    //url: "https://srklr.greenworkstools.com/parts/prod/"+parseInt(val)+'.json',
+    url: searchStr,
+    error: function (request, status, error) {
+      console.log('Status and Error: ', status, error);
+      $('#search').html(`<h2>Did not find that item: <a href="/search?q=${searchfor}">redirecting you to search</h2>`);
+      // document.location.href = "/search?q="+searchfor;
+    },
+  }).done(function (d) {
+    console.log('Resulting of d: ', d);
+    if (d.id && d.product.images.nodes.length) {
+      var prod = d;
+      erp = d;
+      if (prod.product.images.nodes.length == 0) prod.product.images.nodes[0] = { 'url': 'https://www.greenworkstools.com/cdn/shop/files/Greenworks_Tools_Logo.svg' };
+      
+      // Get current language
+      const currentLang = getCurrentLanguage();
+      
+      // Get translated title
+      const translatedTitle = getTranslatedTitle(prod.product, currentLang);
+      
+      // (''); //getProductInfo(d);
+      $('.display-manual').html(`
+        <section class="product-details">
+          <div class="container" >
+              <div class="product-mains">
+                <div class="product-content" style="margin:30px auto;display:grid;grid-gap:130px;grid-template-columns: 3fr 1fr">
+                  <div style="display:grid;grid-gap:10px;grid-template-columns: 1fr 5fr">
+                    <div class="product-image">
+                          <img src="${prod.product.images.nodes[0].url}" width="120" />
+                    </div>
+                    <div class="product-detail">
+                          <h1 style="font-size:24px;margin:0px 0px">${translatedTitle}</h1>
+                          SKU # ${prod['Product SKU']} | Model # ${prod['Model Number']}
+                          <hr style="margin:0px;padding:0px"/>
+                    </div>
+                  </div>
+
+                  <div class=btn_finder>
+                    <a href="/collections/accessories" style="display: flex;max-block-size: fit-content;padding: 20px 10px;border-radius: 10px;background: #82bc00;font-size: 15px;align-items: center;justify-content: center;color: #FFF;text-decoration: none;">
+                          {% if request.host == 'greenworkstools.eu'%}
+                            Searching for a different product?
+                          {% endif %}  
+                          {% if request.host == 'greenworkstools.se'%}
+                           Letar du efter en annan produkt?
+                          {% endif %}  
+                          {% if request.host == 'greenworkstools.de'%}
+                           Suchen Sie ein anderes Produkt?
+                          {% endif %}
+                          {% if request.host == 'greenworkstools.it'%}
+                           Cerchi un prodotto diverso?
+                          {% endif %}  
+                         {% if request.host == 'greenworkstools.fr'%}
+                           Vous recherchez un produit différent ?
+                         {% endif %} 
+                     
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <section id="blueprints" class="srklr" data-bs-theme="light">
+                <div class="container" data-bs-theme="light">
+                    <div class="container-fluid">
+                        <div id="viewcarousel" class="slide">
+                          <div id="viewlist" class="carousel-inner"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>   
+            </div>
+        </section>
+
+<section class="product-accordion" style="display:block">
+        <section class="compatible-parts" id="private-parts" style="display:block">  
+          <div id="private-parts" class="accordiones">
+            <div class="title-arrow">
+                {% if request.host == 'greenworkstools.eu'%}
+                  <h3>Compatible Parts</h3>
+                {% endif %}  
+                {% if request.host == 'greenworkstools.se'%}
+                 <h3>Kompatibla delar</h3>
+                {% endif %}  
+                {% if request.host == 'greenworkstools.de'%}
+                 <h3>Kompatible Teile</h3>
+                {% endif %}
+                {% if request.host == 'greenworkstools.it'%}
+                 <h3>Parti compatibili</h3>
+                {% endif %}  
+               {% if request.host == 'greenworkstools.fr'%}
+                 <h3>Pièces compatibles</h3>
+               {% endif %}
+                <img
+                  class="arrow-open-menu"
+                  src="https://cdn.shopify.com/s/files/1/0593/9537/5264/files/Vector_5.png?v=1677261940"
+                  width="44"
+                  height="20"
+                >
+                <img
+                  class="arrow-close-menu"
+                  src="https://cdn.shopify.com/s/files/1/0593/9537/5264/files/Vector_2.png?v=1677261926"
+                  width="44"
+                  height="20"
+                >
+            </div>
+
+            <div class="accordion-content" style="display:block">
+              <section id="parts-list"></section>
+            </div>
+          </div>
+        </section>
+        
+        <section class="compatible-accessories" id="private-acc" style="display:block">  
+          <div id="private-acc" class="accordiones">
+            <div class="title-arrow">
+                {% if request.host == 'greenworkstools.eu'%}
+                 <h3>Compatible Accessories</h3>
+                {% endif %}  
+                {% if request.host == 'greenworkstools.se'%}
+                 <h3>Kompatibla tillbehör</h3>
+                {% endif %}  
+                {% if request.host == 'greenworkstools.de'%}
+                 <h3>Kompatibles Zubehör</h3>
+                {% endif %}
+                {% if request.host == 'greenworkstools.it'%}
+                 <h3>Accessori compatibili</h3>
+                {% endif %}  
+               {% if request.host == 'greenworkstools.fr'%}
+                 <h3>Accessoires compatibles</h3>
+               {% endif %}
+              <img
+                class="arrow-open-menu"
+                src="https://cdn.shopify.com/s/files/1/0593/9537/5264/files/Vector_5.png?v=1677261940"
+                width="44"
+                height="20"
+              >
+              <img
+                class="arrow-close-menu"
+                src="https://cdn.shopify.com/s/files/1/0593/9537/5264/files/Vector_2.png?v=1677261926"
+                width="44"
+                height="20"
+              >
+          </div>
+
+          <div class="accordion-content" style="display:block">
+            <section id="accessory-list"></section>
+          </div>
+          </div>
+        </section>
+</section>
+        `);
+
+      createParts(d);
+      createAccessories(d);
+    } else {
+      $('#search').html('<h2>Hmm, Did not find that item directly - Lets look that up in search</h2>');
+      setTimeout(function() {
+        document.location.href = "/search?q=" + searchfor;
+      }, 5000);
+    }
+  });
+}
+    // If you want to use a "search" input box with id="searchmanual"
+    $('#Search-In-Modal-1').on('keyup', function (e) {
+      getProductParts($(this).val());
+    });
+ 
+   function addToCart(d) {
+      var a2cart = `
+            <form method="post" action="https://{{ shop.domain }}/cart/add" accept-charset="UTF-8" class="form" enctype="multipart/form-data" novalidate="novalidate" data-type="add-to-cart-form">
+            <input type="hidden" name="form_type" value="product">
+            <input type="hidden" name="utf8" value="✓">
+            <input type="hidden" name="id" value="${d.product.variants[0].id}">
+            <input type="hidden" name="product-id" value="${d.product.id}">
+            <button class="quick-add__submit button button--full-width button--secondary" aria-haspopup="dialog" aria-live="polite">
+            {% render 'gt-icons', icon: 'add-to-cart' %} 
+            {% if request.host == 'greenworkstools.eu'%}
+              ADD TO CART
+            {% endif %}  
+            {% if request.host == 'greenworkstools.se'%}
+             LÄGG I KURGEN
+            {% endif %}  
+            {% if request.host == 'greenworkstools.de'%}
+             IN DEN WARENKORB LEGEN
+            {% endif %}
+            {% if request.host == 'greenworkstools.it'%}
+             AGGIUNGI AL CARRELLO
+            {% endif %}  
+           {% if request.host == 'greenworkstools.fr'%}
+             AJOUTER AU PANIER
+           {% endif %}
+            {{ add_to_cart_t }}
+            </button>
+            </form>
+        `;
+      return a2cart;
+    }
+    
+  });
+</script>

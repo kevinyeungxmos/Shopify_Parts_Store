@@ -1,0 +1,317 @@
+@import '../../breakpoints.scss';
+
+.included-in-bundle-section {
+    overflow: hidden;
+    isolation: isolate;
+    position: relative;
+    background: var(--accent-1-color);
+    
+    // Hide if no bundles
+    &:empty { display: none; }
+    
+    
+    // Background Image (Blurred)
+    .bg-image {
+        z-index: -1;
+        position: absolute; 
+        inset: 0 0 0 auto;
+        width: 50vw; 
+        height: 100%; 
+        object-fit: cover;
+        object-position: center left;
+        filter: blur(8px);
+        scale: 1.2;
+    }
+    
+    .included-in-bundle {
+        overflow: hidden;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        flex-direction: row;
+        @include to-mdl { flex-direction: column-reverse; }
+        
+        width: 100%;
+        margin: 0 auto;
+        max-width: var(--page-width);
+        background: var(--accent-1-color);
+        
+        // Accordions
+        .accordions {
+            z-index: 10;
+            position: relative; 
+            isolation: isolate;
+            
+            flex: 0.65;
+            height: auto;
+            
+            display: flex; 
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            
+            padding: 25px 70px 40px 45px;
+            // Page Width Left Padding 
+            padding-left: 1.5rem; 
+            @include from-md { padding-left: 5rem; }
+            
+            @include to-mdl { 
+                max-width: 100%; 
+                padding: 0px 1.5rem 45px;
+            }
+            
+            // Title
+            .title {
+                width: 100%; 
+                text-align: left;
+                font-size: 40px;
+                font-weight: normal;
+                margin-bottom: 18px;
+                border-bottom: solid 1px var(--accent-1-color); 
+                
+                @include to-md {
+                    font-size: 32px;
+                    padding-right: 100px;
+                }
+                
+            }
+            
+            .bundle-info {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                margin-bottom: 20px;
+                
+                .sku-reviews {
+                    width: 100%;
+                    display: flex; 
+                    justify-content: space-between;
+                    align-items: center;
+                    cursor: default;
+                    
+                    @include to-md { padding-right: 100px; }
+                    @include to-width( 389px ) { padding-right: 0; }
+                    
+                    .sku {
+                        opacity: 0.7;
+                        color: var(--text-primary-color);
+                        text-transform: uppercase;
+                        font-size: 13px;
+                    }
+                }
+                
+                .bundle-title {
+                    font-size: 26px; 
+                    margin-bottom: 3px;
+                }
+
+                .bundle-prices {
+                    width: 100%;
+                    display: flex; 
+                    justify-content: flex-start;
+                    align-items: baseline;
+                    gap: 10px; 
+                    
+                    .bundle-price, 
+                    .bundle-total-price {
+                        font-size: 20px; 
+                    }
+                    
+                    .bundle-total-price {
+                        font-weight: normal; 
+                        text-decoration: line-through ;
+                    }
+                }
+                
+                .bundle-product-info {
+                    @include to-md { padding-right: 100px; }
+                    @include to-width( 389px ) { padding-right: 0; }
+                }
+                
+            }
+
+            .percentage-saved {
+                position: absolute; 
+                inset: 50px 0 auto auto; 
+                z-index: 10;
+                translate: 70% 0;
+                
+                display: flex; 
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 4px; 
+                
+                height: 132px; 
+                width: 132px; 
+                max-width: 132px;
+                
+                border-radius: 50%;
+                background: #E41A39;
+                color: white; 
+                font-size: 40px;
+                font-weight: bold;
+                text-align: center;
+                line-height: 1;
+                padding: 10px;
+                
+                &::before {
+                    content: "Save";
+                    font-size: 26px; 
+                }
+                
+                @include to-md {
+                    width: 86px; 
+                    height: 86px; 
+                    inset: 35px 1.5rem auto auto; 
+                    translate: 0% 0%;
+                    
+                    font-size: 18px; 
+                    &::before { font-size: 14px; }
+                }
+            }
+            
+            .bundle-url {
+                margin-top: 15px;
+                font-weight: bold;
+                width: 100%;
+                text-align: center;
+                max-width: 217px;
+            }
+            
+            // Adds border top to first accordion
+            .bundle-info + .accordion-wrapper {
+                border-top: solid 1px white;
+            }
+            
+            // Custom Accordion Styles
+            .accordion-wrapper {
+                border-bottom: solid 1px white;
+                color: var(--text-primary-color);
+                
+                max-width: calc( 100% - 200px );
+                @include to-mdl { max-width: calc( 100% - 240px ); }
+                @include to-sm { max-width: calc( 100% - 160px ); }
+                @include to-width( 389px ) { max-width: 100%; }
+                
+                
+                // Accordion Title
+                .accordion-title {
+                    font-size: 20px;
+                    font-stretch: condensed;
+                    font-weight: normal; 
+                    transition: .2s ease-in;
+                    border-bottom: none;
+                    padding: 13px 0;
+                    
+                    svg { display: none; }
+                }
+                
+                // Accordion Content
+                .accordion-content {
+                    
+                    display: flex; 
+                    flex-direction: column;
+                    align-items: flex-start;
+                    justify-content: flex-start;
+                    gap: 10px;
+                    padding: 0;
+                    
+                    .description {
+                        font-size: 14px; 
+                        line-height: 1.6; 
+                        
+                        // max-height: 150px; 
+                        // overflow-y: auto;
+                    }
+
+                    &:empty { display: none; }
+                }
+                
+                
+                // Active Styles
+                &.active {
+                    .accordion-title { 
+                        font-size: 26px; 
+                        font-weight: bold;
+                        padding: 13px 0 8px;
+                    }
+
+                    .accordion-content {
+                        padding: 0 0 20px 0;
+                    }
+                }
+            }
+            
+            // Triangle 
+            &::before {
+                content: "";
+                z-index: -1;
+                position: absolute;
+                inset: 0 0 auto auto;
+                translate: calc(100% - 2px ) 0;
+                height: 0;
+                width: 0;
+                border-top: 1000px solid var(--accent-1-color);
+                border-right: 80px solid transparent;
+                pointer-events: none; 
+                user-select: none;
+                
+                @include to-mdl { 
+                    inset: 0 auto auto 0;
+                    translate: 0 calc(-100% + 1px);
+                    border-top: none;
+                    border-bottom: 60px solid var(--accent-1-color);
+                    border-right: 1025px solid transparent;
+                }
+                @include to-sm {
+                    border-bottom: 50px solid var(--accent-1-color);
+                    border-right: 769px solid transparent;
+                }
+                @include to-xs {
+                    border-bottom: 35px solid var(--accent-1-color);
+                    border-right: 590px solid transparent;
+                }
+            }
+            
+            // Bundle Image
+            .bundle-image-wrapper {
+                z-index: -1;
+                position: absolute; 
+                inset: auto 0 0 auto; 
+                width: 250px; 
+                height: 250 x; 
+                
+                @include to-md {
+                    inset: auto 1.5rem 0 auto;
+                }
+                
+                @include to-sm {
+                    width: 160px; 
+                    height: 160px;
+                }
+                
+                @include to-width( 389px ) { display: none; }
+                
+                .bundle-image {
+                    width: 100%; 
+                    height: 100%; 
+                    object-fit: contain;
+                    object-fit: center center;
+                }
+            }
+            
+        }
+        
+        // Hostpot Image Container
+        .hotspot-image-container {
+            flex: 1; 
+            @include to-mdl { 
+                flex: 1;
+                width: 100%; 
+            }
+        }
+    }
+}

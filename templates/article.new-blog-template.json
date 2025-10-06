@@ -1,0 +1,362 @@
+{
+  "sections": {
+    "8304d8b9-7bf1-4b31-add0-f32069d7e6cf": {
+      "type": "gt-text",
+      "disabled": true,
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "<strong>Electric vs. Gas Chainsaws<\/strong>",
+        "heading_style": false,
+        "text": "<p>It's time to bust the myth that battery-powered chainsaws can't compete with gas chainsaws. At Greenworks, our brushless motors deliver the consistent speed, torque and power needed for faster, smoother and cleaner cuts.<\/p><p>Gas chainsaws stall and bog down, using more fuel and creating additional friction.<\/p><p><br\/><\/p><p><strong>Gas-Burning Chainsaws<\/strong><\/p><p>Gas-burning chainsaws are powered by mini-explosions in the motor by igniting air and gas mixture with a spark. These mini-explosions can be unpredictable and dangerous – especially in dry, wildfire-prone areas of the country. Gas-burning chainsaws also use a mixture of gas and oil to run, which can be a tricky balance. Too much oil can produce excess smoke, while not enough can damage the chainsaw engine.<\/p><p><br\/><\/p><p><strong>Electric Chainsaws<\/strong><\/p><p>Great news:<a href=\"\/collections\/chainsaws\" title=\"Chainsaws\"> <strong>battery-powered chainsaws<\/strong><\/a> don’t rely on sparks, gas mixtures or small explosions to harness energy to run it. Instead, battery-powered chainsaws with brushless motors utilize electromagnets to attract or repel each other, energizing the metal coils in the rotor and making the motor spin. The result? A more powerful, efficient and longer-lasting motor – not to mention more sustainable!<\/p>",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#26292b",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "311b384c-9eb5-4d03-b18f-22123a16cbfe": {
+      "type": "gt-text",
+      "disabled": true,
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "medium",
+        "heading": "<strong>Why choose an Electric Chainsaw?<\/strong>",
+        "heading_style": false,
+        "text": "<p>Let’s dive into the best reasons to choose a battery-powered chainsaw:<\/p>",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#26292b",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "9e6d2c51-e8f5-439a-a701-04b6a9154786": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "ba4114b5-6811-4835-be36-99ef427586a8": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/GD60CS40-2001807-1.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "ba4114b5-6811-4835-be36-99ef427586a8"
+      ],
+      "disabled": true,
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "<strong>1. Performance<\/strong>",
+        "title_type": true,
+        "subheading": "<p><\/p><p><\/p>",
+        "body": "<p>For electric chainsaws, brushless motors make the difference. Let's dive into the practical application – what does that mean for you? <a href=\"\/collections\/chainsaws\" target=\"_blank\" title=\"Chainsaws\">Battery-powered chainsaws<\/a> like Greenworks are powered by brushless motors – with an assist from a smart-sensing microchip that automatically adjusts power to ensure consistent chain speeds, providing a smooth, crisp cut.<\/p><p>Whether you're trying to quickly cut down a few rouge branches or tackling a large fallen tree, the smart-sensing technology in an electric chainsaw will draw the necessary power – making it less likely to bog down when you hit resistance. Bonus: high-efficiency cutting will maximize runtime and cut speed.<\/p><p>On the other hand, chainsaws without brushless motor technology (like gas chainsaws) have more difficulty maintaining constant chain speeds. The increased friction can slow the chain speed, causing the chainsaw to bog down when it hits resistance – creating erratic, uneven cuts with rough edges and splinters.<\/p>",
+        "url_text": "",
+        "url": "",
+        "section_type": "inner",
+        "reverse": true,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "banner_height": false,
+        "button_style": "button-1"
+      }
+    },
+    "e0fa151d-ad62-4265-9c62-447ee414171d": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "36d7709c-a191-478c-b0be-d21120931a61": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/ezgif.com-resize.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "36d7709c-a191-478c-b0be-d21120931a61"
+      ],
+      "disabled": true,
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "<strong>2. Run Time<\/strong>",
+        "title_type": true,
+        "subheading": "<p><\/p><p><\/p>",
+        "body": "<p>Battery-powered chainsaws have become increasingly popular thanks to their unmatched convenience and user-friendly design. To compete head-to-head with their gas counterparts, brands like Greenworks conduct stringent product testing. These tests measure the runtime of each chainsaw unit by counting the number of 4x4 lumber cuts on a single battery charge. In this runtime race, the amp hours play a crucial role—higher amp hours translate to extended cutting time. The combination of voltage and amp hours determines the chainsaw's overall power level.<\/p><p><\/p><p>What sets battery-powered chainsaws apart is their freedom from the hassles of gas. A simple swap to a freshly charged battery keeps the power going and your project on-task.<\/p><p><\/p><p>If you're already invested in a battery voltage platform (<a href=\"\/collections\/24v\" target=\"_blank\" title=\"24V\">24V<\/a>, <a href=\"\/collections\/40v\" target=\"_blank\" title=\"40V\">40V<\/a> or <a href=\"\/collections\/60v\" target=\"_blank\" title=\"60V\">60V<\/a>), you can use the same Greenworks batteries across your tools, providing a hassle-free way to keep cutting. Buying a <a href=\"\/collections\/chainsaws\" target=\"_blank\" title=\"Chainsaws\">battery-powered chainsaw<\/a> is the way to go for buyers looking for sustained performance and power without frequent refueling interruptions.<\/p>",
+        "url_text": "",
+        "url": "shopify:\/\/collections\/lawn-mowers",
+        "section_type": "inner",
+        "reverse": false,
+        "layout": "right",
+        "mobile_layout": "bottom",
+        "banner_height": false,
+        "button_style": "button-1"
+      }
+    },
+    "29d94438-dbaa-46f3-936a-798bf5db51ee": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "409579a0-4e4d-4364-8673-a900d71c59c6": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/ezgif.com-optijpeg.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "409579a0-4e4d-4364-8673-a900d71c59c6"
+      ],
+      "disabled": true,
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "<strong>3. Power<\/strong>",
+        "title_type": true,
+        "subheading": "<p><\/p><p><\/p>",
+        "body": "<p><a href=\"\/collections\/chainsaws\" title=\"Chainsaws\">Greenworks battery-powered chainsaws<\/a><strong> <\/strong>deliver 20% more torque and quicker, more efficient cutting than a 40ml gas chainsaw equivalent. Greenworks chainsaws like the <a href=\"\/products\/60v-chainsaw-40cm\" target=\"_blank\" title=\"60V Chainsaw 40cm\">60V 40cm Chainsaw<\/a> provide constant power at 2 kW - giving you up to 110 cuts per 4Ah battery.<\/p><p>Plus, you can forget the days of wrestling with the pull cord to start up a gas chainsaw. You’ll love the Greenworks No Prime, No Choke, No Pull (™) easy start system – click in a fully-charged battery, press start and you’re ready to cut.<\/p><p><\/p>",
+        "url_text": "",
+        "url": "shopify:\/\/collections\/lawn-mowers",
+        "section_type": "inner",
+        "reverse": false,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "banner_height": false,
+        "button_style": "button-1"
+      }
+    },
+    "c45ad9f3-b86a-423c-a5df-f2cf5b590c11": {
+      "type": "gt-cta-banner",
+      "disabled": true,
+      "settings": {
+        "title": "View all our Chainsaws",
+        "body": "",
+        "url_one_text": "Click here",
+        "url": "shopify:\/\/collections\/chainsaws",
+        "url_two_text": "",
+        "url_two": "",
+        "title_type": true,
+        "colour": "#66b32e",
+        "button_one_style": "button-1",
+        "button_two_style": "button-1",
+        "background": "#ffffff",
+        "image": "shopify:\/\/shop_images\/white_background_1920x1080_493f0469-05aa-41e9-afeb-68df200f430a.png",
+        "overlay_opacity": 0
+      }
+    },
+    "db2cd761-0ff4-4be5-bafc-45c90426b3ef": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "f6a98f7c-2a1a-49e2-ba61-2f80f0e313ab": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/ezgif.com-resize_1.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "f6a98f7c-2a1a-49e2-ba61-2f80f0e313ab"
+      ],
+      "disabled": true,
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "<strong>4. Weight<\/strong>",
+        "title_type": true,
+        "subheading": "<p><\/p><p><\/p>",
+        "body": "<p>If you're in search of a chainsaw that offers comfortable and easy usage for long periods, then a battery-powered chainsaw is the perfect option for you. Electric chainsaws like Greenworks are designed to be 20% lighter than gas chainsaws and produce 70% fewer vibrations, making them ergonomic and comfortable. Plus, their lightweight design provides better control during cutting sessions, which means you can use your new chainsaw safely and with ease.<\/p>",
+        "url_text": "",
+        "url": "shopify:\/\/collections\/lawn-mowers",
+        "section_type": "inner",
+        "reverse": false,
+        "layout": "right",
+        "mobile_layout": "bottom",
+        "banner_height": false,
+        "button_style": "button-1"
+      }
+    },
+    "e34206b3-8b5b-4cd9-9443-5430185b3fbe": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "f421f62d-cc24-40e8-9fc0-3b63b22240b1": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/ezgif.com-resize_2.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "f421f62d-cc24-40e8-9fc0-3b63b22240b1"
+      ],
+      "disabled": true,
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "<strong>5. Noise<\/strong>",
+        "title_type": true,
+        "subheading": "<p><\/p><p><\/p>",
+        "body": "<p>You can hear a gas-powered chainsaw a few streets away — an annoying revving that can go on for hours. <a href=\"\/collections\/chainsaws\" target=\"_blank\" title=\"Chainsaws\">Greenworks battery-powered chainsaws<\/a> are up to nine times quieter than a gas chainsaw, your eardrums — and neighbors! — will appreciate the reduced noise.<\/p>",
+        "url_text": "",
+        "url": "shopify:\/\/collections\/lawn-mowers",
+        "section_type": "inner",
+        "reverse": false,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "banner_height": false,
+        "button_style": "button-1"
+      }
+    },
+    "3edc900e-4dcf-44c2-9c1e-71625e46e367": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "948600ae-c309-4f4f-ba01-81954c7ee754": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/ezgif.com-resize_3.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "948600ae-c309-4f4f-ba01-81954c7ee754"
+      ],
+      "disabled": true,
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "<strong>6. Emissions<\/strong>",
+        "title_type": true,
+        "subheading": "<p><\/p><p><\/p>",
+        "body": "<p>Who can forget the cloud of gassy fumes surrounding a gas chainsaw? With battery chainsaws, you’ll breathe clean air while you cut – and not smell like a gas station after each use.<\/p>",
+        "url_text": "",
+        "url": "shopify:\/\/collections\/lawn-mowers",
+        "section_type": "inner",
+        "reverse": false,
+        "layout": "right",
+        "mobile_layout": "bottom",
+        "banner_height": false,
+        "button_style": "button-1"
+      }
+    },
+    "fdbe9a45-7bc7-4003-a9e9-424d478006db": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "6d4ffcfb-e81d-4168-b63d-7423d48bee76": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/G40CS30-1h.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "6d4ffcfb-e81d-4168-b63d-7423d48bee76"
+      ],
+      "disabled": true,
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "<strong>7. Maintenance<\/strong>",
+        "title_type": true,
+        "subheading": "<p><\/p><p><\/p>",
+        "body": "<p>Gas chainsaws require mixing fuel — a tedious and time-consuming process, especially if you’re in the middle of a big project. Gas chainsaws also need frequent tuning with fresh spark plugs and air filters and adding a preservative to the oil-gas mixture if you’re not planning to use the chainsaw again soon.<\/p><p>In contrast, battery-powered chainsaws only require charging the battery, refilling the oil and storing it correctly to avoid spillage.<\/p>",
+        "url_text": "",
+        "url": "shopify:\/\/collections\/lawn-mowers",
+        "section_type": "inner",
+        "reverse": false,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "banner_height": false,
+        "button_style": "button-1"
+      }
+    },
+    "016735c0-f8d0-426f-ac8e-91550a92a1b7": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "9988452c-d45f-4f1d-b6b0-bba84a0a992f": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/G40CS30-20117-3.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "9988452c-d45f-4f1d-b6b0-bba84a0a992f"
+      ],
+      "disabled": true,
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#26292b",
+        "title": "<strong>8. Price<\/strong>",
+        "title_type": true,
+        "subheading": "<p><\/p><p><\/p>",
+        "body": "<h2><\/h2><p>Choosing between electric and gas chainsaws? Price matters – and electric chainsaws win on the wallet front. They're budget-friendly upfront and save you money with lower maintenance and no fuel costs. Plus, they're quieter and eco-friendly, making your work easier and greener. It's not just about the initial price tag; it's a long-term investment that will pay off, year after year.<\/p>",
+        "url_text": "",
+        "url": "shopify:\/\/collections\/lawn-mowers",
+        "section_type": "inner",
+        "reverse": false,
+        "layout": "right",
+        "mobile_layout": "bottom",
+        "banner_height": false,
+        "button_style": "button-1"
+      }
+    },
+    "9e943f21-28f9-41ce-81c8-d5306a48f036": {
+      "type": "gt-featured-products",
+      "disabled": true,
+      "settings": {
+        "collection": "chainsaws",
+        "product_list": [
+          "60v-chainsaw-40cm",
+          "40v-chainsaw-1-8-kw-40-cm",
+          "24v-24v-chainsaw-36-cm"
+        ],
+        "btn_text": "View all Chainsaws"
+      }
+    },
+    "main": {
+      "type": "gt-main-article",
+      "settings": {
+      }
+    },
+    "2b366ae7-b513-4cb3-b499-1380cac28094": {
+      "type": "gt-article-slider",
+      "settings": {
+        "dark": false,
+        "heading": "Related Articles",
+        "text": "<p>Also browse through our different gardening- and DYI-Blog articles. Discover general tipps that improve your gardening skills and learn helpful things about our tools and how to use them the most efficient way!<\/p>",
+        "blog": "",
+        "articles_to_show": 10,
+        "anchor_text": ""
+      }
+    }
+  },
+  "order": [
+    "8304d8b9-7bf1-4b31-add0-f32069d7e6cf",
+    "311b384c-9eb5-4d03-b18f-22123a16cbfe",
+    "9e6d2c51-e8f5-439a-a701-04b6a9154786",
+    "e0fa151d-ad62-4265-9c62-447ee414171d",
+    "29d94438-dbaa-46f3-936a-798bf5db51ee",
+    "c45ad9f3-b86a-423c-a5df-f2cf5b590c11",
+    "db2cd761-0ff4-4be5-bafc-45c90426b3ef",
+    "e34206b3-8b5b-4cd9-9443-5430185b3fbe",
+    "3edc900e-4dcf-44c2-9c1e-71625e46e367",
+    "fdbe9a45-7bc7-4003-a9e9-424d478006db",
+    "016735c0-f8d0-426f-ac8e-91550a92a1b7",
+    "9e943f21-28f9-41ce-81c8-d5306a48f036",
+    "main",
+    "2b366ae7-b513-4cb3-b499-1380cac28094"
+  ]
+}

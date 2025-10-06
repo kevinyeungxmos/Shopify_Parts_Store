@@ -1,0 +1,120 @@
+<link rel="stylesheet" href="{{ 'section-gt-cart.min.css' | asset_url }}">
+
+<section id="cart-container">
+    {% assign num_items = cart.items | size %}
+
+    {% if num_items > 0 %}
+        <div class="cart page-width" style="height: 100%;">
+            <div class="items-wrapper" style="flex: 1; position: relative;">
+                {% comment %}
+                    Heading Container
+                {% endcomment %}
+                <div class="heading">
+                    {% render 'v2-breadcrumbs' %}
+                    <h1 class="cart__title body-font">
+                        {{ 'general.cart.basket' | t }}
+                        <span class="cart-counter">
+                            {% assign item_t = 'general.cart.item' | t %}
+                            {% assign items_t = 'general.cart.items' | t %}
+                            {{- cart.item_count }}
+                            {{ cart.item_count | pluralize: item_t, items_t }}
+                        </span>
+                    </h1>
+                </div>
+
+                {% comment %}
+                    Cart Items Container
+                {% endcomment %}
+                {% unless cart.item_count == 0 %}
+                    <div class="items">
+                        {% for item in cart.items %}
+                            {% render 'gt-cart-item', item: item %}
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p>{{ 'general.cart.empty_cart' | t }}</p>
+                {% endunless %}
+            </div>
+
+            {% comment %}
+                Cart Summary
+            {% endcomment %}
+            <div
+                class="cart-details"
+                style="background-color: {{ section.settings.background }}"
+            >
+                <div class="cart-details__inner">
+                    <h2 class="cart-details__title body-font">{{ 'general.cart.summary' | t }}</h2>
+
+                    <div class="sub-total-wrapper">
+                        <p>{{ 'general.cart.subtotal' | t }}:</p>
+                        <span class="sub-total">
+                            {{- cart.items_subtotal_price | money -}}
+                        </span>
+                    </div>
+
+                    <div class="postage-wrapper">
+                        <p>
+                            {{ 'general.cart.postage' | t }}:
+                            <a class="postage-link" href="#" aria-label="Postage &amp; Packaging Info">{{ 'general.cart.postage_package' | t }}</a>
+                        </p>
+                        
+                    </div>
+
+                    <div class="total-wrapper">
+                        <p>{{ 'general.cart.total' | t }}:</p>
+                        <span class="total">
+                            {{- cart.items_subtotal_price | money -}}
+                        </span>
+                    </div>
+                    {%- if localization.market.handle == 'se' or localization.market.handle == 'germany' or localization.market.handle == 'italy' or localization.market.handle == 'france' -%}
+                        <a href="/checkout" class="checkout-btn button-2" aria-label="Checkout">{{ 'general.cart.checkout' | t }}</a>
+                    {%- endif -%}
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="page-width no-items">
+            <div class="cart-no-items">
+                <h1 class="cart-no-items__title" style="text-align: center;">
+                    {{ 'general.cart.empty_cart_two' | t }}
+                </h1>
+                <a class="button-2" href="/collections/all">
+                {{ 'general.cart.continue_shopping' | t }}
+                </a>
+                <a class="back-link" href="javascript:history.back()"
+                    >{{ 'general.cart.back' | t }}</a
+                >
+            </div>
+        </div>
+    {% endif %}
+</section>
+
+{% schema %}
+{
+    "name": "Cart",
+    "settings": [
+        {
+            "type": "text",
+            "id": "back_text",
+            "label": "Continue Shopping Text",
+            "default": "Continue Shopping"
+        },
+        {
+            "type": "url",
+            "id": "back_link",
+            "label": "Continue Shopping Link"
+        },
+        {
+            "type": "color",
+            "id": "background",
+            "label": "Cart Summary Background"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Cart"
+        }
+    ]
+}
+{% endschema %}

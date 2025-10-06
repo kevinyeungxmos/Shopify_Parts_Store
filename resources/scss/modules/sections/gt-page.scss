@@ -1,0 +1,90 @@
+
+@import '../../breakpoints.scss';
+
+
+.page-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    margin-top: 20px;
+    margin-bottom: 60px; 
+
+    .breadcrumbs {
+        width: 100%; 
+        text-align: left;
+        * { font-size: 12px; font-weight: 300; }
+        ul { margin: 0; }
+    }
+
+    h1, .rte, img { max-width: 785px; }
+
+    h1 {
+        width: 100%; 
+        text-align: center;
+        margin-top: 35px; 
+        margin-bottom: 20px;
+        @include to-sm {
+            text-align: left;
+            margin-top: 20px;
+        }
+    }
+
+    h2, h3, h4 {
+        margin-top: 3rem;
+    }
+
+    .rte {
+        p {
+            // display: flex;
+            // justify-content: flex-start;
+            // align-items: center;
+            width: 100%;
+            
+            * { 
+                font-size: 14px;
+                &:not(h1, h2, h3, h4, h5, h6, strong) {
+                    font-weight: 300;
+                }  
+            }
+
+            img, video, iframe {
+                width: 100%;
+                border-radius: 5px;
+                margin-top: 20px;
+                margin-bottom: 20px;
+                height: 100%;
+            }
+
+            &:has(iframe) {
+                aspect-ratio: 16/9;
+
+            }
+            iframe { 
+                height: 100%;
+                aspect-ratio: 16 / 9;
+            }
+        }
+
+        h2, h2 *, 
+        h3, h3 * {
+            font-size: var(--heading-md);
+            @include to-md() { font-size: var(--heading-md-tablet); }
+            @include to-xs() { font-size: var(--heading-md-mobile); }
+
+        }
+        h4, h4 *, 
+        h5, h5 *,
+        h6, h6 * {
+            font-size: var(--heading-sm);
+            @include to-md() { font-size: var(--heading-sm-tablet); }
+            @include to-xs() { font-size: var(--heading-sm-mobile); }
+        }
+
+        ul li, ul li * {
+            font-size: 14px;
+            &:not(strong) { font-weight: 300; }
+        }
+    }
+}

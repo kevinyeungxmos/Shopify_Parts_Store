@@ -1,0 +1,260 @@
+<div class="gallery-wrapper">
+	<div class="gallery-container">
+		<div class="main-gallery">
+          {% comment %} {{ product | json }} {% endcomment %}
+            {% assign first_variant = false %}
+          {% for variant in product.variants %}
+            {% assign variant_class = '' %}
+            {% if variant.available and variant.inventory_quantity > 0 and first_variant == false %}
+              {% assign variant_class = 'in-stock active' %}
+              {% assign first_variant = true %}
+            {% endif %}
+			{% render 'gt-product-badges', isPDP: true, variant_class: variant_class, product: variant, limit = 2 %}
+          {% endfor %}
+      
+			<div class="swiper main-swiper">
+				<div class="swiper-wrapper">
+    
+          {%- if product.media != blank -%}
+    
+            {% for media in product.media %}
+				
+				{% assign product_variant_main = "" %}
+				{% for variant in product.variants %}
+					{% if variant.image == media %}
+						{% assign product_variant_main = variant.id %}
+					{% endif %}
+				{% endfor %}
+
+              {% case media.media_type %}
+        
+                {% when 'image' %}
+                  <div class="swiper-slide main-swiper-slide" {% if product_variant_main != blank %}data-main-variant-id="{{ product_variant_main }}"{% endif %}>
+                    <div class="gallery-image-holder">
+											{%- if media != blank -%}
+												{% if forloop.first %}
+                        	{{ media | image_url: width: 1000 | image_tag: fetchpriority: 'high', loading: 'eager', preload: true }}
+												{%- else -%}
+                        	{{ media | image_url: width: 1000 | image_tag: loading: 'lazy', decoding: 'async' }}
+												{%- endif -%}
+                        {% assign media_url = media | image_url: width: 1000 %}
+                        {% render 'v2-lightbox-trigger' image_url: media_url %}
+											{%- else -%}
+                        {{ 'product-1' | placeholder_svg_tag }}
+											{%- endif -%}
+                    </div>
+									</div>
+        
+                {% when 'model' %}
+                  <div class="swiper-slide main-swiper-slide">
+                    <div class="gallery-image-holder">
+                      {{ media | model_viewer_tag: image_size: '600x' }}
+                    </div>
+                  </div>
+        
+                {% when 'video' %}
+                  <div class="swiper-slide main-swiper-slide">
+                    <div class="gallery-image-holder">
+    									{{ media | video_tag: image_size: 600, autoplay: true, loop: true, muted: true, controls: true }}
+                  		<a class="lightbox-trigger" data-fslightbox href='{{ media.sources.url }}' aria-label="Open Gallery Lightbox">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30.249" height="30.256" viewBox="0 0 30.249 30.256">
+                        	<path fill="currentColor" id="Icon_ionic-ios-search" data-name="Icon ionic-ios-search" d="M34.394,32.559l-8.413-8.492a11.989,11.989,0,1,0-1.82,1.843l8.358,8.436a1.295,1.295,0,0,0,1.827.047A1.3,1.3,0,0,0,34.394,32.559ZM16.56,26.013a9.467,9.467,0,1,1,6.7-2.773A9.408,9.408,0,0,1,16.56,26.013Z" transform="translate(-4.5 -4.493)"/>
+                        </svg>
+											</a>
+                    </div>
+        					</div>
+        
+                {% when 'external_video' %}
+                  <div class="swiper-slide main-swiper-slide">
+    								<div class="gallery-image-holder">
+        							{% if media.host == 'youtube' %}
+                        {{ media | external_video_url: color: 'white' | external_video_tag }}
+                      {% elsif media.host == 'vimeo' %}
+                        {{ media | external_video_url: loop: '1', muted: '1' | external_video_tag }}
+											{% endif %}
+                        
+                      <a class="lightbox-trigger" data-fslightbox href='
+                        {% if media.host == 'youtube' %}
+                          {{ media | external_video_url: color: 'white' | external_video_tag }}
+                        {% elsif media.host == 'vimeo' %}
+                          {{ media | external_video_url: loop: '1', muted: '1' | external_video_tag }}    
+                        {% endif %}
+                      ' aria-label="Open Gallery Lightbox"
+											>
+												<svg xmlns="http://www.w3.org/2000/svg" width="30.249" height="30.256" viewBox="0 0 30.249 30.256">
+													<path id="Icon_ionic-ios-search" data-name="Icon ionic-ios-search" d="M34.394,32.559l-8.413-8.492a11.989,11.989,0,1,0-1.82,1.843l8.358,8.436a1.295,1.295,0,0,0,1.827.047A1.3,1.3,0,0,0,34.394,32.559ZM16.56,26.013a9.467,9.467,0,1,1,6.7-2.773A9.408,9.408,0,0,1,16.56,26.013Z" transform="translate(-4.5 -4.493)"/>
+												</svg>
+                    	</a>
+                  	</div>
+                	</div>
+                {% endcase %}
+        
+            	{% endfor %}
+    
+            {%- else -%}
+              <div class="swiper-slide main-swiper-slide">
+                <div class="gallery-image-holder">
+									{%- if settings.product_fallback != blank -%}
+										{{ settings.product_fallback | image_url: width: 1000 | image_tag: loading: 'eager', fetchpriority: 'high', preload: true }}
+									{%- else -%}
+                  	{{ 'product-1' | placeholder_svg_tag }}
+									{%- endif -%}
+                </div>
+							</div>
+            {%- endif -%}
+    			</div>
+                    
+        </div>
+				<div class="swiper-button-prev main">
+					{% render 'gt-icons', icon: 'chevron-right' %}
+				</div>
+				<div class="swiper-button-next main">
+					{% render 'gt-icons', icon: 'chevron-right' %}
+				</div>
+      </div>
+    </div>
+
+	{% assign media_count = product.media | size %}
+	
+	<div class="thumb-gallery {% if media_count < 2 %}hide{% endif %}">
+		<div thumbsSlider="" class="swiper thumb-swiper">
+			<div class="swiper-wrapper">
+				{%- if product.media != blank -%}
+					{% for media in product.media %}
+						{% assign product_variant = "" %}
+						{% for variant in product.variants %}
+							{% if variant.image == media %}
+								{% assign product_variant = variant.id %}
+							{% endif %}
+						{% endfor %}
+						{% case media.media_type %}
+							{% when 'image' %}
+							<div class="swiper-slide thumb" {% if product_variant != blank %}data-image-variant-id="{{ product_variant }}"{% endif %}>
+									<div class="gallery-image-holder">
+										{%- if media != blank -%}
+											{{ media | image_url: width: 150 | image_tag: fetchpriority: 'high', loading: 'eager' }}
+										{%- else -%}
+											{{ 'product-1' | placeholder_svg_tag }}
+										{%- endif -%}
+									</div>
+								</div>
+
+							{% when 'model' %}
+								<div class="swiper-slide thumb">
+									<div class="gallery-image-holder">
+										{{ media.preview_image | image_url: width: 150 | image_tag: fetchpriority: 'high', loading: 'eager' }}
+									</div>
+								</div>
+
+							{% when 'video' %}
+								<div class="swiper-slide thumb">
+									<div class="gallery-image-holder">
+										{{ media.preview_image | image_url: width: 150 | image_tag: fetchpriority: 'high', loading: 'eager' }}
+									</div>
+								</div>
+
+							{% when 'external_video' %}
+								<div class="swiper-slide thumb">
+									<div class="gallery-image-holder">
+										{{ media.preview_image | image_url: width: 150 | image_tag: fetchpriority: 'high', loading: 'eager' }}
+									</div>
+								</div>
+
+						{% endcase %}
+					{% endfor %} 
+				{%- else -%}
+					<div class="swiper-slide thumb">
+						<div class="gallery-image-holder">
+							{{ 'product-1' | placeholder_svg_tag }}
+						</div>
+					</div>
+				{%- endif -%}
+			</div>
+			
+		</div>
+		<div class="swiper-button-prev thumb">
+			{% render 'gt-icons', icon: 'chevron-right' %}
+		</div>
+		<div class="swiper-button-next thumb">
+			{% render 'gt-icons', icon: 'chevron-right' %}
+		</div>
+	
+	</div>
+</div>
+
+<script>
+  
+  // Product gallery swipers
+  
+  document.addEventListener("DOMContentLoaded", () => {
+    console.log("THUMB",document.querySelector(".thumb-swiper"))
+    const thumbSwiper = new window.swiper(".thumb-swiper", {
+			navigation: {
+        nextEl: '.swiper-button-next.thumb',
+        prevEl: '.swiper-button-prev.thumb',
+      },
+      spaceBetween: 5,
+      slidesPerView: 3,
+      loop: false,
+      breakpoints: {
+          320: {
+            slidesPerView: 4,
+          },
+          576: {
+            slidesPerView: 5,
+          },
+          768: {
+            slidesPerView: 4,
+						spaceBetween: 15,
+          },
+      },
+    });
+  
+    window.mainSwiper = new window.swiper(".main-swiper", {
+      navigation: {
+        nextEl: '.swiper-button-next.main',
+        prevEl: '.swiper-button-prev.main',
+      },
+      zoom: true,
+			loop: true,
+      thumbs: {
+        swiper: thumbSwiper,
+      },
+      on: {
+        init: () => {
+			const adjust_slide_height = (slides) => {
+				slides.forEach(slide => {
+					slide.style.height = slide.offsetWidth + 'px';
+				})
+			};
+
+			const thumb_slider = document.querySelector('.thumb-gallery .swiper-wrapper');
+			var thumb_swiper_slides = document.querySelectorAll('.thumb-swiper .swiper-slide');
+            var main_swiper_slides = document.querySelectorAll('.main-swiper-slide');
+
+			if (thumb_slider && thumb_swiper_slides) {
+				if (thumb_swiper_slides.length < 5) {
+					thumb_slider.classList.add('center');
+				}
+				adjust_slide_height(document.querySelectorAll('.thumb-swiper .swiper-slide'));
+			}
+			if (main_swiper_slides) {
+				adjust_slide_height(document.querySelectorAll('.main-swiper-slide'));
+			}
+					
+            document.querySelector('.gallery-container').style.opacity = 1;
+					
+            window.addEventListener('resize', () => {
+				if (thumb_swiper_slides) {
+					adjust_slide_height(document.querySelectorAll('.thumb-swiper .swiper-slide'));
+				}
+				if (main_swiper_slides) {
+					adjust_slide_height(document.querySelectorAll('.main-swiper-slide'));
+				}
+          	});
+  
+        }
+      },
+    });
+  });
+  </script>

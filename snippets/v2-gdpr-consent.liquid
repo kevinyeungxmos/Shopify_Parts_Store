@@ -1,0 +1,59 @@
+<div id="cookieNotice" class="display-right" style="display:none">
+    <div class="title-wrap">
+        <div>Cookie Consent</div>
+    </div>
+    <div class="content-wrap">
+        <div class="msg-wrap">
+            <p>This website uses cookies or similar technologies, to enhance your browsing experience and provide personalized recommendations. By continuing to use our website, you agree to our  <a href="/privacy-policy" aria-label="Link to Privacy Policy">Privacy Policy</a></p>
+            <div class="btn-wrap">
+                <button onclick="userCookieConsent(false);">Decline</button>
+                <button onclick="userCookieConsent(true);">Accept</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var gdprBanner = document.getElementById("cookieNotice");
+
+    function userCookieConsent(consented) {
+      window.Shopify.customerPrivacy.setTrackingConsent(consented, hideBanner);
+      document.addEventListener("trackingConsentAccepted", function () {
+        console.log("trackingConsentAccepted event fired");
+        // add tracking scripts here
+      });
+    }
+    
+    function hideBanner() {
+      gdprBanner.style.display = "none";
+    }
+    
+    function initBanner() {
+      if (
+        !window.Shopify.customerPrivacy ||
+        window.Shopify.customerPrivacy.userCanBeTracked()
+      ) {
+        userCookieConsent(true);
+        return;
+      }
+    
+      if (window.Shopify.customerPrivacy.shouldShowBanner()) {
+        gdprBanner.style.display = "block";
+      }
+    }
+    
+    window.Shopify.loadFeatures(
+      [
+        {
+          name: "consent-tracking-api",
+          version: "0.1",
+        },
+      ],
+      (error) => {
+        if (error) {
+          throw error;
+        }
+        initBanner();
+      }
+    );
+</script>

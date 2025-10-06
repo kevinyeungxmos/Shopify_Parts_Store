@@ -1,0 +1,110 @@
+{%-liquid
+  #   Stylesheet
+        echo 'gt-find-my-product.css' | asset_url | stylesheet_tag
+-%}
+
+<section class="product-finder">
+  <div class="page-width">
+    <div class="finder-main">
+      <div class="left-col">
+        <h2 class="title heading-lg body-font">{{  "general.find_my.title" | t}}</h2>
+        <p>{{ "general.find_my.instructions_html" | t}}</p>
+      </div>
+
+      <div class="right-col">
+        <div class="Click-here-2">
+          <img src="https://cdn.shopify.com/s/files/1/0767/7070/5736/files/image_2024_04_22T16_17_52_659Z.png">
+          <p>{{ "general.find_my.product" | t}}</p>
+        </div>
+          <div class="custom-model-mains">
+            <div class="custom-model-inner">
+            <div class="close-btn">×</div>
+                <div class="custom-model-wrap">
+                    <div class="pop-up-content-wrap">
+                     <h3 class="title heading-lg body-font">{{ "general.find_my.product" | t}}</h3>
+                      <p>{{ "general.find_my.description" |t }}</p>
+                      <h4 class="title heading-md body-font">{{ "general.find_my.search" | t}}</h4>
+                      <div class="search-by-manual">
+                      <div class="search-by-manual-content">
+                        <input id="Search-In-Modal-1" type="text" placeholder="{{ "general.find_my.placeholder" | t }}"">
+
+                        <button>
+                          <svg class="icon icon-search" aria-hidden="true" focusable="false" role="presentation">
+                                  <use href="#icon-search">
+                                </use>
+                          </svg>
+                        </button>
+                      </div>
+                      </div>
+
+                      <h6 class="title heading-sm body-font">{{ "general.find_my.select_product" | t }}</h6>
+
+
+                     {% render 'parts-and-accessories-js' %}
+
+                      <div class="btn_primary">
+                       <button id="finder_btn">{{ "general.find_my.shop_parts" | t }}</button>
+                      </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-overlay"></div>
+          </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelector(".Click-here-2").addEventListener('click', function() {
+      document.querySelector(".custom-model-mains").classList.add('model-open');
+    });
+
+    document.querySelectorAll(".close-btn, .bg-overlay").forEach(function(element) {
+      element.addEventListener('click', function() {
+          document.querySelector(".custom-model-mains").classList.remove('model-open');
+      });
+    });
+
+    document.getElementById('finder_btn').addEventListener('click', function(event) {
+      // Prevent the default button click behavior
+      event.preventDefault();
+
+      // Perform the search
+      search();
+    });
+
+    // Listen for keyup event on the input field
+    document.getElementById('Search-In-Modal-1').addEventListener('keyup', function(event) {
+        // Check if the Enter key is pressed (key code 13)
+        if (event.key === 'Enter') {
+            // Perform the search
+            search();
+        }
+    });
+
+    // Function to perform the search
+    function search() {
+        // Get the value entered in the input field
+        var searchValue = document.getElementById('Search-In-Modal-1').value;
+
+        // Redirect to the desired URL with the search query
+        window.location.href = '/pages/parts-finder/' + encodeURIComponent(searchValue);
+    }
+  });
+</script>
+{% schema %}
+    {
+        "name": "GT Find Product",
+        "tag": "section",
+        "class": "find-products",
+        "settings": [
+        ],
+        "blocks": [],
+        "presets": [
+            {
+                "name": "GT Find Product"
+            }
+        ]
+    }
+{% endschema %}

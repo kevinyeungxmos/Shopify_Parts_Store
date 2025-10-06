@@ -1,0 +1,214 @@
+{% comment %}
+  Section notes:
+
+  - Full Width
+  - Title, Description, CTA Button ( Limited to one )
+  - Background image with overlay/gradient (Y/N)
+  - Background colour editable
+  - Text colour editable
+  - Text alignment (Left/Central/Right)
+
+  Section Author: jo@quickfiredigital.com
+{% endcomment %}
+
+{{ 'section-gt-cta-banner.min.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign title = section.settings.title
+  assign url_one = section.settings.url 
+  assign url_two = section.settings.url_two 
+  assign url_text_one = section.settings.url_one_text
+  assign url_text_two = section.settings.url_two_text
+  assign body = section.settings.body
+  assign button_one_style = section.settings.button_one_style 
+  assign button_two_style = section.settings.button_two_style 
+  assign overlay_opacity = section.settings.overlay_opacity 
+  if overlay_opacity == 5 
+    assign overlay_opacity = "05" 
+  endif 
+
+  assign colour = section.settings.colour 
+  assign background = section.settings.background 
+  assign image = section.settings.image 
+
+  assign show_button_one = true 
+  assign show_button_two = true 
+
+-%}
+
+{% if show_button_one == true or show_button_two == true or title != blank %}
+  <section
+    class="cta-banner {{ height }} {{ gradient -}}"
+    style="{% if background != blank %}{{- background | prepend: 'background: ' | append: ';' -}}{% endif %}"
+  >
+
+    {%- if image != blank -%}
+      {{ image | image_url: width: 1600 | image_tag: loading: 'lazy', decoding: "async", class: 'image' }}
+    {%- endif -%}
+
+    <div class="overlay" style="opacity:0.{{ overlay_opacity }}"></div>
+
+    <div class="content-container">
+        <div class="page-width ">
+        {% if title != blank %}
+            <div class="title heading-lg {% if section.settings.title_type == true %}cursive{% endif %}" style="color:{{- colour -}};">{{ title }}</div>
+        {% endif %}
+        {% if body != blank %}
+            <div class="body" style="color:{{- colour -}};">{{ body }}</div>
+        {% endif %}
+        <div class="button-container">
+            {% if url_one != blank and url_text_one != blank %}
+                {% assign show_button_one = true %}
+                <a class="{{- button_one_style -}}" href="{{- url_one -}}" aria-label="Link to {{ url_text_one }}">{{- url_text_one -}}</a>
+            {% endif %}
+            {% if url_two != blank and url_text_two != blank %}
+                {% assign show_button_two = true %}
+                <a class="{{- button_two_style -}}" href="{{- url_two -}}" aria-label="Link to {{ url_text_two }}">{{- url_text_two -}}</a>
+            {% endif %}
+        </div>
+        
+        </div>
+    </div>
+    
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "GT CTA Banner",
+  "tag": "section",
+  "class": "cta-banner-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body"
+    },
+    {
+      "type": "text",
+      "id": "url_one_text",
+      "label": "Link One Text"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Link One URL",
+      "info": "The button will only display with a Link and Text"
+    },
+    {
+        "type": "text",
+        "id": "url_two_text",
+        "label": "Link Two Text"
+    },
+    {
+      "type": "url",
+      "id": "url_two",
+      "label": "Link Two URL",
+      "info": "The button will only display with a Link and Text"
+    },
+    {
+      "type": "header",
+      "content": "Content Styles"
+    },
+    {
+        "type": "checkbox",
+        "id": "title_type",
+        "label": "Cursive Font - Heading",
+        "default": true
+    },
+    {
+      "type": "color",
+      "id": "colour",
+      "label": "Text Colour",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "select",
+      "id": "button_one_style",
+      "label": "Button One Style",
+      "options": [
+        {
+          "value": "button-1",
+          "label": "Style 1"
+        },
+        {
+          "value": "button-2",
+          "label": "Style 2"
+        },
+        {
+          "value": "button-3",
+          "label": "Style 3"
+        },
+        {
+          "value": "button-4",
+          "label": "Style 4"
+        }
+      ],
+      "default": "button-1"
+    },
+    {
+      "type": "select",
+      "id": "button_two_style",
+      "label": "Button Two Style",
+      "options": [
+        {
+          "value": "button-1",
+          "label": "Style 1"
+        },
+        {
+          "value": "button-2",
+          "label": "Style 2"
+        },
+        {
+          "value": "button-3",
+          "label": "Style 3"
+        },
+        {
+          "value": "button-4",
+          "label": "Style 4"
+        }
+      ],
+      "default": "button-1"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Colour"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "label": "Overlay Opacity",
+      "default": 50
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "GT CTA Banner"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,86 @@
+{
+  "sections": {
+    "ae12fe7f-def7-4f6e-bbcb-397a69f44289": {
+      "type": "gt-collection-header",
+      "settings": {
+      }
+    },
+    "55e4e26b-3dc3-4bf7-8ee8-12e03d66e959": {
+      "type": "gt-collection-slider",
+      "settings": {
+        "collection_list": [
+          "blowers",
+          "chainsaws",
+          "dethatchers",
+          "garden-cart",
+          "hedge-trimmers",
+          "grass-trimmers",
+          "lawn-mowers",
+          "pressure-washers"
+        ],
+        "link": "",
+        "bg_color": "#ffffff",
+        "text_color": "#26292b",
+        "roundel_color": "#f5f5f5",
+        "above_fold": false
+      }
+    },
+    "product-grid": {
+      "type": "gt-collection-grid",
+      "settings": {
+        "show_selected_filters": true,
+        "show_filter_count": true,
+        "banner_bg_img_1": "shopify:\/\/shop_images\/pressure-washers.png",
+        "banner_heading_1": "Heading one",
+        "banner_text_1": "Advert one this is",
+        "banner_link_text_1": "Click",
+        "banner_link_1": "shopify:\/\/collections\/accessories-for-string-trimmers",
+        "button_style_1": "button-3",
+        "banner_bg_img_2": "shopify:\/\/shop_images\/7_4fc697ec-e210-49ee-978b-81282e3ff70d.jpg",
+        "banner_heading_2": "Big advert 2",
+        "banner_text_2": "Bigger than normal advert. Bigger than normal advert Bigger than normal advert Bigger than normal advert Bigger than normal advert",
+        "banner_link_text_2": "click",
+        "banner_link_2": "shopify:\/\/collections\/accessories-for-string-trimmers",
+        "button_style_2": "button-3"
+      }
+    },
+    "0ff99e9e-9baf-4365-a9c1-cb10b0fae30e": {
+      "type": "gt-cta-banner",
+      "settings": {
+        "title": "Need some help?",
+        "body": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero<\/p>",
+        "url_one_text": "Support",
+        "url": "shopify:\/\/pages\/support",
+        "url_two_text": "Contact",
+        "url_two": "shopify:\/\/pages\/contact",
+        "title_type": true,
+        "colour": "#ffffff",
+        "button_one_style": "button-3",
+        "button_two_style": "button-1",
+        "background": "",
+        "image": "shopify:\/\/shop_images\/24V_14a58aea-cbff-4274-ab1b-d186a09c1bbe.jpg",
+        "overlay_opacity": 50
+      }
+    },
+    "e2c2ba04-e3ad-44f3-843d-359120a8d3c5": {
+      "type": "gt-collection-more-information",
+      "settings": {
+      }
+    },
+    "94571dc6-04a2-4ee0-b86c-70438c326e7b": {
+      "type": "gt-faqs",
+      "settings": {
+        "ref": "Coll test",
+        "link": "shopify:\/\/pages\/support"
+      }
+    }
+  },
+  "order": [
+    "ae12fe7f-def7-4f6e-bbcb-397a69f44289",
+    "55e4e26b-3dc3-4bf7-8ee8-12e03d66e959",
+    "product-grid",
+    "0ff99e9e-9baf-4365-a9c1-cb10b0fae30e",
+    "e2c2ba04-e3ad-44f3-843d-359120a8d3c5",
+    "94571dc6-04a2-4ee0-b86c-70438c326e7b"
+  ]
+}

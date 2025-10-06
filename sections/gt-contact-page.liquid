@@ -1,0 +1,198 @@
+{% comment %}
+  This is a template for a brand new section.
+  It has a dummy schema setting for a heading which needs to be removed, but is in there as reference.
+  Add the section name as a class and to the schema. Also with the relevant padding class.
+
+  === SCHEMA ===
+
+  Shopify schema builder - https://crea8ivestaging.com/
+
+  === CSS ===
+
+  - Create a SCSS file of the same name in resources/scss/modules/sections
+  - Add to webpack.mix.js
+
+  If inline CSS is needed use the liquid stylesheet tags
+
+  === JS ===
+
+  If JS is needed with the section use the liquid javascript tags
+
+  Liquid stylesheet tags reference - https://shopify.dev/themes/architecture/sections/section-assets
+
+
+  === FUNCTIONALITY ===
+
+  Add section notes from project developer notes. See announcement bar example below.
+
+  Section notes:
+
+  - Fields to include: Name*, Telephone, Email*, Message, Submit button - *Required fields
+  - Address - Google Map (Y/N)
+  - Clickable tel (auto tel:01603222222)
+  - Clickable email (auto mailto:info@quickfiredigital.com)
+  - Social icons that link to social accounts in new tab
+  - Link to live chat (Shopify chat or other?)
+  - Notification of successful message submission or error
+
+
+  Section Author: Dan Hall
+{% endcomment %}
+
+{%- liquid
+  # Locales
+  assign support = "templates.contact.live_chat.support" | t | default: "Support"
+  assign live_chat = "templates.contact.live_chat.live_chat" | t | default: "Live chat"
+-%}
+
+{{ 'section-gt-contact-page.min.css' | asset_url | stylesheet_tag }}
+
+<div class="page-width">
+  {% render 'v2-breadcrumbs' %}
+  <div class="contact-form-wrapper">
+    <div class="contact-details">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'text' %}
+            <div class="contact-block text">
+              <h1 class="heading-lg">{{ block.settings.heading }}</h1>
+              <div>{{ block.settings.text }}</div>
+            </div>
+            {% if block.settings.contact_image != blank %}
+                <div class="contact-banner-image">
+                    {% render 'v2-picture', image: block.settings.contact_image, desktop_width: 640, above_fold: true, preload: true %}
+                </div>
+            {% endif %}
+          {% when 'contact_details' %}
+            <div class="contact-block details">
+              <ul>
+                {% if shop.phone != blank %}
+                  <li>
+                    {% render 'v2-icon', icon: 'phone' %}
+
+                    {%- if block.settings.phone != blank -%}
+                      <a href="tel:{{ block.settings.phone }}" aria-label="Call {{ block.settings.phone }}">{{ block.settings.phone }}</a>
+                    {%- else -%}
+                      <a href="tel:{{ shop.phone }}" aria-label="Call {{ shop.phone }}">{{ shop.phone }}</a>
+                    {%- endif -%}
+                  </li>
+                {% endif %}
+
+                {% if shop.email != blank %}
+                  <li>
+                    {% render 'v2-icon', icon: 'email' %}
+
+                    {%- if block.settings.email != blank -%}
+                      <a href="mailto:{{ block.settings.email }}" aria-label="Email {{ block.settings.email }}">{{ block.settings.email }}</a>
+                    {%- else -%}
+                      <a href="mailto:{{ shop.email }}" aria-label="Email {{ shop.email }}">{{ shop.email }}</a>
+                    {%- endif -%}
+                  </li>
+                {% endif %}
+
+                {% if shop.address.summary != blank %}
+                  <li>
+                    {% render 'v2-icon', icon: 'map-marker' %}
+
+                    {%- if block.settings.address != blank -%}
+                      {{ block.settings.address }}
+                    {%- else -%}
+                      {{ shop.address.summary }}
+                    {%- endif -%}
+                  </li>
+                {% endif %}
+              </ul>
+            </div>
+          {% when 'social_icons' %}
+            <div class="contact-block social-icons">
+              {% render 'gt-social-icons', id: section.id, color: 'black', direction: 'row', justify: 'flex-start', gap: '0px 20px' ; %}
+            </div>
+          {% when 'live_chat' %}
+            <div class="contact-block contact-block-wrapper">
+              {% if block.settings.show_support_button %}
+                {%- if block.settings.support != blank -%}
+                  <div class="contact-block support">
+                    <a href="{{ block.settings.support }}" class="button-2">{{ support }}</a>
+                  </div>
+                {% endif %}
+              {% endif %}
+              {% if block.settings.hide_live_chat_button == false %}
+                <div class="contact-block live-chat" id="live-chat">
+                  <button class="button-1">{{ live_chat }}</button>
+                </div>
+              {% endif %}
+            </div>
+        {% endcase %}
+      {% endfor %}
+    </div>
+
+    {% render 'gt-contact-form-snippet', form_type: 'general', %}
+  </div>
+</div>
+
+<script src="{{ 'live-chat.min.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "GT Contact Page",
+  "tag": "section",
+  "class": "contact-form padding--standard",
+  "blocks": [
+    {
+      "name": "Text and Image",
+      "type": "text",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "my <i>inline</i> <b>text</b>",
+          "label": "Heading"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "default": "my <i>inline</i> <b>text</b>",
+          "label": "text"
+        },
+        {
+          "type": "image_picker",
+          "id": "contact_image",
+          "label": "Contact Us Image"
+        }
+      ]
+    },
+    {
+      "name": "Social icons",
+      "type": "social_icons"
+    },
+    {
+      "name": "Live chat and Support",
+      "type": "live_chat",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_support_button",
+          "label": "Show Support Button",
+          "default": true
+        },
+        {
+          "type": "url",
+          "id": "support",
+          "label": "Support Page Link"
+        }, 
+        {
+          "type": "checkbox",
+          "id": "hide_live_chat_button",
+          "label": "Hide Live Chat Button",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GT Contact page"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,75 @@
+{
+  "sections": {
+    "69ae2eb2-5944-43d2-b214-cb0d5e938d67": {
+      "type": "gt-faq-group-accordions",
+      "blocks": {
+        "6981ce91-bc21-41ac-8ef0-1e713f32883c": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "Order",
+            "heading": "Orders",
+            "image": "shopify:\/\/shop_images\/10_ceaa28d5-06ab-44cb-810c-a3c582b3bb21.jpg",
+            "above_fold": false,
+            "anchor": false,
+            "anchor_id": ""
+          }
+        },
+        "dede6437-0ad2-488b-becf-d45f63875a4e": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "delivery-shipping",
+            "heading": "Delivery & Shipping",
+            "image": "shopify:\/\/shop_images\/5_802bbc25-12a2-4bb2-913d-a58f1d9fecce.jpg",
+            "above_fold": false,
+            "anchor": false,
+            "anchor_id": ""
+          }
+        },
+        "b9168a3b-9976-4208-bfb4-53587b52a44f": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "Payment",
+            "heading": "Payment",
+            "image": "shopify:\/\/shop_images\/8_6cf45c93-aa4e-4ce8-b0de-16247ce23ad4.jpg",
+            "above_fold": true,
+            "anchor": false,
+            "anchor_id": ""
+          }
+        },
+        "912cbec4-f8d5-4647-9b43-a714ac68a4c1": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "Returns",
+            "heading": "Returns",
+            "image": "shopify:\/\/shop_images\/14_24d447db-25e9-41fc-aff4-55eca5c9d625.jpg",
+            "above_fold": false,
+            "anchor": false,
+            "anchor_id": ""
+          }
+        },
+        "eaca4964-9cdf-4ba2-afd2-bf3b29ccd8d0": {
+          "type": "faq_selector",
+          "settings": {
+            "ref": "Warranty & Repair",
+            "heading": "Warranty & Repair",
+            "above_fold": false,
+            "anchor": false,
+            "anchor_id": ""
+          }
+        }
+      },
+      "block_order": [
+        "6981ce91-bc21-41ac-8ef0-1e713f32883c",
+        "dede6437-0ad2-488b-becf-d45f63875a4e",
+        "b9168a3b-9976-4208-bfb4-53587b52a44f",
+        "912cbec4-f8d5-4647-9b43-a714ac68a4c1",
+        "eaca4964-9cdf-4ba2-afd2-bf3b29ccd8d0"
+      ],
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "69ae2eb2-5944-43d2-b214-cb0d5e938d67"
+  ]
+}

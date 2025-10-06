@@ -1,0 +1,414 @@
+
+{% comment %}
+
+    This sections styling is shared with v2-video-image-.liquid
+
+    Section notes:
+        - Split down the middle (Half image, half text box)
+        - Ability to invert (ie image can be left or right)
+        - Text alignment within space (Left/Central/Right)
+        - Title, description, CTA button (Limited to one)
+        - Mobile stack text then image
+        - Mobile option to hide image
+
+    Section Author: Billy@quickfiredigital.com
+
+{% endcomment %}
+
+{{ 'section-gt-text-video.min.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+    assign id = section.id
+    assign title = section.settings.title
+    assign subheading = section.settings.subheading
+    assign body = section.settings.body
+
+    assign url = section.settings.url
+    assign url_text = section.settings.url_text
+    assign button_style = section.settings.button_style
+    assign button_alignment = section.settings.button_alignment
+
+    assign layout = section.settings.layout
+    assign align = section.settings.align
+    assign size = section.settings.size
+    assign colour = section.settings.colour
+    assign background = section.settings.background
+    assign mobile_layout = section.settings.mobile_layout
+    assign bg_color = section.settings.background | prepend: "--bg-color: " | append: ";"
+-%}
+
+<div class="text-video-container {{ section.settings.section_type }} {% if section.settings.section_type == 'inner' %}vertical-margin{% endif %}" {% if section.settings.section_type == 'full-width' %}style="background:{{ background }};"{% endif %}>
+  <div class="{% if section.settings.section_type == 'inner' %} page-width {% elsif section.settings.section_type == 'full-width' and layout == 'right' %} page-width-left {% elsif section.settings.section_type == 'full-width' and layout == 'left' %}page-width-right{% endif %}">
+    <div class="text-video-wrapper {{ layout }} {{ mobile_layout }} {{ section.settings.section_type }}" style="{% unless section.settings.section_type == 'full-width' %}background:{{ background }}; {{ bg_color }}{% else %}{{ bg_color }}{% endunless %} {% if settings.banner_height != blank and section.settings.banner_height == true %}min-height:{{ settings.banner_height }}px;{% endif %}">
+      <div class="image-wrapper">
+        <div class="swiper-container text-video-slider-{{ section.index }}">
+
+          <div class="swiper-wrapper">
+            {% for block in section.blocks %}
+              {% case block.type %}
+                {% when 'image_picker' %}
+                  <div class="swiper-slide">
+                    {%- if block.settings.image != blank -%}
+                      {% if section.settings.above_fold == true %}
+                        {{ block.settings.image | image_url: width: 900, format: 'jpg' | image_tag: fetchpriority: 'high', loading: 'eager' }}
+                      {% else %}
+                        {{ block.settings.image | image_url: width: 900, format: 'jpg' | image_tag: loading: 'lazy', decoding: "async" }}
+                      {% endif %}
+
+                    {%- endif -%}
+                  </div>
+                {% when 'video_picker' %}
+                  <div class="swiper-slide autoplay-in-view video-wrapper">
+                    {%- if block.settings.video != blank -%}
+                      <video preload="none" muted="true" loop>
+                        <source src="{{ block.settings.video.sources[1].url }}" type="{{ block.settings.video.sources[1].mime_type }}">
+                      </video>
+                      <div class="video-control pause-video">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="pause" viewBox="0 0 24 24">
+                            <path d="M15,16H13V8H15M11,16H9V8H11M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+                          </svg>
+                        </div>
+                      <div class="video-overlay">
+                        {{ block.settings.video.preview_image | image_url: width: 600 | image_tag: loading: 'lazy', decoding: "async" }}
+                        <div class="video-control play-video play-video-trigger">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="play" viewBox="0 0 24 24">
+                            <path d="M10,16.5V7.5L16,12M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+                          </svg>
+                        </div>
+
+                      </div>
+                    {%- endif -%}
+                  </div>
+              {% endcase %}
+            {% endfor %}
+          </div>
+          <!-- Pagination -->
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+
+      <!-- start of the content -->
+      {% if title != blank or body != blank or show_button == true %}
+      <div class="content-wrapper {{ align }} layout-{{ layout }} {% if section.settings.reverse == true %}reverse{% endif %} {{ section.settings.mobile_layout }}" style="color: {{ colour }};">
+              <h2 class="title {{ size }} {% if section.settings.title_type == true %}cursive{% endif %}">
+                  {% if title != blank %}
+                      {{ title }}
+                  {% endif %}
+              </h2>
+                {% if subheading != blank %}
+                    <div class="subheading">
+                        {{ subheading }}
+                    </div>
+                {% endif %}
+              {% if body != blank %}
+                  <div class="body">
+                    {{ body }}
+                  </div>
+              {% endif %}
+
+              {% if url != blank and url_text != blank %}
+                  {% assign show_button = true %}
+                  <a class="{{ button_style }} {{ button_alignment }}" href="{{ url }}" aria-label="Link to {{ url }}">{{- url_text -}}</a>
+              {% endif %}
+          </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'gt-text-video.min.js' | asset_url }}" defer></script>
+
+<script>
+
+  document.addEventListener('DOMContentLoaded',  function() {
+    // variable
+    var swiper_{{ section.index }} = new window.swiper(".text-video-slider-{{ section.index }}", {
+      pagination: {
+        el: '.swiper-pagination',
+        type: 'bullets',
+        clickable: true,
+      },
+    });
+
+    {% assign video_triggers_var = id | remove: "template" | remove: "_" | remove: "-" | prepend: "videoTriggers__" %}
+    const {{ video_triggers_var }} = document.querySelectorAll('{{ id | prepend: "#" }} .play-video-trigger');
+  if ({{- video_triggers_var -}}) {
+    window.addEventListener('click', function (e) {
+    if (e.target.classList.contains('play-video-trigger')) {
+        let video = e.target.closest('.video-wrapper').querySelector('video');
+        let overlay = e.target.closest('.video-wrapper').querySelector('.video-overlay');
+        // Play Video
+        video.play();
+        overlay.style.display = 'none';
+
+        // Hide Play Button
+        e.target.classList.add('playing');
+    } else if (e.target.tagName.toLowerCase() == 'video') {
+        let video = e.target.closest('.video-wrapper').querySelector('video');
+        let trigger = e.target.closest('.video-wrapper').querySelector('.play-video-trigger');
+        let overlay = e.target.closest('.video-wrapper').querySelector('.video-overlay');
+        // Pause Video
+        video.pause();
+        overlay.style.display = 'block';
+        // Show Play Button
+        trigger.classList.remove('playing');
+    }
+  });
+}
+
+// In View Autoplay
+{% assign intersection_videos_var = id | remove: "template" | remove: "_" | remove: "-" | prepend: "intersectionVideos__" %}
+const {{ intersection_videos_var }} = document.querySelectorAll('.video-wrapper.autoplay-in-view');
+
+if ({{- intersection_videos_var -}}) {
+    let options = {
+    root: null,
+    rootMargin: '100px',
+    threshold: 0.1,
+    };
+
+    let callback = function (entries) {
+    entries.forEach(function (entry) {
+        let video = entry.target.querySelector('video');
+        const video_trigger = video.closest('.video-wrapper').querySelector('.play-video-trigger');
+
+        {% comment %}
+            // Log if the element and if it's in the viewport
+            console.log('entry: ', entry.isIntersecting);
+        {% endcomment %}
+        const overlay = entry.target.querySelector('.video-overlay');
+        if (!entry.isIntersecting) {
+            {% comment %} console.log('Pausing video'); {% endcomment %}
+            video.pause();
+            overlay.style.display = 'block';
+            if ( video_trigger ) video_trigger.classList.remove('playing');
+        } else if (entry.isIntersecting) {
+            {% comment %} console.log('Playing video'); {% endcomment %}
+            video.play();
+            setTimeout(function () {
+              overlay.style.display = 'none';
+              overlay.querySelector('img').style.display = 'none';
+            }, 100);
+
+            if ( video_trigger ) video_trigger.classList.add('playing');
+        }
+    });
+    };
+
+    {% comment %} // Create a new observer {% endcomment %}
+    let observer = new IntersectionObserver(callback, options);
+
+    {% comment %} // The elements to observe {% endcomment %}
+    {{ intersection_videos_var }}.forEach((videoWrapper) => {
+        {% comment %} // Attach it to the observer {% endcomment %}
+        observer.observe(videoWrapper);
+    });
+}
+
+
+  });
+
+</script>
+
+{% schema %}
+{
+  "name": "GT Text Video / Image",
+  "tag": "section",
+  "class": "text-video-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "color",
+      "id": "colour",
+      "label": "Colour",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title",
+      "default": "Subtitle Here"
+    },
+    {
+      "type": "checkbox",
+      "id": "title_type",
+      "label": "Cursive Title",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Sub heading"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "url_text",
+      "label": "Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Button Link",
+      "info": "The button will only display with a Link and Text"
+    },
+    {
+      "type": "select",
+      "id": "button_alignment",
+      "label": "Button alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button Style",
+      "options": [
+        {
+          "value": "button-1",
+          "label": "Style 1"
+        },
+        {
+          "value": "button-2",
+          "label": "Style 2"
+        },
+        {
+          "value": "button-3",
+          "label": "Style 3"
+        },
+        {
+          "value": "button-4",
+          "label": "Style 4"
+        }
+      ],
+      "default": "button-1"
+    },
+    {
+      "type": "header",
+      "content": "Styles"
+    },
+    {
+      "type": "select",
+      "id": "section_type",
+      "label": "Type",
+      "options": [
+        {
+          "value": "full-width",
+          "label": "Full Width"
+        },
+        {
+          "value": "inner",
+          "label": "Inner"
+        }
+      ],
+      "default": "full-width"
+    },
+    {
+        "type": "checkbox",
+        "id": "reverse",
+        "label": "Reverse the angle of the overflow on the container",
+        "default": false
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile layout text",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "checkbox",
+      "id": "banner_height",
+      "label": "Use global banner height",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Image Picker",
+      "type": "image_picker",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "above_fold",
+          "label": "select if above the fold",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "Video Picker",
+      "type": "video_picker",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GT Text Video / Image"
+    }
+  ]
+}
+{% endschema %}

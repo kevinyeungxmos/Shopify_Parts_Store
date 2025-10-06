@@ -1,0 +1,236 @@
+{%- liquid 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#    
+#   OVERVIEW: 
+#       *   This section was built to display a Hotspot Image, each hotspot 
+#           also renders an Accordion and they can be used to open/close each other.
+#       
+#       *   This section uses the 'gt-hotspot-image.liquid' snippet.
+#        
+#
+#   SECTION AUTHOR: jo@quickfiredigital.com
+#    
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+#   Section Settings
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+#   Metaobject Handle 
+        assign metaobject_handle = section.settings.metaobject_handle
+        assign hotspot_metaobject = shop.metaobjects.hotspot_image[metaobject_handle]
+        
+#   MetaObject Values 
+        assign name = hotspot_metaobject.name
+        # assign image = hotspot_metaobject.image
+        assign hotspots = hotspot_metaobject.hotspots.value
+
+#   Section Setting Values
+        if hotspot_metaobject == blank
+            assign name = section.settings.title
+            assign hotspots = section.blocks
+        endif
+
+        if section.settings.title != blank
+            assign name = section.settings.title
+        endif
+
+        if section.settings.bg_color == "green"
+            assign bg_color = "green"
+            assign bg_color_variable = "--bg-color-var: var(--primary-color);"
+            else
+            assign bg_color = "grey"
+            assign bg_color_variable = "--bg-color-var: var(--accent-1-color);"
+        endif
+
+        if section.settings.text_colour != blank
+            assign text_colour = section.settings.text_colour | prepend: "--text-color-var: " | append: ";"
+        endif
+
+
+#   Section Translations
+    assign t_url_label = 'sections.multi-collection-accordion.blocks.url_label' | t
+    assign t_collection_prefix = 'sections.multi-collection-accordion.blocks.collection_prefix' | t
+
+
+#   Lazy
+    assign lazy = false
+    if section.index > 3 
+        assign lazy = true
+    endif
+
+
+
+#   Stylesheet
+    echo 'section-gt-multi-collection-accordion.min.css' | asset_url | stylesheet_tag
+-%}
+
+<div class="multi-collection-accordion multi-{{ section.index }}" style="{{ text_colour }}{{ bg_color_variable }}">
+    
+    <div class="accordions accordion-category"> 
+        
+        <div class="title heading-lg">{{- name -}}</div>
+        
+        {%- for hotspot in hotspots -%}
+            {%- liquid  
+                
+                # Hotspot Accordion Variables
+                    assign hs_name = hotspot.name
+                    assign attributes = forloop.index0 | prepend: ' data-hotspot-index="' | append: '"'
+                
+                # Links
+                    if hotspot_metaobject != blank
+                        assign hs_product = hotspot.product.value
+                        assign hs_collection = hotspot.collection.value
+                        assign hs_url = hotspot.url
+                    else
+                        assign hs_product = hotspot.settings.product
+                        assign hs_collection = hotspot.settings.collection
+                        assign hs_url = hotspot.settings.url
+                    endif
+                
+                # Link Overrides 
+                    if hs_collection != blank
+                        assign hs_name = hs_collection.title
+                        assign hs_content = hs_collection.description
+                        assign hs_link = hs_collection.url
+                    elsif hs_product != blank
+                        assign hs_name = hs_product.title
+                        assign hs_content = hs_product.description
+                        assign hs_link = hs_product.url
+                    else
+                        assign hs_name = hotspot.name
+                        assign hs_content = blank
+                        assign hs_link = hs_url
+                    endif
+            -%}
+            {%- capture accordion_content -%}
+                {%- if hs_collection == blank or hs_collection.description == blank -%}
+                {%- else -%}
+                    <div class="description">{{- hs_content | strip_html | truncate: 160 -}}</div>
+                    <a class="button-3" href="{{- hs_link -}}">{{- hs_name | prepend: " " | prepend: t_collection_prefix -}}</a>
+                {%- endif -%}
+            {%- endcapture -%}
+            {%- render 'v3-accordion', title: hs_name, content: accordion_content, attributes: attributes, active: forloop.first -%}
+        {% endfor %}
+    </div>
+    
+
+    <div class="hotspot-image-container">
+        {%- render 'gt-hotspot-image', hotspot_metaobject: hotspot_metaobject, section: section, lazy: lazy -%}
+    </div>
+    
+</div>
+
+
+
+{% schema %}
+{
+  "name": "Multi-Collection Image",
+  "tag": "section",
+  "class": "multi-collection-accordion-section hotspots-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hotspot Image MetaObject",
+      "info": "This is the handle of the 'Hotspot Image' Metaobject that you want to display. [Learn more](https://admin.shopify.com/store/7f70ca-2/content/entries/hotspot_image?selectedView=all)"
+    },
+    {
+      "type": "text",
+      "id": "metaobject_handle",
+      "label": "Hotspot Image Handle"
+    },
+    {
+      "type": "header",
+      "content": "Hotspot Block/Section",
+      "info": "Alternatively, you can use the below section add add blocks to create a custom hotspots."
+    },
+    {
+      "type": "header",
+      "content": "Hotspot Image",
+      "info": "This will display if your MetaObject Handle above is empty or can't be found."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+    {
+      "type": "color",
+      "id": "text_colour",
+      "label": "Text Colour",
+      "default": "#26292b"
+    },
+    {
+      "type": "select",
+      "id": "bg_color",
+      "label": "Background Colour",
+      "options": [
+        {
+          "value": "green",
+          "label": "Green"
+        },
+        {
+          "value": "grey",
+          "label": "Grey"
+        }
+      ],
+      "default": "green"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Hotspot",
+      "type": "hotspot",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Hotspot Position"
+        },
+        {
+          "type": "range",
+          "id": "x_coordinate",
+          "label": "X Coordinate (%)",
+          "min": 0,
+          "max": 100,
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y_coordinate",
+          "label": "Y Coordinate (%)",
+          "min": 0,
+          "max": 100,
+          "default": 50
+        },
+        {
+          "type": "header",
+          "content": "Hotspot Content"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "header",
+          "content": "Hotspot Link"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Multi-Collection Accordion"
+    }
+  ]
+}
+{% endschema %}

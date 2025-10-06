@@ -1,0 +1,140 @@
+{%- liquid 
+    # Required Translations
+        assign compare_similar_heading = 'products.product_information.compare_similar_heading' | t 
+        assign compare_product_name = 'products.product_information.compare_product_name' | t
+        assign compare_product_price = 'products.product_information.compare_product_price' | t
+        assign compare_this_product = 'products.product_information.compare_this_product' | t
+        assign compare_view_product = 'products.product_information.compare_view_product' | t
+        assign compare_view_more = 'products.product_information.compare_view_more' | t
+        assign compare_view_less = 'products.product_information.compare_view_less' | t
+        assign compare_only_extra = 'products.product_information.compare_only_extra' | t
+    
+    # Compare Products Data
+        assign compare_products = compare_products_meta.value.products.value
+        assign seen_specs = ''
+        
+    # Build list of all Specifications
+        for product in compare_products 
+            
+            for spec in product.metafields.technical_data
+                assign spec_name = spec | first
+                assign spec_value = spec | last
+                
+                unless seen_specs contains spec_name    
+                    assign seen_specs = seen_specs | append: spec_name | append: "|||"
+                endunless
+            endfor
+            
+        endfor 
+        
+    # List of All Specifications
+        assign seen_specs = seen_specs | split: "|||"
+-%}
+
+<div class="information-content vertical-padding page-width" id="compare_similar">
+    <h2 class="heading-md body-font">{{ compare_similar_heading }}</h2>
+    
+    <div class="compare-products-wrapper">
+        
+        <div class="compare-side-bar">
+            <div class="spacer"></div>
+            
+            <div class="spec">{{ compare_product_name }}</div>
+            
+            {%- for spec in seen_specs -%}
+                {%- liquid 
+                    assign spec_name = spec 
+                    assign spec_name_t = spec | prepend: 'technical_specs.' | t
+                -%}
+                <div class="spec">{{- spec_name_t -}}</div>
+            {%- endfor -%}
+            
+            {% comment %} PRICE AND VIEW MORE {% endcomment %}
+            <div class="spec price">{{ compare_product_price }}</div>
+            <div class="spec view-more" view-more>{{ compare_view_more }}</div>
+        </div>
+        
+        <div class="compare-products-container" data-money-format="{{ shop.money_format }}" data-more-than="{{ compare_only_extra }}" data-less="{{ compare_view_less }}" data-more="{{ compare_view_more }}">
+            <div class="compare-products swiper">
+                
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                
+                <div class="swiper-wrapper">
+                    {% comment %} CURRENT PRODUCT SLIDE {% endcomment %}
+                    <div class="swiper-slide">
+                        <div class="slide-inner">
+                            
+                            <div class="image">
+                                
+                                {{- current_product.featured_image | image_url: width: 400, format: 'jpg' | image_tag: loading: 'lazy', decoding: "async" -}}
+                                
+                                <div class="product-badge this-product" this-product data-price="{{ prod.price }}">
+                                    {{ compare_this_product }}
+                                </div>
+                                
+                            </div>
+                            
+                            <div class="spec title">{{- current_product.title -}}</div>
+                            
+                            {%- for spec in seen_specs -%}
+                                {%- liquid
+                                    assign spec_name = spec
+                                    assign spec_name_t = spec | prepend: 'technical_specs.' | t
+                                    assign spec_meta = current_product.metafields.technical_data[spec_name] | default: "-"
+                                -%}
+                                <div class="spec">
+                                    <div class="spec-mobile">{{- spec_name_t -}}</div>
+                                    {{- spec_meta -}}
+                            </div>
+                            {%- endfor -%}
+                            
+                            <div class="spec price">{{- current_product.price | money -}}</div>
+                            <div class="spec empty">
+                                <span class="view-more-mobile" view-more>{{ compare_view_more }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% comment %} OTHER PRODUCT SLIDES {% endcomment %}
+                    {%- for product in compare_products -%}
+                        {%- unless product.handle == current_product.handle -%}
+                            
+                            <div class="swiper-slide">
+                                <div class="slide-inner">
+                                    
+                                    <div class="image">
+                                        {{- product.featured_image | image_url: width: 400, format: 'jpg' | image_tag: loading: 'lazy', decoding: "async" -}}
+                                        {% comment %} ADD 'THIS PRODUCT' BADGE HERE {% endcomment %}
+                                    </div>
+                                    
+                                    <div class="spec title">{{- product.title -}}</div>
+                                    
+                                    {%- for spec in seen_specs -%}
+                                        {%- liquid
+                                            assign spec_name = spec
+                                            assign spec_name_t = spec | prepend: 'technical_specs.' | t
+                                            assign spec_meta = product.metafields.technical_data[spec_name] | default: "-"
+                                        -%}
+                                        <div class="spec">
+                                            <div class="spec-mobile">{{- spec_name_t -}}</div>
+                                            {{- spec_meta -}}
+                                    </div>
+                                    {%- endfor -%}
+                                    
+                                    <div class="spec price">{{- product.price | money -}}</div>
+                                    <div class="spec empty"><a href="{{- product.url -}}">{{- compare_view_product -}}</a></div>
+                                </div>
+                            </div>
+                            
+                        {%- endunless -%}
+                    {%- endfor -%}
+                </div>
+                
+                <div class="swiper-scrollbar"></div>
+                
+            </div>
+        </div>
+        
+    </div>
+</div>

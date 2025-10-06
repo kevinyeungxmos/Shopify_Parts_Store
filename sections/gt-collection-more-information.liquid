@@ -1,0 +1,30 @@
+{%- liquid
+  # Locales
+  assign title = "sections.collection_template.more_info_title" | t | default: "More Information"
+  assign collection_striped = collection.description | strip_html
+-%}
+
+{{ 'section-gt-collection-more-information.min.css' | asset_url | stylesheet_tag }}
+
+{%- if collection.description != blank and collection_striped.size > 260 -%}
+
+  <div class="page-width collection-more-information" id="read-more-desc">
+    <div class="vertical-margin">
+      <div class="heading-md">{{ title }}</div>
+      <p>{{ collection.description }}</p>
+    </div>
+  </div>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "GT Collection More Info",
+  "class": "collection-more-information",
+  "presets": [
+    {
+      "name": "GT Collection More Info"
+    }
+  ]
+}
+{% endschema %}

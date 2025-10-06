@@ -1,0 +1,88 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "gt_text_tBm3wG": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "Contact Us",
+        "heading_style": false,
+        "text": "<p>We want you to be completely satisfied with out products and your overall experience with Greenworks.</p><p>Want to get in touch with us? Simply fill out the form below and we'll get back to you.</p>",
+        "text_alignment": "center",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_MQcrEV": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "",
+        "heading_style": true,
+        "text": "<p>We would appreciate it if you could take a moment to give us your feedback. Your input is important to us and helps us continuously improve our service! <a href=\"https://greenworks-tools.kundenumfrage.co/\" target=\"_blank\" title=\"https://greenworks-tools.kundenumfrage.co/\"><strong>Click here</strong></a> for the survey.</p>",
+        "text_alignment": "center",
+        "text_full_width": false,
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "sf_contact_us_form_multilingual_e8GCbz": {
+      "type": "sf-contact-us-form-multilingual",
+      "settings": {
+        "title": "Multilingual Contact Form",
+        "show_english": true,
+        "show_french": true,
+        "show_german": true,
+        "show_italian": true,
+        "show_swedish": true
+      }
+    },
+    "gt_cta_banner_9Ghbaq": {
+      "type": "gt-cta-banner",
+      "disabled": true,
+      "name": "GT CTA Banner",
+      "settings": {
+        "title": "Title",
+        "body": "",
+        "url_one_text": "",
+        "url": "",
+        "url_two_text": "",
+        "url_two": "",
+        "title_type": true,
+        "colour": "#ffffff",
+        "button_one_style": "button-1",
+        "button_two_style": "button-1",
+        "background": "",
+        "image": "shopify://shop_images/Contact_us.png",
+        "overlay_opacity": 50
+      }
+    }
+  },
+  "order": [
+    "gt_text_tBm3wG",
+    "gt_text_MQcrEV",
+    "sf_contact_us_form_multilingual_e8GCbz",
+    "gt_cta_banner_9Ghbaq"
+  ]
+}

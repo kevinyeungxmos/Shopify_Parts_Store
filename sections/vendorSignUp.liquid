@@ -1,0 +1,125 @@
+{{ 'section-gt-vendor-sign-up.min.css' | asset_url | stylesheet_tag }}
+
+<div class="container" style="display:grid;">
+    <div class="column1" style="grid-column: 1/1">
+        <div class="sticky">
+        <div class="main-container">
+            <div class="button-container">
+              <button class="number-button"><span class="label">1</span></button>
+            </div>
+            <div class="content-container">
+              <h3 class="title23">{{section.settings.title-1}}</h3>
+              <p class="paragraph">{{section.settings.paragraph-1}}</p>
+            </div>
+            
+          </div>
+          <div class="main-container">
+            <div class="button-container">
+              <button class="number-button"><span class="label">2</span></button>
+            </div>
+            <div class="content-container">
+              <h3 class="title23">{{section.settings.title-2}}</h3>
+              <p class="paragraph">{{section.settings.paragraph-2}}</p>
+            </div>
+          </div>
+          <div class="main-container">
+            <div class="button-container">
+              <button class="number-button"><span class="label">3</span></button>
+            </div>
+            <div class="content-container">
+              <h3 class="title23">{{section.settings.title-3}}</h3>
+              <p class="paragraph">{{section.settings.paragraph-3}}</p>
+            </div>
+          </div>
+          <div class="main-container">
+            <div class="button-container">
+              <button class="number-button"><span class="label">4</span></button>
+            </div>
+            <div class="content-container">
+              <h3 class="title23">{{section.settings.title-4}}</h3>
+              <p class="paragraph">{{section.settings.paragraph-4}}</p>
+            </div>
+          </div>
+          <div class="main-container">
+            <div class="button-container">
+              <button class="number-button"><span class="label">5</span></button>
+            </div>
+            <div class="content-container">
+              <h3 class="title23">{{section.settings.title-5}}</h3>
+              <p class="paragraph">{{section.settings.paragraph-5}}</p>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="column2" style="grid-column: 2/5">
+        <div style="margin:0 auto;" class="pxFormGenerator" id="yyT8R9gqmor2sd-fRKBLBQ"></div>
+    </div>
+  </div>
+  <div class="column3">
+    <div style="margin:0 auto;" class="pxFormGenerator" id="yyT8R9gqmor2sd-fRKBLBQ"></div>
+</div>
+
+{% schema %}
+{
+  "name": "Vendor-Side",
+  "tag": "section",
+  "class":"section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title-1",
+      "label": "Heading for 1"
+    },
+    {
+        "type": "text",
+        "id": "paragraph-1",
+        "label": "subheading for 1"
+      },
+      {
+        "type": "text",
+        "id": "title-2",
+        "label": "Heading for 2"
+      },
+      {
+          "type": "text",
+          "id": "paragraph-2",
+          "label": "subheading for 2"
+        },
+        {
+            "type": "text",
+            "id": "title-3",
+            "label": "Heading for 3"
+          },
+          {
+              "type": "text",
+              "id": "paragraph-3",
+              "label": "subheading for 3"
+            },
+            {
+                "type": "text",
+                "id": "title-4",
+                "label": "Heading for 4"
+              },
+              {
+                  "type": "text",
+                  "id": "paragraph-4",
+                  "label": "subheading for 4"
+                },
+                {
+                    "type": "text",
+                    "id": "title-5",
+                    "label": "Heading for 5"
+                  },
+                  {
+                      "type": "text",
+                      "id": "paragraph-5",
+                      "label": "subheading for 5"
+                    }
+  ],
+  "presets": [
+    {
+      "name": "vendor"
+    }
+  ]
+}
+{% endschema %}

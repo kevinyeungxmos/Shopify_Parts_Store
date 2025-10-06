@@ -1,0 +1,68 @@
+@import '../../breakpoints.scss';
+
+.gt-article-grid {
+    position: relative;
+    .breadcrumbs {
+        position: absolute;
+        top: 0;
+        left: 5rem;
+        transform: translateY(-100%);
+        @include to-sm() {
+            left: 1.5rem;
+        }
+    }
+    .heading {
+        text-align: center;
+        max-width: 750px;
+        margin: 0 auto calc(var(--spacing-sections-desktop) / 2) auto;
+    }
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        grid-gap: 20px;
+        @include to-md() {
+            grid-template-columns: repeat(2,1fr);
+        }
+        @include to-xs() {
+            grid-template-columns: repeat(1,1fr);
+        }
+        .article-card {
+            display: none;
+            &[aria-hidden="false"] {
+                display: flex;
+            }
+        }
+    }
+    [load-more-btn] {
+        margin: calc(var(--spacing-sections-desktop) / 2) auto;
+        text-transform: capitalize;
+    }
+
+    form#blogFilter {
+        margin-bottom: 30px;
+        display: flex;
+    }
+    
+    form#blogFilter select {
+        height: 38px;
+        position: relative;
+        background: white;
+        border-radius: 5px 0px 0px 5px;
+        outline: none;
+        padding: 0 30px 0 10px;
+    }
+    
+    button {
+        padding: 3px 30px;
+        background-color: #000 !important;
+        color: #FFF;
+        border-radius: 0px 5px 5px 0px;
+        transition: var(--button-transition);
+        font-size: var(--button-font-size);
+        width: -moz-max-content;
+        width: max-content;
+        height: -moz-max-content;
+        cursor: pointer;
+        border: solid 2px var(--button-4-border-color);
+    }
+}

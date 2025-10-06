@@ -1,0 +1,259 @@
+{
+  "sections": {
+    "main": {
+      "type": "gt-main-article",
+      "disabled": true,
+      "settings": {
+      }
+    },
+    "gt_page_header_hijRjQ": {
+      "type": "gt-page-header",
+      "settings": {
+        "heading_style": true,
+        "heading": "<strong>Pressure Washers<\/strong>",
+        "text": "",
+        "background_color": "linear-gradient(180deg, rgba(238, 238, 238, 1), rgba(238, 238, 238, 1) 100%)",
+        "text_color": "#000000",
+        "image": "shopify:\/\/shop_images\/Greenworks_180507_5950-3000x2000-111bcae_bdc88ef4-3dc4-490c-b494-ee54b6441b49.jpg",
+        "overlay": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "overlay_opacity": 30,
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_dNBNHb": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "",
+        "heading_style": true,
+        "text": "<p>Der Sommer ist endlich da und bietet die ideale Gelegenheit, unsere Außenbereiche auf<br\/>Vordermann zu bringen. Mit dem warmen Wetter und den längeren Tagen kommt auch<br\/>die Motivation, unsere Gärten und Einfahrten aufzuräumen und ihnen neuen Glanz zu verleihen.<\/p><p>Ein Hochdruckreiniger von Greenworks ist dabei ein unverzichtbares Werkzeug. Er<br\/>entfernt nicht nur hartnäckigen Schmutz und Pollen von Fassaden, Gartenmöbeln<br\/>und anderen Oberflächen, sondern sorgt auch für eine angenehme<br\/>Reinigungserfahrung dank seines beruhigenden Summens und kraftvollen Strahls.<\/p>",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_exjMBC": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "",
+        "heading_style": true,
+        "text": "<p><strong>Aber wo solltest du anfangen? Hier sind einige Vorschläge:<\/strong><\/p><p>• Betontreppen und Einfahrt: Frischer Anstrich für einen einladenden Eingang.<\/p><p>• Hauseingang und Garagentore: Aufpolieren für einen ansprechenden ersten Eindruck.<\/p><p>• Gartenmöbel und Terrasse: Reinigen für perfekte Entspannung im Freien.<\/p><p>• Teppiche und Gehwege: Auffrischen für ein sauberes Ambiente.<\/p>",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_YeHXUa": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "",
+        "heading_style": false,
+        "text": "<p>Mit einem Hochdruckreiniger von Greenworks ist die Zufriedenheit greifbar nahe. Unsere breite Auswahl an Hochdruckreinigern bietet für jeden Bedarf das passende Modell, von leistungsstarken Dauerlaufmotoren bis hin zu innovativen Technologien wie der JetFlow™-Technologie für einen höheren Durchfluss.<\/p><p>Unsere Hochdruckreiniger sind nicht nur effizient, sondern auch umweltfreundlich. Mit<br\/>null Emissionen und ohne Einsatz von Gas oder Öl können Sie beruhigt reinigen,<br\/>ohne die Umwelt zu belasten. Darüber hinaus sind sie einfach zu lagern, einfach<br\/>zu bedienen und bieten eine leistungsstarke Reinigungsleistung für jeden<br\/>Anlass.<\/p>",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_video_image_ripLVU": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "image_picker_ewz4m4": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/G24PW_20230627_03-1000x667-1aefa07.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_ewz4m4"
+      ],
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#000000",
+        "title": "24V Hochdruckreiniger",
+        "title_type": true,
+        "subheading": "<p>f<\/p><p>f<\/p><p>f<\/p><p>f<\/p><p>f<\/p><p>f<\/p><p><\/p>",
+        "body": "",
+        "url_text": "Learn More",
+        "url": "",
+        "section_type": "inner",
+        "reverse": false,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "banner_height": false,
+        "button_style": "button-1"
+      }
+    },
+    "gt_text_QRT4Y4": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "",
+        "heading_style": false,
+        "text": "<p><strong>Was ist PSI und wie viel brauche ich?<\/strong><\/p><p><strong>Hochdruckreinigerzahlen:<br\/>Was bedeuten PSI und GPM?<\/strong><\/p><p>PSI und GPM messen die Leistung und Effizienz von Hochdruckreinigern. Beide Messungen sind notwendig, da sie sich ergänzende Aufgaben erfüllen und zusammen die<br\/>\"Reinigungseinheiten\" (CU) bestimmen - das wahre Maß für die Leistung<br\/>und Leistungsfähigkeit einer Maschine.<\/p><p>- PSI (Pfund pro Quadratzoll): Die Menge an Druck, die die Maschine erzeugen kann. Es bestimmt die Strahlkraft, also die Kraft, die den Schmutz und Dreck entfernt.<\/p><p>- GPM (Gallonen pro Minute): Die Menge an Wasser, die aus dem Hochdruckreiniger fließt. Es bestimmt die Spülaktion, also wie effektiv die Oberfläche gespült wird.<\/p><p>- CU (Reinigungseinheiten): PSI x GPM. Diese Maßeinheit misst die vollständige<br\/>Leistung und Effizienz der Maschine.<\/p>",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_xLqmBA": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "",
+        "heading_style": false,
+        "text": "<p><strong>Greenworks Hochdruckreiniger - Doppelt so viel Reinigungskraft bedeutet doppelt so<br\/>schnell.<\/strong><\/p><p>Greenworks Hochdruckreiniger haben einen einzigartigen Vorteil - unsere<br\/>TruBrushless™-Motorentechnologie ermöglicht es, die doppelte Reinigungskraft in<br\/>der halben Zeit zu liefern. Unsere bürstenlosen Motoren erfassen und passen<br\/>sich automatisch an, um die verfügbare Leistung am effizientesten zu nutzen.<\/p><p> <\/p><p>Die Hochdruckreiniger der Greenworks Pro Series sind intelligent und intuitiv. Die<br\/>bürstenlosen Motoren ermöglichen es Greenworks Hochdruckreinigern, auf jede<br\/>Düse unterschiedlich zu reagieren, mehr GPM oder mehr Druck abzugeben. Was auch<br\/>immer Sie brauchen, um die Arbeit schneller zu erledigen, liefert die<br\/>Greenworks TruBrushless™-Technologie.<\/p>",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_video_image_93Jxjj": {
+      "type": "gt-text-video-image",
+      "blocks": {
+        "image_picker_Hmb8tc": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/G24PW_20230627_03-1000x667-1aefa07.jpg",
+            "above_fold": false
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_Hmb8tc"
+      ],
+      "settings": {
+        "colour": "#ffffff",
+        "background": "#000000",
+        "title": "40V Hochdruckreiniger",
+        "title_type": true,
+        "subheading": "<p>f<\/p><p>f<\/p><p>f<\/p><p>f<\/p><p>f<\/p><p>f<\/p><p><\/p>",
+        "body": "",
+        "url_text": "Learn More",
+        "url": "",
+        "section_type": "inner",
+        "reverse": false,
+        "layout": "left",
+        "mobile_layout": "bottom",
+        "banner_height": false,
+        "button_style": "button-1"
+      }
+    },
+    "gt_text_B6a7EX": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "",
+        "heading_style": false,
+        "text": "<p><strong>Eine Hochdruckreinigerdüse für alles<\/strong><\/p><p>Entfernen Sie Moos von Ihren Schindeln, blasen Sie Flecken von Ihren Garagentoren und spülen Sie Schmutz und Schlamm von Ihrem Auto mit einer Auswahl an Greenworks<br\/>Hochdruckreinigerdüsen ab. Unsere Kunden schwärmen von unserer Auswahl an<br\/>Düsen, die schnelle Verbindungen und den richtigen Druck für jede Aufgabe<br\/>gewährleisten. Die Sprühpistole ist leicht zu handhaben und von erstklassiger<br\/>Qualität, wobei der Komfort bei der Bewältigung Ihrer Aufgaben im Vordergrund<br\/>steht.<\/p><p>Die meisten Greenworks-Hochdruckreiniger-Einheiten werden mit den 40°, 25° und Turbo-Düsen<br\/>geliefert, während die Pro-Serie die 40°, 25°, 15°, Seifen- und Turbo-Düsen<br\/>enthält. <\/p>",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_text_nKEJMk": {
+      "type": "gt-text",
+      "settings": {
+        "heading_tag": "h1",
+        "h_size": "large",
+        "heading": "",
+        "heading_style": false,
+        "text": "<p><strong>Hochdruckreiniger<br\/>für jeden Job und jedes Erfahrungsniveau<\/strong><\/p><p>- Einfache Bedienung: Egal, ob Sie ein Profi oder ein Neuling sind, Sie werden angenehm<br\/>überrascht sein, wie einfach und zugänglich unsere Hochdruckreiniger sind.<br\/>Unser Ziel bei Greenworks ist es, es Ihnen zu ermöglichen, jede Aufgabe zu<br\/>bewältigen.<\/p><p>- Flüsterleise: Unsere Hochdruckreiniger bieten eine beachtliche Reinigungsleistung ohne übermäßigen Lärm.<\/p><p>- Einfach einzurichten: Nach dem Auspacken sind sie sofort einsatzbereit.<\/p><p>- Tragbarer Druckreiniger: Unsere Hochdruckreiniger sind leicht und tragbar, sodass Sie sie<br\/>mühelos überall hin mitnehmen können.<\/p>",
+        "text_alignment": "center",
+        "change_text_color": false,
+        "text_color": "#000000",
+        "background_color": false,
+        "background": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+        "overlay_opacity": 0,
+        "overlay_background": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "anchor_links_snippet": false
+      }
+    },
+    "gt_cta_banner_CDNEPe": {
+      "type": "gt-cta-banner",
+      "settings": {
+        "title": "Bei Greenworks findest du den passenden Hochdruckreiniger für jeden Job!",
+        "body": "",
+        "url_one_text": "",
+        "url": "",
+        "url_two_text": "",
+        "url_two": "",
+        "title_type": true,
+        "colour": "#FFFFFF",
+        "button_one_style": "button-1",
+        "button_two_style": "button-1",
+        "background": "#66b32e",
+        "overlay_opacity": 10
+      }
+    },
+    "9e943f21-28f9-41ce-81c8-d5306a48f036": {
+      "type": "gt-featured-products",
+      "settings": {
+        "collection": "pressure-washers",
+        "product_list": [
+          "24v-pressure-washer",
+          "40v-cordless-pressure-washer",
+          "pressure-washer-110-bar",
+          "pressure-washer-145-bar",
+          "pressure-washer-100-bar",
+          "pressure-washer-120-bar"
+        ],
+        "btn_text": "View Collection"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "gt_page_header_hijRjQ",
+    "gt_text_dNBNHb",
+    "gt_text_exjMBC",
+    "gt_text_YeHXUa",
+    "gt_text_video_image_ripLVU",
+    "gt_text_QRT4Y4",
+    "gt_text_xLqmBA",
+    "gt_text_video_image_93Jxjj",
+    "gt_text_B6a7EX",
+    "gt_text_nKEJMk",
+    "gt_cta_banner_CDNEPe",
+    "9e943f21-28f9-41ce-81c8-d5306a48f036"
+  ]
+}

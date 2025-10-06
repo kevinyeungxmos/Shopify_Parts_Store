@@ -1,0 +1,67 @@
+{%- liquid
+  # Locales
+  assign title = "templates.404.title" | t | default: "Oh mow..."
+  assign subtitle = "templates.404.subtitle" | t | default: "The page you requested does not exist. Use the menu above or search below."
+  assign text = "templates.404.text" | t | default: "The page you requested does not exist. Use the menu above or search below."
+  assign search_placeholder = "templates.404.search_placeholder" | t | default: "Search"
+  assign link_text = "templates.404.link_text" | t | default: "View All Products"
+-%}
+
+<section class="main-404-page">
+    <div class="main-404-banner">
+        <div class="page-width">
+            <div class="main-404-banner-text">
+
+                <h1 class="heading-lg">{{ title }}</h1>
+
+                <p class="subtitle">{{ subtitle }}</p>
+
+                <p class="paragraph">{{ text }}</p>
+
+                <div class="search">
+                    {% render 'v2-search', placeholder: search_placeholder %}
+                </div>
+
+                {%- if section.settings.link != blank %}
+                  <a href="{{ section.settings.link }}" class="button-1">
+                      {{ link_text }}
+                  </a>
+                {%- endif %}
+
+            </div>
+        </div>
+
+        {% if section.settings.main_404_image != blank %}
+            <div class="main-404-banner-image">
+                {% render 'v2-picture', image: section.settings.main_404_image, desktop_width: 950, above_fold: true, preload: true %}
+            </div>
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "404",
+  "tag": "section",
+  "class": "main-404-page",
+  "settings": [
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_404_image",
+      "label": "404 Banner Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "404"
+    }
+  ]
+}
+{% endschema %}

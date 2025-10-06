@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "a03e2be1-4ea9-410a-a88a-414ea3eba79c": {
+      "type": "gt-page-header",
+      "settings": {
+        "heading_style": true,
+        "heading": "",
+        "text": "",
+        "background_color": "linear-gradient(180deg, rgba(238, 238, 238, 1), rgba(238, 238, 238, 1) 100%)",
+        "text_color": "#000000",
+        "overlay": "linear-gradient(180deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+        "overlay_opacity": 30,
+        "anchor_links_snippet": false
+      }
+    },
+    "main": {
+      "type": "gt-page",
+      "settings": {
+        "hide_breadcrumbs": true,
+        "hide_title": true
+      }
+    }
+  },
+  "order": [
+    "a03e2be1-4ea9-410a-a88a-414ea3eba79c",
+    "main"
+  ]
+}
